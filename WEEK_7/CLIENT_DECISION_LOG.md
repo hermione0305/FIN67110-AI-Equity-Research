@@ -17,8 +17,18 @@ owner cash flow, an updated share count, and a dated reference price. [ADI repor
 The team committed the report at 12:40:16 p.m. ET on Nov. 24, after EDGAR
 accepted the earnings filing at 7:03:22 a.m. ET and before the regular market
 close. The worksheet label `practice / after` refers to the earnings filing.
-The worksheet is excluded from pre-release hit-rate scoring. Independent
-human review of the ADI report remains pending. [Publication record](../WEEK_6/Checkpoint-3-team-proposal.md#live-record) and [ADI audit worksheet](../checkpoint_evidence/checkpoint4/ADI_HUMAN_AUDIT_WORKSHEET.md).
+The saved worksheet excludes itself from pre-release hit-rate scoring.
+Shashank's signed audit flags the timing for reconciliation with the course
+scoring rule. [Publication record](../WEEK_6/Checkpoint-3-team-proposal.md#live-record).
+
+Shashank reviewed 36 material claims and recorded 0 errors and 4 missing or
+unsupported findings. He verified the worksheet's USD 378.75 reference close
+against LSEG and flagged commercial paper omitted from the debt totals, the use
+of older financial inputs, and the difference between the Advisor's Buy rating
+and the worksheet's low-conviction view. His sensitivity check used FY2026
+release figures and produced illustrative values of USD 80.92 and USD 97.11
+per share under the same capitalization method. Both were below the historical
+reference close. The decision to defer a new position remains in effect. [Shashank's signed audit](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/7528f0d29892d0b6f6404eac94290f2fc1923baf/WEEK_7/ADI_HUMAN_SOURCE_AUDIT.md).
 
 | Date or evidence date | Decision | Evidence and reconsideration |
 | --- | --- | --- |

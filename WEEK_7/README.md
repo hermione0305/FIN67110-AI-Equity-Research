@@ -18,7 +18,7 @@ On December 3, the Kroger (KR) desk run passed automated verification with all 2
 | Client recommendation and decision log | [Client decision log](CLIENT_DECISION_LOG.md) |
 | Individual contributions | [Team contributions](TEAM_CONTRIBUTIONS.md) |
 | Team judgment | [Team judgment](TEAM_JUDGMENT.md) |
-| Human audit worksheets and role diagnosis | [Kroger human audit](KR_HUMAN_AUDIT_WORKSHEET.md), [ADI team report audit](../checkpoint_evidence/checkpoint4/ADI_HUMAN_AUDIT_WORKSHEET.md), [Netflix 11-claim audit](../checkpoint_evidence/checkpoint4/CLAIM_AUDIT.md) |
+| Human audit worksheets and role diagnosis | [Signed Kroger audit](KR_HUMAN_AUDIT_WORKSHEET.md), [signed ADI audit](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/7528f0d29892d0b6f6404eac94290f2fc1923baf/WEEK_7/ADI_HUMAN_SOURCE_AUDIT.md), [Netflix 11-claim audit](../checkpoint_evidence/checkpoint4/CLAIM_AUDIT.md) |
 | This week's earnings report | [Kroger live-run evidence and timestamps](../checkpoint_evidence/checkpoint4/kroger/README.md) |
 
 For Brightspace, submit the repository tree permalink at the reviewed full commit SHA.
