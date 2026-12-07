@@ -10,9 +10,11 @@ This repository contains my coursework and AI-assisted equity research projects.
 | Checkpoint | Materials |
 | --- | --- |
 | [Checkpoint 4 · Week 7](WEEK_7/) | Team 7 product manual, client decision log, individual contributions, Kroger report and signed audit |
-| [Checkpoint 3 · Week 6](WEEK_6/) | Team 7 proposal and Analog Devices live report |
+| [Checkpoint 3 · Week 6](https://github.com/hermione0305/FIN67110-AI-Equity-Research/tree/47cef0bc9284c5d26448ec60a87bb7f507b69cfd/WEEK_6) | Team 7 proposal and Analog Devices live report |
 | [Checkpoint 2](checkpoint_evidence/lab04_checkpoint2/) | Costco verifier test and saved evidence |
-| [Checkpoint 1](NFLX_fallback_report.md) | Netflix fallback report and partner spot-check |
+| [Checkpoint 1](https://github.com/hermione0305/FIN67110-AI-Equity-Research/blob/47cef0bc9284c5d26448ec60a87bb7f507b69cfd/NFLX_fallback_report.md) | Netflix fallback report and partner spot-check |
+
+Earlier course files are in the [coursework archive branch](https://github.com/hermione0305/FIN67110-AI-Equity-Research/tree/coursework-archive).
 
 To run the desk, see [Checkpoint 4 quick start](#checkpoint-4-quick-start).
 
