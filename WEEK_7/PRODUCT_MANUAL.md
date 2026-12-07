@@ -2,6 +2,17 @@
 
 The desk helps an absolute-return investor review an earnings release or screen for U.S. spin-offs. The final report includes the source accessions, verified research, and a worksheet. See the [repository README](../README.md#checkpoint-4-quick-start) for installation and commands.
 
+## 1. Ready Check
+
+| Date and time (ET) | Runner | Command evidenced | Fresh clone | Help needed | Outcome and run evidence |
+| --- | --- | --- | --- | --- | --- |
+| Dec. 6, 2026, 8:38:51 p.m. | Joseph Huntine | `check_purdue.py --list-only` | Unconfirmed | Unconfirmed | Passed. Purdue listed `gpt-oss:120b` as available. The check sent no generation request. [Model-list JSON](https://github.com/hermione0305/FIN67110-AI-Equity-Research/blob/a1c32e6d90642e1b3c1e1fe5201518d2675448c7/provider_checks/purdue_20261207T013853_6e65ab7c.json) |
+| Dec. 6, 2026, 8:38:53 p.m. | Joseph Huntine | `check_purdue.py` | Unconfirmed | Unconfirmed | Passed. A short request to `gpt-oss:120b` returned `{"ok": true}`. [Short-request JSON](https://github.com/hermione0305/FIN67110-AI-Equity-Research/blob/a1c32e6d90642e1b3c1e1fe5201518d2675448c7/provider_checks/purdue_20261207T013855_1e2a36cd.json) |
+
+Joseph's records confirm Purdue API access and a successful short model request. They do not record the exact shell commands or Python launcher, the checkout tested, dependency installation, who supplied the key, or a completed desk run. The full README walkthrough remains unconfirmed.
+
+## Desk workflow
+
 | Stage | What it does | Evidence to inspect |
 | --- | --- | --- |
 | SEC input | Selects filings from prepared local issuer data and reuses checksum-validated local documents. Missing SEC inputs stop the run. The optional market-price lookup can save a dated unadjusted closing-price receipt. | `sec_cache/index.json`, `team/selected_filings.json` |
