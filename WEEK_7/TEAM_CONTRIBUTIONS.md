@@ -1,15 +1,15 @@
 # Team 7 individual contributions for Checkpoint 4
 
-*The team reviewed and confirmed the contribution descriptions below.*
+*Updated to reflect the documented Checkpoint 4 work.*
 
 **Hermione Jiang**
 
-I integrated the research team, verifier, and valuation worksheet into one desk. For Checkpoint 4, I used Codex to help reduce the size of requests built from long filings while preserving source text and citations. I tested the change on saved filing data and confirmed that both the initial and repair requests fit within the model's context limit. I also updated the desk to read prepared local SEC files and documented the setup and run steps in the README.
+I integrated the research team, Verifier, and valuation worksheet into one desk and documented how to run it. Long filings exceeded the model's context limit, so I used Codex to help reduce request size while preserving the source text and citations. I verified that the initial and repair requests fit using saved filing data. I also signed the Kroger (KR) hand audit after checking 23 claims against the SEC filings. I recorded four Q3 disclosures missing from the report's statement analysis. [Desk improvement commit](https://github.com/hermione0305/FIN67110-AI-Equity-Research/commit/8ba1c1a4c96343ba5377e72a33ab6400ced29b1f) and [signed KR audit](KR_HUMAN_AUDIT_WORKSHEET.md).
 
 **Joseph Huntine**
 
-I contributed the Windows testing evidence for the Checkpoint 4 product manual. In earlier offline replays using saved research for Alphabet (GOOG) and Microsoft (MSFT), I compared the verified research and valuation worksheets with the final reports. I checked that the reports preserved the key findings and included the worksheet output. I shared the reports and side-by-side comparisons for the team to include in the manual.
+I took the Ready Check for the product manual and tested the Purdue connection in two steps. I first confirmed that my account could see `gpt-oss:120b`, then sent a short model request and recorded the successful `{"ok": true}` reply. This isolated the API check from filing retrieval and report generation. The full README walkthrough from a fresh clone remains unconfirmed. I also shared my earlier Windows replay comparisons for Alphabet (GOOG) and Microsoft (MSFT) as supporting test evidence. [Ready Check results](PRODUCT_MANUAL.md#1-ready-check).
 
 **Shashank Gopalakrishnan**
 
-I led the Checkpoint 4 live-run work. I documented why the Copart (CPRT), Vestis (VSTS), and Citi Trends (CTRN) attempts did not yield a verified final report and worksheet. I fixed how the desk recognizes split SEC filing headings such as Item 7 and tested the fix offline. I then used a patched version of the desk with AI assistance to complete the Kroger (KR) run. All 23 numeric claims passed automated verification, and I published the report and worksheet within 24 hours of EDGAR acceptance. I also drafted sections of the product manual and recorded the KR run and its limitations in the decision log.
+I led the Checkpoint 4 live runs. The first attempts encountered filing-heading and context-limit problems, so I tested a fix for split SEC headings such as Item 7 before using a patched desk to run Kroger (KR). All 23 numeric claims passed automated verification, and I published the report and worksheet within 24 hours of EDGAR acceptance. I also completed and signed the human source audit of the earlier Analog Devices (ADI) report. I reviewed 36 material claims and recorded zero errors and four missing or unsupported findings. [KR publication commit](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/commit/bc0680d230e03282f5be2c1f3d556e8ce7452bd4) and [signed ADI audit](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/7528f0d29892d0b6f6404eac94290f2fc1923baf/WEEK_7/ADI_HUMAN_SOURCE_AUDIT.md).
