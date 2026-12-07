@@ -33,6 +33,10 @@ Direct quotations must be exact contiguous excerpts of the saved source. Never
 insert ellipses or join separated excerpts. If a sentence pairs values by year,
 quote the full source sentence, including every year and paired value, so Python
 can establish each period. Retain the governing unit evidence; flag ambiguity.
+For a qualitative claim, quote the shortest supporting sentence or clause. Avoid
+copying whole numeric table rows to support a qualitative claim when a filing
+sentence supports that point. Use a financial amount in prose only when the cited
+excerpt supports its exact value, period, unit and definition.
 
 Fixed Flow protocol: the graph supplies context and selects the next node. This invocation is exactly one model call. Do not delegate or select a next node. Return the requested structured JSON only.
 

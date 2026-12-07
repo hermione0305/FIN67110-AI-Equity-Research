@@ -15,6 +15,9 @@ On December 3, the Kroger (KR) desk run passed automated verification with all 2
 | --- | --- |
 | Setup and run instructions | [Repository README](../README.md#checkpoint-4-quick-start) |
 | Product manual and evidence tables | [Product manual](PRODUCT_MANUAL.md) |
+| Checkpoint 3 comparison tables | [GOOG and MSFT three-column comparisons](../checkpoint_evidence/checkpoint4/GOOG_MSFT_Three_Column_Comparison.md) |
+| Market-cap sensitivity | [Ranking comparison and reproducible command](../checkpoint_evidence/checkpoint4/MARKET_CAP_SENSITIVITY.md) |
+| Live pipeline artifacts | [AMZN run with skill, team, and worksheet outputs](../checkpoint_evidence/checkpoint4/amzn-live/README.md) |
 | Client recommendation and decision log | [Client decision log](CLIENT_DECISION_LOG.md) |
 | Individual contributions | [Team contributions](TEAM_CONTRIBUTIONS.md) |
 | Team judgment | [Team judgment](TEAM_JUDGMENT.md) |

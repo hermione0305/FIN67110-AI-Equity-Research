@@ -132,7 +132,7 @@ def team(root,shared,ticker,mode,price,key):
   client.get(filing['primary_url'])
  if selected_mode=='annual':
   exhibit=selected['8-K']['release_url']
-  if not exhibit:raise ValueError('The selected local 8-K index is missing Exhibit 99.1.')
+  if not exhibit:raise ValueError('The selected 8-K index is missing Exhibit 99.1.')
   client.get(exhibit)
  client.json(f'{DATA}/api/xbrl/companyfacts/CIK{cik}.json')
  if not key or key=='paste-here':raise ValueError('Set API_KEY in .env for Purdue GenAI Studio')
@@ -146,7 +146,21 @@ def team(root,shared,ticker,mode,price,key):
  flow=EquityTeamFlow(Runtime(key,client,desk_factory=factory))
  flow.kickoff(inputs={'ticker':ticker,'mode':selected_mode,'price':price,'peers':[]})
  status=flow.state.outputs['Run Status'];record_team_filings(shared,folder)
- if status['status']!='passed':raise ValueError('Agent team '+status['status']+': '+('; '.join(status.get('errors',[])) or 'Manager or Verifier findings remain; see team/run_status.json'))
+ complete_team_report(root,status)
+
+def complete_team_report(root,status):
+ folder=Path(root)/'team'
+ if status['status']!='passed':
+  message='Agent team '+status['status']+': '+('; '.join(status.get('errors',[])) or 'Manager or Verifier findings remain; see team/run_status.json')
+  if (Path(root)/'inputs/lab07/reviewed.md').exists() or not (folder/'verifier_output.json').is_file():
+   raise ValueError(message)
+  from .evidence_report import render
+  try:
+   report=render(root)
+  except (ValueError, OSError, KeyError) as error:
+   raise ValueError(f'{message}. Evidence summary unavailable: {error}') from error
+  (folder/'evidence_report.md').write_text(report,encoding='utf-8')
+  print('Research draft requires review. Continuing with checked SEC facts only.',flush=True)
 
 def saved_seeker(root,source,start,asof,rules):
  """Re-score saved evidence only; spool large non-ranked groups on disk."""

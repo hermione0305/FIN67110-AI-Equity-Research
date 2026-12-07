@@ -73,7 +73,8 @@ def run(saved_team_output):
  saved_team_output=Path(saved_team_output).resolve()
  if saved_team_output.name!='worksheet_input.json' or saved_team_output.parent.name!='team':raise ValueError('Worksheet requires the completed team pipeline output')
  root=saved_team_output.parent.parent;join=json.loads(saved_team_output.read_text())
- if join['facts']!='facts.json' or join['verified_report']!='verified_report.md':raise ValueError('Invalid team worksheet join')
+ report=join['verified_report']
+ if join['facts']!='facts.json' or report not in ('verified_report.md','evidence_report.md') or not (saved_team_output.parent/report).is_file():raise ValueError('Invalid team worksheet join')
  if (root/'inputs/lab07/reviewed.md').exists():
   from .reviewed import run
   return run(root)

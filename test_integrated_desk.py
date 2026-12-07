@@ -72,7 +72,7 @@ class DeskTests(unittest.TestCase):
   return desk,folder
  def test_screen_order_local_inputs_one_folder_and_hook_every_output(self):
   backend=FakeParts();desk,folder=self.run_desk('screen',backend)
-  self.assertEqual(backend.events,['seeker','team']);self.assertEqual(desk.order,['Inputs','Seeker','Selection','Local SEC inputs','Skill','Team','Worksheet','Final'])
+  self.assertEqual(backend.events,['seeker','team']);self.assertEqual(desk.order,['Inputs','Seeker','Selection','SEC inputs','Skill','Team','Worksheet','Final'])
   self.assertEqual(desk.shared.downloads,0);self.assertTrue(folder.name.startswith('TEST_'))
   self.assertFalse(any(p.name.startswith('SCREEN_') for p in folder.parent.iterdir()))
   self.assertTrue((folder/'team/facts.json').exists());self.assertTrue((folder/'worksheet/worksheet.md').exists())
@@ -92,15 +92,21 @@ class DeskTests(unittest.TestCase):
   self.assertEqual(second_index[URL]['sha256'],first_index[URL]['sha256'])
   self.assertEqual(second_index[URL]['origin'],'validated archive from prior run')
 
- def test_missing_or_corrupt_filing_stops_without_sec_http(self):
+ def test_corrupt_prior_filing_is_refetched_from_edgar(self):
+  import requests
   _,first=self.run_desk()
   index=json.loads((first/'sec_cache/index.json').read_text())
   (first/'sec_cache'/index[URL]['file']).write_bytes(b'changed')
-  with self.assertRaisesRegex(PartFailure,'No saved SEC response|no saved SEC response') as result:
-   self.run_desk(include_document=False)
-  self.assertFalse((result.exception.folder/'final_report.md').exists())
+  response=requests.Response();response.status_code=200;response._content=b'public filing'
+  desk=Desk(self.p/'runs',backend=FakeParts(),ua='Tester test@example.com')
+  packet=local_packet(self.p/'no_document',include_document=False)
+  with patch('requests.get',return_value=response) as get,contextlib.redirect_stdout(io.StringIO()):
+   folder=desk.execute('TEST',reuse=packet)
+  self.assertEqual([call.args[0] for call in get.call_args_list],[URL])
+  self.assertEqual(json.loads((folder/'sec_cache/index.json').read_text())[URL]['origin'],'SEC download')
+  self.assertTrue((folder/'final_report.md').is_file())
 
- def test_unseen_ticker_without_packet_stops_in_inputs(self):
+ def test_explicit_missing_packet_stops_in_inputs(self):
   desk=Desk(self.p/'runs',backend=FakeParts())
   with patch('requests.get',side_effect=AssertionError('No SEC HTTP')),contextlib.redirect_stdout(io.StringIO()),self.assertRaisesRegex(PartFailure,'Local SEC packet missing for NEW') as result:
    desk.execute('NEW',reuse=self.p/'absent')
@@ -120,9 +126,62 @@ class DeskTests(unittest.TestCase):
   self.assertTrue((folder/'final_report.md').is_file())
   self.assertEqual(desk.shared.downloads,0)
 
+ def test_unseen_ticker_uses_edgar_by_default_without_packet(self):
+  import requests
+  mapping_url='https://www.sec.gov/files/company_tickers.json'
+  responses={mapping_url:json.dumps({'0':{'ticker':'NEW','title':'Fixture Issuer','cik_str':1}}).encode(),
+             URL:b'public filing'}
+  def get(url,**kwargs):
+   self.assertEqual(kwargs['headers']['User-Agent'],'Tester test@example.com')
+   response=requests.Response();response.status_code=200;response._content=responses[url]
+   return response
+  desk=Desk(self.p/'runs',backend=FakeParts(),ua='Tester test@example.com')
+  with patch('requests.get',side_effect=get) as request,patch('integrated_desk.storage.time.sleep'),contextlib.redirect_stdout(io.StringIO()):
+   folder=desk.execute('NEW')
+  self.assertEqual([call.args[0] for call in request.call_args_list],[mapping_url,URL])
+  self.assertEqual(json.loads((folder/'sec_cache/index.json').read_text())[URL]['origin'],'SEC download')
+  self.assertEqual(json.loads((folder/'inputs/desk_input.json').read_text())['sec_source'],'live_edgar')
+  self.assertTrue((folder/'final_report.md').is_file())
+
  def test_unknown_ticker_spinoff_not_applicable_but_team_and_worksheet_run(self):
   _,folder=self.run_desk();self.assertIsNone(json.loads((folder/'inputs/spinoff.json').read_text()))
   self.assertIn('not applicable',(folder/'final_report.md').read_text());self.assertTrue((folder/'team/verified_report.md').exists())
+
+ def test_review_failure_publishes_only_reproducible_facts_and_replays(self):
+  backend=FakeParts()
+  def team(root,shared,ticker,*args):
+   folder=Path(root)/'team'
+   backend_team(root,shared,ticker,*args)
+   raw=(folder/'companyfacts_raw.json').read_bytes()
+   url='https://data.sec.gov/api/xbrl/companyfacts/CIK0000000001.json'
+   # Supply the same raw evidence through the packet for this fixture.
+   self.assertEqual(json.loads(shared.get(url)),json.loads(raw))
+   status={'status':'needs_review','semantic_completed':True,'unresolved_numbers':1}
+   put(folder/'run_status.json',status)
+   (folder/'verified_report.md').write_text('Unsupported draft claim: BUY.')
+   parts.complete_team_report(root,status)
+  backend_team=backend.team
+  backend.team=team
+  packet=local_packet(self.p/'packet')
+  team_files(self.p/'fixture')
+  shutil.copyfile(self.p/'fixture/companyfacts_raw.json',packet/'companyfacts_raw.json')
+  desk=Desk(self.p/'runs',backend=backend)
+  with patch('requests.get',side_effect=AssertionError('No network')),contextlib.redirect_stdout(io.StringIO()):
+   folder=desk.execute('TEST',reuse=packet)
+   replay=Desk(self.p/'replay').replay(folder)
+  final=(folder/'final_report.md').read_text()
+  self.assertEqual(json.loads((folder/'status.json').read_text())['status'],'completed_with_limitations')
+  self.assertIn('Completed with limitations',final)
+  self.assertIn('| Revenue | Current (annual) | 120 | USD |',final)
+  self.assertIn('## Worksheet',final)
+  self.assertNotIn('BUY',final)
+  self.assertEqual(final,(replay/'final_report.md').read_text())
+  data=json.loads((folder/'team/facts.json').read_text())
+  data['concepts']['revenue']['current']['val']=999
+  put(folder/'team/facts.json',data)
+  with self.assertRaisesRegex(ValueError,'differ from the source-backed SEC extraction'):
+   compose(folder)
+
  def test_dated_close_is_recorded_before_team_runs(self):
   from datetime import datetime
   cutoff=datetime.fromisoformat('2026-11-24T07:03:22-05:00')

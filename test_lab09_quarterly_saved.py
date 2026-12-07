@@ -91,11 +91,16 @@ class SavedQuarterTests(unittest.TestCase):
   c.outputs[FINANCIAL]['parts'][0]['claims'][0]['text']='Insight: Use the comparable quarter figures to assess demand.'
   findings=c.validation()[PARTS[2]]
   self.assertFalse(any('Missing quarterly analysis citations' in x for x in findings))
-  self.assertTrue(any('quote is absent' in x for x in findings))
+  self.assertFalse(any('quote is absent' in x for x in findings))
+  self.assertTrue((self.folder/'financial_analyst_literal_quotes_initial.json').exists())
   self.assertTrue((self.folder/'financial_analyst_quarter_aliases_initial.json').exists())
-  # An exact, supplied unavailable quote is required; no quote check is waived.
-  c.outputs[FINANCIAL]['parts'][0]['claims'][1]['evidence'][0]['quote']=self.sources['ratio:subject:price_to_earnings']['quote']
+  # The compiler uses the exact saved unavailable quote, with no arithmetic.
+  claim=c.outputs[FINANCIAL]['parts'][0]['claims'][1]
+  self.assertEqual(claim['evidence'][0]['quote'],self.sources['ratio:subject:price_to_earnings']['quote'])
+  claim['calculation_ids']=[]
   self.assertEqual(c.validation()[PARTS[2]],[])
+  claim['evidence'][0]['quote']=claim['evidence'][0]['quote'].replace('no annualization','annualized')
+  self.assertTrue(any('quote is absent' in x for x in c.validation()[PARTS[2]]))
 
  def test_explicit_quarter_claim_matches_heading_and_swapped_year_fails(self):
   record={'source_id':'10-Q:L1249','kind':'line','document':'10-Q','line':1249,'quote':self.data['source_lines']['1249'],'filing':self.data['facts']['selected_filing']['accessionNumber'],'period_end':'2026-09-30'}

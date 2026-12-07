@@ -9,7 +9,8 @@ python3.12 -m venv .venv
 cp .env.example .env
 ```
 
-Edit `.env` locally. Replace `API_KEY` with your Purdue GenAI Studio key. Do not commit `.env`, keys,
+Edit `.env` locally. Set `API_KEY` to your Purdue GenAI Studio key and
+`SEC_USER_AGENT` to your name and Purdue email. Do not commit `.env`, keys,
 credentials, virtual environments, downloaded filings or local run folders.
 The example contains placeholders only. `purdue_genai.json` contains public
 endpoint/model settings, not credentials. Purdue access to the configured
@@ -21,17 +22,16 @@ No model or SEC request is needed for the following entry-point checks:
 .venv/bin/python -B lab05_page.py --help
 ```
 
-Run a ticker with a [prepared local SEC packet](README.md#local-sec-inputs)
-or score a saved registry:
+Run a ticker using EDGAR or score a saved registry:
 
 ```bash
-.venv/bin/python -u -B desk.py TICKER --reuse-sec-inputs /path/to/packet
+.venv/bin/python -u -B desk.py TICKER
 .venv/bin/python -u -B desk.py screen --registry /path/to/registry.json
 ```
 
-The integrated desk reads SEC inputs locally. A saved screen preserves the
-registry's as-of date and warnings. If it selects a ticker, the team needs a
-local packet for that ticker and can call Purdue. An empty screen ends with
+The desk can reuse an [available local SEC packet](README.md#local-sec-inputs).
+A saved screen preserves the registry's as-of date and warnings. If it selects
+a ticker, the team reads that issuer's SEC evidence and can call Purdue. An empty screen ends with
 `Spinoff parts: not applicable` and `Run status: empty_screen`.
 
 Start the local page:
@@ -44,8 +44,9 @@ Open http://127.0.0.1:8080. The page starts the same `desk.py` command and shows
 the final report. It uses the local project environment. Stop it with Ctrl-C.
 
 The order is fixed in code: seeker (for screen), selection, team, worksheet,
-final report. The team retains its mandatory Verifier. Failed or unresolved
-team verification stops the pipeline and preserves the folder. The worksheet
+final report. The team retains its mandatory Verifier. If the draft still needs
+review, the desk can publish a limited summary from reproducible SEC facts and
+preserves the team's diagnostics. A source failure stops the pipeline. The worksheet
 reads the team's saved completion file; it does not fetch data or call a model.
 Its missing inputs remain unavailable. The final report contains the verified
 team report, then the worksheet. Hooks check the outputs.

@@ -214,6 +214,12 @@ class SavedEvidence:
                 for key in ('period_start','duration'):
                     if source.get(key) is not None and binding.get(key) is not None and source[key]!=binding[key]:
                         return 'wrong','Declared '+key+' differs from the original value column/text: '+str(binding[key]),None
+                if source.get('period_binding') and binding.get('method')=='table':
+                    for key in ('comparison_period_end','column_label','unit'):
+                        if binding.get(key) is not None and source.get(key) is not None and source[key]!=binding[key]:
+                            return 'wrong','Declared '+key+' differs from the original table: '+str(binding[key]),None
+                    if binding.get('column_label')=='change' and source.get('comparison_period_end') is None:
+                        return 'unsupported','The change column requires an explicit comparison end date.',None
                 if binding.get('method') in ('paired fiscal years','paired quarter periods'):
                     if not source.get('unit'):
                         return 'unsupported','Paired financial value has no declared unit.',None

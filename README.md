@@ -46,8 +46,6 @@ Run these commands from the repository root with Python 3.12. On macOS:
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements_lab08.txt
 if [ ! -f .env ]; then cp .env.example .env; fi
-.venv/bin/python desk.py --help
-.venv/bin/python lab05_page.py
 ```
 
 On Windows PowerShell:
@@ -56,17 +54,22 @@ On Windows PowerShell:
 py -3.12 -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements_lab08.txt
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
-.venv/Scripts/python.exe desk.py --help
-.venv/Scripts/python.exe lab05_page.py
 ```
 
-While `lab05_page.py` is running, open <http://127.0.0.1:8080>. To start a new
-analysis, set `API_KEY` in `.env` and prepare the ticker's
-[local SEC packet](#local-sec-inputs) before clicking Run.
+Set `API_KEY` to your Purdue GenAI Studio key and `SEC_USER_AGENT` to your name
+and Purdue email in `.env`. Replace `TICKER` with the U.S. issuer you want to
+analyze. The desk fetches required filings and XBRL facts from EDGAR when a
+local packet is unavailable.
 
-To run from the terminal, use the virtual environment's Python. Replace
-`TICKER`, the example timestamp, and the calendar with the ticker, its EDGAR
-acceptance timestamp (including the time-zone offset), and its exchange calendar.
+```bash
+.venv/bin/python -u -B desk.py TICKER
+```
+
+On Windows, run `.venv/Scripts/python.exe -u -B desk.py TICKER`.
+
+For a dated market-price lookup, add the ticker's EDGAR acceptance timestamp
+(including the time-zone offset) and exchange calendar. For an independently
+obtained LSEG close, use `--price PRICE` and keep the dated receipt with the run.
 
 On macOS:
 
@@ -85,12 +88,23 @@ the provider receipt at `inputs/closing_price.json`. If you obtained an
 independent close, use `--price PRICE` and retain the dated source with the
 run evidence. Quarterly mode does not annualize quarterly EPS for P/E.
 
+### EDGAR inputs and run status
+
+The desk requests the required public SEC files and records their URLs and
+checksums in the run's `sec_cache/`. The team reviews its draft before the
+worksheet starts. `Run status: completed` means the full report and worksheet
+are in `final_report.md`. When the team draft still needs review but the SEC
+facts can be reproduced, `completed_with_limitations` writes a financial
+summary and worksheet to `final_report.md`. That summary withholds the
+investment thesis and rating. The original draft and all verification marks
+remain in `team/`. Use `--mode quarterly` to analyze the latest original `10-Q`.
+Pass `--env-file PATH` to use an existing private configuration file.
+
 ### Local SEC inputs
 
-The integrated desk reads SEC evidence from disk. Put the prepared packet in
-`sec_inputs/TICKER/` for the browser or CLI. To use a packet in another folder,
-add `--reuse-sec-inputs PATH_TO_PACKET` to the CLI command. Update the packet
-before running a newer release.
+To reuse a saved packet, put it in `sec_inputs/TICKER/` for the browser or CLI,
+or pass `--reuse-sec-inputs PATH_TO_PACKET` in the CLI. Update the packet before
+running a newer release, or use `--live-sec` to skip it for a single CLI ticker.
 
 The packet contains the issuer identity in `company.json` (`ticker`, `title`,
 and `cik_str`), the saved filing-history rows in `filings.json` (an array in
@@ -108,9 +122,8 @@ and in the examples below.
 
 The desk can also reuse exact, checksum-validated filing documents from earlier
 runs in the same output directory. Use `--archive-cache-from PATH_TO_RUN` to
-include another run's archive. A missing required file stops the desk and the
-run log identifies the missing URL. Purdue model calls and the optional market
-price lookup are separate from SEC input.
+include another run's archive. Fresh runs fetch missing SEC responses from EDGAR.
+Purdue model calls and the optional market-price lookup are separate from SEC input.
 
 To repeat the spin-off weight comparison without downloads, run
 `.venv/bin/python -m spinoff_seeker.sensitivity PATH_TO_REGISTRY --start-date YYYY-MM-DD --factors PATH_TO_FACTORS`
@@ -155,8 +168,9 @@ excerpts; it cannot introduce a calculation from that file. The skill output is
 identified as skill output, not relabeled as an SEC filing.
 
 The **worksheet pipeline join** is `team/worksheet_input.json`. The completion
-adapter writes it only after passing team verification. The worksheet then
-reads this saved output plus `team/facts.json` and the saved raw facts. It never
+adapter writes it after the team passes verification or the desk reproduces
+the SEC facts for a limited financial summary. The worksheet reads that saved
+output plus `team/facts.json` and the saved raw facts. It never
 fetches a filing or calls a model. The project contained a reviewed worksheet
 Markdown file but no executable worksheet, business-output hook or Lab 05 page
 source; the new project-local adapters are `integrated_desk/worksheet.py`,
@@ -178,13 +192,14 @@ against saved inputs, and the exact final-report join. Hook-internal receipts
 live under `.desk_audit/`; they are not recursively passed back into the hook.
 `final_report.md` lists all read/cited filing accessions on its first line
 (including saved registry excerpts, distinguished in `filings_read.json`),
-followed by the team's verified report and then the worksheet. Each part and
-the hook print their elapsed seconds. Failure stops the command with the part
-name/error, preserving `status.json`, logs and the run folder.
+followed by either the verified team report or the limited financial summary,
+and then the worksheet. Each part and the hook print their elapsed seconds.
+A blocking failure preserves `status.json`, logs and the run folder.
 
 Offline replay verifies sealed input hashes, forbids network access, rechecks
-the team report using only identical completed cached semantic packets, reruns
-the deterministic worksheet, and rebuilds the join. It neither starts the
+the team report using identical completed cached semantic packets or reproduces
+the limited financial summary from saved SEC facts. Replay reruns the worksheet
+and rebuilds the join. It neither starts the
 seeker nor calls a model/tokenizer service. The command fails if the resulting
 final report is not byte-identical. Replay uses a new `runs/replay/` folder and
 does not overwrite the source run. `--team-run PATH` is an offline adoption
@@ -577,5 +592,5 @@ Team → Worksheet → Final pipeline. Those later nodes keep their normal data
 and model requirements. If there is no ranked ticker, they are not started;
 the command prints `Spinoff parts: not applicable` and `Run status: empty_screen`.
 Without `--registry`, `desk.py screen` looks for the latest saved registry in the
-project. If it finds none, it stops and asks for `--registry PATH`. A ranked
-ticker needs its own local SEC packet for the research stage.
+project. If it finds none, it stops and asks for `--registry PATH`. Research on
+the selected ticker uses EDGAR or an available local packet.

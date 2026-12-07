@@ -9,7 +9,7 @@ import re
 from quote_matching import paired_year_sentences,paired_quarter_sentences
 
 TOKEN=re.compile(r'(?<!\w)[-−]?\$?\d[\d,]*(?:\.\d+)?%?')
-DATE=re.compile(r'\b(?:[A-Z][a-z]+\.?\s+\d{1,2},\s+\d{4}|\d{4}-\d{2}-\d{2})\b')
+DATE=re.compile(r'\b(?:[A-Z][a-z]+\.?\s+\d{1,2}\s*,\s+\d{4}|\d{4}-\d{2}-\d{2})\b')
 YEAR=re.compile(r'\b(?:19|20)\d{2}\b')
 WORDS={'three':3,'six':6,'nine':9,'twelve':12,'thirteen':13,'fourteen':14,'sixteen':16,'seventeen':17}
 DURATION=re.compile(r'\b(\d+|'+ '|'.join(WORDS)+r')[\s-]+(weeks?|months?)(?:\s+ended)?\b',re.I)
@@ -28,12 +28,29 @@ def token_amount(match,text):
 
 
 def date_value(text):
+    text=re.sub(r'\s+,',',',text)
     text=re.sub(r'^Sept\.?\s','Sep ',text)
     text=re.sub(r'^([A-Za-z]+)\.\s',r'\1 ',text)
     for fmt in ('%B %d, %Y','%b %d, %Y','%Y-%m-%d'):
         try:return datetime.strptime(text,fmt).date()
         except ValueError:pass
     raise ValueError('Unrecognized date')
+
+
+def split_date_header(heading, years):
+    """Combine adjacent duration/month-day and year rows in a printed table."""
+    groups=[cell.strip() for cell in heading.split('|') if cell.strip()]
+    labels=[cell.strip() for cell in years.split('|') if cell.strip()]
+    if not groups or '|' not in heading or '|' not in years or not labels or not all(YEAR.fullmatch(label) for label in labels):
+        return []
+    dates=[re.fullmatch(r'(?:Years?|(?:[A-Za-z-]+|\d+)\s+(?:Months?|Weeks?))\s+Ended\s+([A-Za-z]+\.?\s+\d{1,2})\s*,?', cell, re.I)
+           for cell in groups]
+    if not all(dates) or len(labels)%len(groups):
+        return []
+    width=len(labels)//len(groups)
+    if width<2 or any(len(set(labels[i:i+width]))!=width for i in range(0,len(labels),width)):
+        return []
+    return [f'{dates[i//width][1]}, {year}' for i,year in enumerate(labels)]
 
 
 def unresolved(reason,method='unknown'):
@@ -103,6 +120,20 @@ class PeriodResolver:
                     try:entry=period(date_value(match[2]))
                     except ValueError:continue
                     entry['evidence']=[index+1];mappings.setdefault(match[1],[]).append(entry)
+            annual_headers=[]
+            for index,line in enumerate(lines):
+                cover=re.fullmatch(r'For the fiscal year ended ('+DATE.pattern+r')',line.strip(),re.I) if index<80 and document=='10-K' else None
+                if cover:
+                    annual_headers.append(([cover[1]], [index+1]))
+                if index+1<len(lines) and re.fullmatch(r'\s*\|\s*Years? Ended [^|]+',line,re.I):
+                    annual_headers.append((split_date_header(line,lines[index+1]),[index+1,index+2]))
+            for dates,evidence in annual_headers:
+                for date in dates:
+                    try:end=date_value(date)
+                    except ValueError:continue
+                    prior=mappings.setdefault(str(end.year),[])
+                    if prior and any(row['period_end']==end.isoformat() for row in prior):continue
+                    prior.append({**period(end),'evidence':evidence})
             self.calendars[document]={year:rows[0] for year,rows in mappings.items()
                 if len({(r['period_start'],r['period_end'],r['duration']) for r in rows})==1}
 
@@ -168,6 +199,15 @@ class PeriodResolver:
             cells=[c.strip() for c in text.split('|') if c.strip()]
             if any(re.fullmatch(r'(?:current|prior|previous|comparative|latest)(?:\s+(?:year|period|quarter))?',c,re.I) for c in cells):
                 return unresolved('Relative period labels do not establish absolute dates.','table')
+            # Comparative columns report change against the explicit prior date
+            # in their own duration group, including quarter and YTD tables.
+            if (len(cells)==count and count%3==0 and
+                all(DATE.fullmatch(cells[i]) and DATE.fullmatch(cells[i+1])
+                    and cells[i+2].casefold()=='change'
+                    and date_value(cells[i])>date_value(cells[i+1]) for i in range(0,count,3))):
+                column_labels=['current','prior','change']*(count//3)
+                dates=[cells[i-2] if label=='change' else cells[i] for i,label in enumerate(column_labels)]
+                header=(index,dates,True);break
             full=[DATE.fullmatch(c) for c in cells]
             years=[YEAR.fullmatch(c) for c in cells]
             if cells and (all(full) or all(years)):
@@ -180,6 +220,9 @@ class PeriodResolver:
                 header=(index,cells,all(full));break
         if header is None:return unresolved('No explicit matching period heading was found.','table')
         index,cells,full=header
+        if not full and index>0 and (dates:=split_date_header(lines[index-1],lines[index])):
+            cells,full=dates,True
+            label_evidence.append(index)
         for earlier in range(index-1,max(-1,index-5),-1):
             prior=lines[earlier]
             if not prior.strip() or not prior.replace('|','').strip():continue
@@ -229,6 +272,8 @@ class PeriodResolver:
             n=unit=None
             if len(durations)==1:n,unit=durations[0]
             elif len(durations)==count:n,unit=durations[column]
+            elif column_labels and column_labels[column] in ('current','prior','change') and count==3*len(durations):
+                n,unit=durations[column//3]
             elif len(durations)>1 and count==2*len(durations) and all(dates[i:i+2]==dates[:2] for i in range(0,count,2)):
                 n,unit=durations[column//2]
             elif durations or len(set(dates))!=len(dates):
@@ -239,6 +284,21 @@ class PeriodResolver:
             result['column_label']=column_labels[column]
             if '%' in column_labels[column]:result['unit']='percent'
             if column_labels[column]=='y/y %':result['comparison_period_end']=date_value(cells[-1]).isoformat()
+            if column_labels[column]=='change':result['comparison_period_end']=date_value(cells[column-1]).isoformat()
+        row=lines[line-1]
+        if row[span[0]:span[1]].endswith('%') or re.match(r'\s*%|\s*\|\s*%\s*(?:\||$)',row[span[1]:]):
+            result['unit']='percent'
+        elif 'unit' not in result and column_labels and column_labels[column]=='change':
+            return unresolved('Change column has no explicit percentage unit.','table')
+        elif 'unit' not in result:
+            # Require the immediate table introduction, optionally separated by
+            # duration and empty table rows, to establish the amount scale.
+            for j in range(index-1,max(-1,index-6),-1):
+                heading=lines[j].strip()
+                if not heading.strip('| ') or DURATION.search(heading) and heading.startswith('|'):continue
+                if re.search(r'\(dollars in millions\)\s*:\s*$',heading,re.I):
+                    result['unit']='USD millions';evidence.append(j+1)
+                break
         return {'status':'resolved','method':'table',**result,'column':column,
                 'number_span':list(span),'evidence':sorted(set(evidence))}
 

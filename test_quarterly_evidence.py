@@ -60,6 +60,27 @@ class QuarterParserTests(unittest.TestCase):
         self.assertEqual(rows[QUARTER_IDS[0]]['column'],2)
         self.assertEqual(rows[QUARTER_IDS[2]]['value'],'6.75')
 
+    def test_split_date_and_year_headers_support_prior_year_first(self):
+        text = '\n'.join([
+            'Consolidated Statements of Operations',
+            '(in millions, except per share data)',
+            '| Three Months Ended September 30, | Nine Months Ended September 30,',
+            '| 2025 | 2026 | 2025 | 2026',
+            'Total net sales | 100 | 120 | 280 | 340',
+            'Diluted earnings per share | 1.50 | 1.60 | 4.50 | 4.80',
+            'Weighted-average shares used in computation of earnings per share:',
+            'Diluted | 80 | 75 | 80 | 75',
+        ])
+        from equity_desk import release_lines
+        from period_binding import PeriodResolver
+        rows = self.parse(text, release_lines(text))
+        current, prior, eps, growth = (rows[key] for key in QUARTER_IDS)
+        self.assertEqual([(row['value'], row['column'], row['period_end']) for row in (current, prior, eps)],
+                         [('120', 1, '2026-09-30'), ('100', 0, '2025-09-30'), ('1.6', 1, '2026-09-30')])
+        self.assertEqual(growth['value'], '20')
+        binding = PeriodResolver({'release': text}).bind('release', 5, '120', column=1)
+        self.assertEqual((binding['period_end'], binding['duration']), ('2026-09-30', '3 months'))
+
     def test_ambiguous_missing_and_adjusted_evidence_has_no_annual_fallback(self):
         for text in [release_sample().replace('16 Weeks Ended','52 Weeks Ended'),
                      release_sample().replace('Total revenue |','Net sales |'),

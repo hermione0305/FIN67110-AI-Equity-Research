@@ -16,7 +16,9 @@ numeric literals in your claim text. The renderer supplies numerical values with
 filing, tag/line, period, unit and arithmetic. Never calculate, estimate a ratio,
 convert units, round a value, or compute a valuation in the model. Use the graph
 calculator results for supported extra ratios. Cite a ratio only if returned by Python,
-and include its source_id in calculation_ids. Include all required metric_ids,
+and include its source_id in calculation_ids when it has a value. Cite an
+unavailable ratio only to explain its saved reason, with no calculation.
+Include all required metric_ids,
 including prior facts and peer facts, so the renderer can show the full statement
 analysis. Explain different fiscal calendars and annual EPS versus quarterly EPS.
 Where a filing offers two definitions (GAAP/non-GAAP, continuing/total operations,

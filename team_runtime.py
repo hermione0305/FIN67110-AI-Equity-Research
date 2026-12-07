@@ -423,7 +423,7 @@ class ReportCompiler:
                 source['period_start']=binding.get('period_start');source['period_end']=binding.get('period_end')
                 if binding.get('period_start'):
                     source['start_basis']='Derived inclusively from the stated week duration and end date.'
-                for key in ('duration','column','number_span','unit'):
+                for key in ('duration','column','number_span','unit','column_label','comparison_period_end'):
                     if key in binding:source[key]=binding[key]
                 source['period_evidence']=[{'kind':'line','document':record['document'],'line':i,
                     'quote':self.periods.line(record['document'],i),'filing':record['filing']} for i in binding.get('evidence',[])]

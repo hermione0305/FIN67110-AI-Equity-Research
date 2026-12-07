@@ -52,7 +52,7 @@ class Jobs:
   manifests=sorted(self.output.glob('*/manifest.json'),key=lambda p:p.stat().st_mtime,reverse=True)
   for path in manifests:
    data=json.loads(path.read_text());report=path.parent/'final_report.md'
-   if data.get('status') in ('completed','empty_screen') and report.is_file() and digest(report)==data.get('final_sha256'):
+   if data.get('status') in ('completed','completed_with_limitations','empty_screen') and report.is_file() and digest(report)==data.get('final_sha256'):
     identifier=uuid4().hex
     with self.lock:self.jobs[identifier]={'id':identifier,'status':'completed','lines':['Opened a completed saved desk report.'],'folder':str(path.parent),'error':None}
     return {'id':identifier}

@@ -11,6 +11,7 @@ from datetime import date
 import json
 import re
 from quote_matching import quote_matches, direct_quote_matches
+from period_binding import quote_token_span
 from quarterly_evidence import quarter_records, QUARTER_IDS
 from repair_context import compact_repair_packet
 
@@ -362,12 +363,13 @@ def check_claim(claim, sources, allowed, role):
             issues.append('Research claims must quote a document line.')
         elif source.get('source_class')=='skill-output' and re.search(r'\d',claim.get('text','')) and not direct_quote_matches(claim['text'],source['quote']):
             issues.append('A numerical skill claim must be a literal file excerpt; roles cannot recompute or derive skill numbers.')
-    cited_ratios = {c['source_id'] for c in claim.get('evidence', [])
-                    if sources.get(c['source_id'], {}).get('kind') == 'ratio'}
+    ratio_records = {c['source_id']:sources[c['source_id']] for c in claim.get('evidence', [])
+                     if sources.get(c['source_id'], {}).get('kind') == 'ratio'}
+    unavailable = {key for key,source in ratio_records.items() if source.get('value') is None}
     calculations = set(claim.get('calculation_ids', []))
     if role == RESEARCH and calculations:
         issues.append('Research cannot introduce calculations.')
-    if role == FINANCIAL and cited_ratios != calculations:
+    if role == FINANCIAL and ratio_records.keys() - unavailable != calculations - unavailable:
         issues.append('Every ratio citation must have its Python calculation_id and arithmetic.')
     for key in calculations:
         if key not in allowed or sources.get(key, {}).get('kind') != 'ratio':
@@ -432,7 +434,7 @@ class StrategyManager:
         if role in (RESEARCH, FINANCIAL):
             expected['format_rules'] = [
                 'Return every requested part exactly once with nonempty supported claims. Never resolve an issue by emptying a section.',
-                'Copy evidence.quote literally from the assigned record.quote, preferably the complete quote. Do not rewrite punctuation, spaces, dates, amounts, or start=instant fields.',
+                'Copy the shortest contiguous excerpt of the assigned record.quote that supports the claim. Keep each fact’s description, period and units. For qualitative claims select excerpts without unrelated financial values, product versions or statutory identifiers.',
                 'A source ID is not a quotation. Each evidence object needs both source_id and the literal quote.',
                 'Direct quotes must be exact contiguous source excerpts, with no inserted ellipses. Quote the full source sentence when values are paired by year; retain all paired years and values and the governing unit evidence.',
                 'Preserve valid claims and fix only the identified defects; do not discard the analysis.']
@@ -440,7 +442,7 @@ class StrategyManager:
                 expected['format_rules'].extend([
                     'claim.text must contain NO digits, including dates, years, amounts, percentages, or numbered labels. Put them only in evidence.quote and selected metric_ids.',
                     ('Explain quarter and separately labeled year-to-date performance, peers and definitions in words; no annualization. Python renders all numerical metrics and arithmetic.' if getattr(self.desk.args,'mode','annual')=='quarterly' else 'Explain annual performance, quarter, peers and definitions in words; Python renders all numerical metrics and arithmetic.'),
-                    'Every cited ratio source_id must also appear in that claim.calculation_ids.'])
+                    'Every cited ratio with a value must appear in that claim.calculation_ids. Cite an unavailable ratio only to explain why it is unavailable, with the exact supplied quotation and no calculation.'])
                 expected['required_quarter_metric_ids']=self.bundle.required_quarter_metrics
                 if getattr(self.desk.args,'mode','annual')=='quarterly':
                     expected['required_quarter_sources']={key:deepcopy(self.bundle.sources[key]) for key in self.bundle.required_quarter_metrics}
@@ -459,6 +461,24 @@ class StrategyManager:
         schema = ADVISOR_SCHEMA if role == ADVISOR else analyst_schema(titles)
         output = self.calls.call(role, self.packet(role, titles, feedback), schema,
                                  calculator=self.bundle.calculator if role == FINANCIAL else None)
+        if role in (RESEARCH, FINANCIAL):
+            restorations=[]
+            for part in output.get('parts', []):
+                for claim in part.get('claims', []):
+                    for citation in claim.get('evidence', []):
+                        key=citation['source_id'];quote=citation['quote']
+                        original=self.bundle.sources.get(key,{}).get('quote','')
+                        if not quote.strip() or not original or direct_quote_matches(quote,original):continue
+                        span=quote_token_span(original,quote,0,len(quote))
+                        if span:
+                            literal=original[slice(*span)]
+                            if direct_quote_matches(literal,original):
+                                citation['quote']=literal
+                                restorations.append({'source_id':key,'submitted_quote':quote,'saved_literal':literal})
+            if restorations:
+                suffix='repair' if feedback else 'initial'
+                save_json(self.desk.folder()/f"{role.lower().replace(' ','_')}_literal_quotes_{suffix}.json",
+                          {'restorations':restorations})
         if role == FINANCIAL:
             if getattr(self.desk.args,'mode','annual')=='quarterly':
                 from quarterly_mode import canonicalize_quarter_citations

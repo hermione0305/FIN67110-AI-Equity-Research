@@ -106,6 +106,24 @@ class PeriodBindingTests(unittest.TestCase):
         values={e['value']:e['source']['period_end'] for e in entries}
         self.assertEqual(values['500'],'2026-08-30');self.assertEqual(values['450'],'2025-08-31')
 
+    def test_table_with_change_columns_keeps_quarter_and_ytd_distinct(self):
+        _,entries=self.compile([
+            'The table reports revenue (dollars in millions):',
+            '| Three Months Ended | Nine Months Ended',
+            '| June 27, 2026 | June 28, 2025 | Change | June 27, 2026 | June 28, 2025 | Change',
+            'Revenue | $ | 45,781 | $ | 41,198 | 11% | $ | 149,403 | $ | 134,161 | 11%'])
+        sources=[e['source'] for e in entries]
+        self.assertEqual([row['duration'] for row in sources],['3 months']*3+['9 months']*3)
+        self.assertEqual([row['period_end'] for row in sources],['2026-06-27','2025-06-28','2026-06-27']*2)
+        self.assertEqual([row['unit'] for row in sources],['USD millions','USD millions','percent']*2)
+        self.assertEqual([row.get('comparison_period_end') for row in sources],
+                         [None,None,'2025-06-28']*2)
+        evidence=SavedEvidence(self.folder)
+        self.assertTrue(all(evidence.code_check(entry)[0]=='correct' for entry in entries))
+        for key,value in [('comparison_period_end','2024-06-28'),('duration','9 months'),('unit','USD millions')]:
+            bad=deepcopy(entries[2]);bad['source'][key]=value
+            self.assertEqual(evidence.code_check(bad)[0],'wrong')
+
     def test_parallel_values_follow_their_explicit_dates(self):
         _,entries=self.compile(['We operated 939, 914, and 890 warehouses at August 30, 2026, August 31, 2025, and September 1, 2024.'])
         values={e['value']:e['source']['period_end'] for e in entries}

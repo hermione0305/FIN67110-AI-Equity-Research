@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from uuid import uuid4
 from . import parts,worksheet
-from .storage import SharedSEC,put,digest
+from .storage import SharedSEC,TeamSEC,put,digest
 from .hook import Hook
 
 PROJECT=Path(__file__).resolve().parents[1]
@@ -29,6 +29,11 @@ def compose(root):
   if row.get('documents'):
    citations.append(row['form']+' '+acc+' — '+row['documents'][0])
  first='Filings read: '+('; '.join(citations) or 'none')
+ evidence_report=root/'team/evidence_report.md'
+ if evidence_report.exists():
+  from .evidence_report import render
+  if evidence_report.read_text()!=render(root):raise ValueError('Evidence report differs from the checked SEC facts')
+  return first+'\n\n'+evidence_report.read_text().rstrip()+'\n\n---\n\n'+(root/'worksheet/worksheet.md').read_text()
  if not (root/'team/verified_report.md').exists():return first+'\n\nSpinoff parts: not applicable\n\nNo ranked ticker was available. Agent team and worksheet: not applicable.\n'
  team=(root/'team/verified_report.md').read_text();_,_,body=team.partition('\n')
  view=(root/'worksheet/worksheet.md').read_text()
@@ -92,7 +97,7 @@ class Desk:
   # This saved completion artifact is the pipeline join. The worksheet is
   # launched only after it exists and consumes the verified team run it names.
   put(self.root/'team/worksheet_input.json',{'producer':'agent-team completion adapter',
-      'verified_report':'verified_report.md','facts':'facts.json',
+      'verified_report':'evidence_report.md' if (self.root/'team/evidence_report.md').exists() else 'verified_report.md','facts':'facts.json',
       'rules':json.loads((self.root/'inputs/worksheet_rules.json').read_text()),
       'spinoff':json.loads((self.root/'inputs/spinoff.json').read_text())})
   return self.root/'team/worksheet_input.json'
@@ -103,12 +108,13 @@ class Desk:
   put(self.root/'manifest.json',{'format':1,'ticker':self.ticker,'artifacts':files,'final_sha256':digest(self.root/'final_report.md'),'status':status})
   self.hook.scan();print('Run status: '+status,flush=True);print('Run folder: '+str(self.root.resolve()),flush=True);print('Final report: '+str((self.root/'final_report.md').resolve()),flush=True)
   return self.root
- def execute(self,target,*,mode='auto',price=None,registry=None,team_run=None,reuse=None,start=None,discovery_start=date(1994,1,1),worksheet_source=None,reviewed_worksheet=None,archive_cache_from=(),price_cutoff=None,price_calendar="NYSE"):
+ def execute(self,target,*,mode='auto',price=None,registry=None,team_run=None,reuse=None,start=None,discovery_start=date(1994,1,1),worksheet_source=None,reviewed_worksheet=None,archive_cache_from=(),price_cutoff=None,price_calendar="NYSE",live_sec=False):
   started=datetime.now().astimezone();stamp=started.strftime('%Y-%m-%d_%H-%M-%S_%f%z')+'_'+uuid4().hex[:10]
   screen=target.lower()=='screen';self.ticker=None if screen else target.upper()
   if not screen and not TICKER.fullmatch(self.ticker):raise ValueError('Invalid ticker')
+  if live_sec and (screen or team_run or reuse):raise ValueError('Live EDGAR requires a fresh run on one ticker without a local packet')
   self.output.mkdir(exist_ok=True,parents=True);self.root=self.output/(('SCREEN' if screen else self.ticker)+'_'+stamp);self.root.mkdir()
-  self.hook=Hook(self.root,self.forbidden);self.shared=SharedSEC(self.root,offline=True,archive_runs=archive_cache_from,
+  self.hook=Hook(self.root,self.forbidden);self.shared=SharedSEC(self.root,user_agent=self.ua,offline=bool(team_run),archive_runs=archive_cache_from,
                         discover_archives=not team_run)
   try:
    def ingest():
@@ -118,7 +124,8 @@ class Desk:
      receipt=read_close(self.ticker,price_cutoff,calendar_name=price_calendar)
      put(self.root/'inputs/closing_price.json',receipt)
      price=float(receipt['close'])
-    put(self.root/'inputs/desk_input.json',{'target':target,'ticker':self.ticker,'started_at':started.isoformat(),'mode':mode,'price':price})
+    desk_input={'target':target,'ticker':self.ticker,'started_at':started.isoformat(),'mode':mode,'price':price}
+    put(self.root/'inputs/desk_input.json',desk_input)
     shutil.copyfile(PROJECT/'worksheet_rules.json',self.root/'inputs/worksheet_rules.json')
     shutil.copyfile(PROJECT/'spinoff_seeker/factors.json',self.root/'inputs/factors.json')
     if worksheet_source:
@@ -127,11 +134,20 @@ class Desk:
     if team_run:public_seed(team_run,self.root/'inputs/team_seed')
     if self.ticker and not team_run:load_sec_inputs()
    def load_sec_inputs():
-    from sec_reuse import seed
     source=Path(reuse).expanduser() if reuse else PROJECT/'sec_inputs'/self.ticker
+    if live_sec or (not reuse and not source.exists()):
+     from equity_desk import SEC,resolve
+     print(f'Looking up {self.ticker} in SEC EDGAR',flush=True)
+     identity=resolve(TeamSEC(self.shared).json(f'{SEC}/files/company_tickers.json'),self.ticker)
+     put(self.root/'inputs/sec_seed/company.json',identity)
+     input_path=self.root/'inputs/desk_input.json'
+     desk_input=json.loads(input_path.read_text())
+     desk_input['sec_source']='live_edgar'
+     put(input_path,desk_input)
+     return
     if not source.is_dir():
-     raise ValueError(f'Local SEC packet missing for {self.ticker}: {source}. '
-                      'Place the saved packet there or use --reuse-sec-inputs PATH.')
+     raise ValueError(f'Local SEC packet missing for {self.ticker}: {source}.')
+    from sec_reuse import seed
     required=('company.json','filings.json','companyfacts_raw.json')
     missing=[name for name in required if not (source/name).is_file()]
     if missing:raise ValueError(f'Local SEC packet for {self.ticker} is missing: '+', '.join(missing))
@@ -144,7 +160,7 @@ class Desk:
    if screen:
     asof=started.date();factors=json.loads((self.root/'inputs/factors.json').read_text());start=start if registry else (start or asof-timedelta(days=factors['window_days']))
     registry=registry or self.backend.latest_registry(PROJECT)
-    if not registry:raise ValueError('Screen requires a saved registry. Supply --registry PATH; SEC is disabled.')
+    if not registry:raise ValueError('Screen requires a saved registry. Supply --registry PATH.')
     row=self.phase('Seeker',lambda:self.backend.saved_seeker(self.root,registry,start,asof,factors))
     def select():
      if row is None:return None
@@ -153,7 +169,7 @@ class Desk:
      self.rename(ticker,stamp);self.ticker=ticker;return ticker
     self.phase('Selection',select)
     skill_asof=json.loads((self.root/'seeker/run_status.json').read_text()).get('asof',str(asof))
-    if self.ticker:self.phase('Local SEC inputs',load_sec_inputs)
+    if self.ticker:self.phase('SEC inputs',load_sec_inputs)
    else:
     source=Path(registry) if registry else self.backend.latest_registry(PROJECT)
     identity=next((self.root/'inputs'/name/'company.json' for name in ('team_seed','sec_seed') if (self.root/'inputs'/name/'company.json').exists()),None)
@@ -180,7 +196,7 @@ class Desk:
    else:joined=self.phase('Team',lambda:self.team_join(lambda:self.backend.team(self.root,self.shared,self.ticker,mode,price,self.key)))
    self.phase('Worksheet',lambda:worksheet.run(joined))
    self.phase('Final',lambda:(self.root/'final_report.md').write_text(compose(self.root)))
-   return self.finish('completed')
+   return self.finish('completed_with_limitations' if (self.root/'team/evidence_report.md').exists() else 'completed')
   except Exception as exc:
    failure=exc if isinstance(exc,PartFailure) else PartFailure('Desk',self.redact(exc),self.root)
    put(self.root/'status.json',{'status':'failed','part':failure.part,'error':failure.error,'order':self.order})
@@ -192,7 +208,7 @@ class Desk:
   """No SEC, model or tokenizer fetches. Rebuild the view from sealed inputs."""
   from unittest.mock import patch
   source=Path(source).resolve();manifest=json.loads((source/'manifest.json').read_text())
-  if manifest['status'] not in ('completed','empty_screen'):raise ValueError('Only a completed desk or an empty-screen result can be replayed')
+  if manifest['status'] not in ('completed','completed_with_limitations','empty_screen'):raise ValueError('Only a completed desk or an empty-screen result can be replayed')
   for name,sha in manifest['artifacts'].items():
    p=(source/name).resolve()
    if not p.is_relative_to(source) or not p.is_file() or digest(p)!=sha:raise ValueError('Replay input changed or missing: '+name)
@@ -209,6 +225,17 @@ class Desk:
     self.phase('Inputs',ingest)
     if manifest['status']=='completed':
      joined=self.phase('Team',lambda:self.team_join(lambda:self.backend.import_team(self.root,source/'team',self.shared,self.ticker)))
+    elif manifest['status']=='completed_with_limitations':
+     def rebuild_evidence():
+      from .evidence_report import render
+      team=self.root/'team';team.mkdir()
+      for filename in ('company.json','companyfacts_raw.json','facts.json','run_status.json','verification_facts.json',
+                       'selected_filings.json','verified_report.md','verifier_output.json'):
+       rel='team/'+filename
+       if rel in manifest['artifacts']:shutil.copyfile(source/rel,team/filename)
+      (team/'evidence_report.md').write_text(render(self.root),encoding='utf-8')
+     joined=self.phase('Team',lambda:self.team_join(rebuild_evidence))
+    if manifest['status']!='empty_screen':
      self.phase('Worksheet',lambda:worksheet.run(joined))
     self.phase('Final',lambda:(self.root/'final_report.md').write_text(compose(self.root)))
     if digest(self.root/'final_report.md')!=manifest['final_sha256']:raise ValueError('Offline replay final report differs from the saved report')
