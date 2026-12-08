@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from quarterly_mode import canonicalize_quarter_citations
 from quarterly_evidence import QUARTER_IDS
-from desk_verifier import SavedEvidence,report_numbers
+from desk_verifier import PERIOD_LABELS,SavedEvidence,report_numbers,visible_number_contexts
 from research_roles import FINANCIAL,check_claim
 from team_runtime import ReportCompiler
 from equity_desk import calculate
@@ -59,6 +59,18 @@ class SavedQuarterTests(unittest.TestCase):
   self.assertTrue(check_claim(claim,self.sources,set(self.sources),FINANCIAL))
   claim['evidence'][0]['quote']=record['quote']
   self.assertEqual(check_claim(claim,self.sources,set(self.sources),FINANCIAL),[])
+ def test_available_pe_visible_claim_names_annual_eps_period_and_definition(self):
+  record={'source_id':'ratio:subject:price_to_earnings','kind':'ratio','value':'10.7',
+          'inputs':[{'name':'a','value':'13.49','kind':'fact','source_id':'fact:subject:eps',
+                     'tag':'us-gaap:EarningsPerShareDiluted','period_start':'2024-11-01',
+                     'period_end':'2025-10-31','filing':'0000794170-25-000112','unit':'USD/shares'},
+                    {'name':'b','value':'144.64','kind':'price'}]}
+  rendered=self.compiler().metric(record)
+  self.assertIn('price / FY2025 GAAP diluted EPS',rendered)
+  self.assertIn('annual basis, not TTM',rendered)
+  checked=rendered+'\n'+PERIOD_LABELS
+  entry=visible_number_contexts(checked,report_numbers(checked))[0]
+  self.assertIn('FY2025 GAAP diluted EPS',entry['visible_context'])
  def test_contiguous_quarter_heading_binds_metrics_not_product_identifier(self):
   evidence=SavedEvidence(self.folder)
   for line,value in [(1247,'73'),(1247,'677'),(1249,'30'),(1249,'63.9'),(1251,'48'),(1253,'17')]:

@@ -1,0 +1,84 @@
+{
+  "user_price": 144.64,
+  "documents": {
+    "10-K": "0000794170-25-000112",
+    "10-Q": "0000794170-26-000102",
+    "8-K": "0000794170-26-000118",
+    "earnings_release_99_1": "0000794170-26-000118",
+    "seeker_output": "skill:spinoff"
+  },
+  "definitions": {
+    "definition:subject:RevenueFromContractWithCustomerIncludingAssessedTax": {
+      "source_id": "definition:subject:RevenueFromContractWithCustomerIncludingAssessedTax",
+      "kind": "definition",
+      "quote": "Amount, including tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value-added and excise.",
+      "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:Revenues": {
+      "source_id": "definition:subject:Revenues",
+      "kind": "definition",
+      "quote": "Amount of revenue recognized from goods sold, services rendered, insurance premiums, or other activities that constitute an earning process. Includes, but is not limited to, investment and interest income before deduction of interest expense when recognized as a component of revenue, and sales and trading gain (loss).",
+      "tag": "us-gaap:Revenues",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": false
+    },
+    "definition:subject:OperatingIncomeLoss": {
+      "source_id": "definition:subject:OperatingIncomeLoss",
+      "kind": "definition",
+      "quote": "The net result for the period of deducting operating expenses from operating revenues.",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:NetIncomeLoss": {
+      "source_id": "definition:subject:NetIncomeLoss",
+      "kind": "definition",
+      "quote": "The portion of profit or loss for the period, net of income taxes, which is attributable to the parent.",
+      "tag": "us-gaap:NetIncomeLoss",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:EarningsPerShareDiluted": {
+      "source_id": "definition:subject:EarningsPerShareDiluted",
+      "kind": "definition",
+      "quote": "The amount of net income (loss) for the period available to each share of common stock or common unit outstanding during the reporting period and to each share or unit that would have been outstanding assuming the issuance of common shares or units for all dilutive potential common shares or units outstanding during the reporting period.",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:StockholdersEquity": {
+      "source_id": "definition:subject:StockholdersEquity",
+      "kind": "definition",
+      "quote": "Total of all stockholders' equity (deficit) items, net of receivables from officers, directors, owners, and affiliates of the entity which are attributable to the parent. The amount of the economic entity's stockholders' equity attributable to the parent excludes the amount of stockholders' equity which is allocable to that ownership interest in subsidiary equity which is not attributable to the parent (noncontrolling interest, minority interest). This excludes temporary equity and is sometimes called permanent equity.",
+      "tag": "us-gaap:StockholdersEquity",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {
+      "source_id": "definition:subject:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+      "kind": "definition",
+      "quote": "Amount of stockholders' equity (deficit), net of receivables from officers, directors, owners, and affiliates of the entity, attributable to both the parent and noncontrolling interests. Amount excludes temporary equity. Alternate caption for the concept is permanent equity.",
+      "tag": "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": false
+    },
+    "definition:subject:NetCashProvidedByUsedInOperatingActivities": {
+      "source_id": "definition:subject:NetCashProvidedByUsedInOperatingActivities",
+      "kind": "definition",
+      "quote": "Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities.",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:PaymentsToAcquirePropertyPlantAndEquipment": {
+      "source_id": "definition:subject:PaymentsToAcquirePropertyPlantAndEquipment",
+      "kind": "definition",
+      "quote": "The cash outflow associated with the acquisition of long-lived, physical assets that are used in the normal conduct of business to produce goods and services and not intended for resale; includes cash outflows to pay for construction of self-constructed assets.",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    }
+  }
+}

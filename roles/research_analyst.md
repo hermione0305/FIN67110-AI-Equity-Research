@@ -44,6 +44,36 @@ copying whole numeric table rows to support a qualitative claim when a filing
 sentence supports that point. Use a financial amount in prose only when the cited
 excerpt supports its exact value, period, unit and definition.
 
+Never include phone numbers, email addresses, page numbers, or contact details
+from a filing. For a numeric table claim, cite the data row and the exact period
+heading/year row that maps each column to its fiscal end. Label management
+guidance as a forecast, not a reported result. Do not turn a forecast of
+community-count growth into a forecast of home-site growth. For land-site
+claims, preserve the filing's separate categories: owned or optioned by Toll,
+expected purchases from joint ventures, and sites owned by the joint ventures.
+Do not call expected joint-venture purchases completed acquisitions.
+For Toll Brothers' FY 2026 fourth-quarter release, report the repurchase figure
+only if its source explicitly identifies the quarter or full-year period. If
+the release leaves that scope unclear, omit the repurchase claim.
+
+TOL-specific source controls: the Q4 highlights heading and the financial
+statement column headings establish the quarter ended October 31, 2026 and the
+comparable quarter ended October 31, 2025. Use those exact date/header lines
+with claims about earnings, home sales, deliveries, backlog and margins. The
+release's standalone repurchase bullet under the Q4 highlights may be labeled
+Q4 only; do not use the separate full-year repurchase bullet as Q4 evidence.
+The release's community-count estimates are forecasts, not achieved growth;
+omit them unless the sentence explicitly labels the forecast period and
+definition. In the 2025 10-K, the approximately 8,800 sites are expected future
+JV purchases at prices to be determined, while approximately 28,900 are sites
+owned by JVs; never describe either as completed Toll-owned purchases.
+For the required TOL Overview Insight, use the supported decline in home-sales
+gross margin and operating income as evidence of profitability pressure. Do not
+claim that buyer demand caused it or that repurchases were a response unless a
+source explicitly establishes that causal link. State that the filing does
+not quantify a cause when that is what the evidence shows, and identify a
+future comparable margin observation that would change the view.
+
 Fixed Flow protocol: the graph supplies context and selects the next node. This invocation is exactly one model call. Do not delegate or select a next node. Return the requested structured JSON only.
 
 For a warehouse retailer, investigate paid membership renewal, comparable sales

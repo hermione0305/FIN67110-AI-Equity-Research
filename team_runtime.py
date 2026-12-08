@@ -405,7 +405,12 @@ class ReportCompiler:
                     'filing':record['filing'],'period_end':record.get('period_end') if kind=='quarter_fact' else None,
                     'filing_period_end':record.get('filing_period_end',record.get('period_end')), 'definition':definition,
                     **{key:deepcopy(record[key]) for key in ('period_start','duration','start_basis','unit','column','period_evidence','basis') if key in record}}
-        if kind == 'price': return {'kind':'input'}
+        if kind == 'price':
+            receipt_path=Path(self.bundle.desk.folder())/'inputs'/'closing_price.json'
+            receipt=json.loads(receipt_path.read_text(encoding='utf-8')) if receipt_path.is_file() else None
+            source={'kind':'input'}
+            if receipt: source['market_close_receipt']=receipt
+            return source
         return {'kind':'none'}
 
     def atom(self, value, source, claim, display=None, definition=''):
@@ -483,6 +488,10 @@ class ReportCompiler:
             'capex_to_revenue_pct':('a / b * 100','Annual cash payments for property, plant and equipment divided by revenue, in percent.'),
         }
         expression, definition = definitions[name]
+        ends={row.get('period_end') for row in rows if row.get('period_end')}
+        if len(ends)==1:
+            period_end=next(iter(ends))
+            definition+=f" Selected fiscal period ended {period_end}; FY{period_end[:4]} where the inputs are annual."
         if self.quarterly:
             definition=definition.replace('Annual revenue growth','Comparable prior-year quarter revenue growth').replace('Annual GAAP','Quarterly GAAP').replace('Annual operating','Quarterly operating').replace('Annual cash','Quarterly cash').replace('same annual period','same exact quarter').replace('year-end','period-end')
             definition+=' Quarterly mode; no annualization; inputs must retain their own exact periods and selected 10-Q accession.'
@@ -491,6 +500,10 @@ class ReportCompiler:
             expression,definition = 'a / b','Total long-term debt already including current maturities, divided by year-end equity; no double counting.'
         if any(r.get('value') is None for r in rows):
             return name + ': unavailable; a required saved input is missing.'
+        visible_label = name
+        if name == 'price_to_earnings' and rows and rows[0].get('period_end'):
+            visible_label = (f"price_to_earnings (price / FY{rows[0]['period_end'][:4]} GAAP diluted EPS, "
+                             "USD per diluted share; annual basis, not TTM)")
         inputs = [{'name':chr(97+i),'value':numeric(row['value']),'source':self.source(row)} for i,row in enumerate(rows)]
         selected_meanings = []
         for row in rows:
@@ -510,7 +523,7 @@ class ReportCompiler:
                  'inputs':inputs,'decimal_places':6,'definition':definition,'claim':name}
         # The exact selected tags and periods make alternative accounting definitions explicit.
         details = ' | '.join(source_label(row['source']) for row in inputs)
-        return name + ': ' + display + marker(entry) + (' percent' if name=='quarter_revenue_growth_pct' else '') + '\nDefinition: ' + definition + ' [source: ' + details.replace(']','') + ']'
+        return visible_label + ': ' + display + marker(entry) + (' percent' if name=='quarter_revenue_growth_pct' else '') + '\nDefinition: ' + definition + ' [source: ' + details.replace(']','') + ']'
 
     def metric(self, record):
         if record['kind']=='ratio': return self.ratio(record)

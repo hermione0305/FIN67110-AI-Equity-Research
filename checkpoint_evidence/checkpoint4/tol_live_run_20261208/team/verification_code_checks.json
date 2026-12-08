@@ -1,0 +1,496 @@
+{
+  "N00003": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "24"
+  ],
+  "N00006": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "54"
+  ],
+  "N00007": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "49"
+  ],
+  "N00008": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "23"
+  ],
+  "N00010": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "25.5"
+  ],
+  "N00013": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "24"
+  ],
+  "N00014": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "3633862"
+  ],
+  "N00015": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "3423398"
+  ],
+  "N00016": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "4.11"
+  ],
+  "N00017": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "6.14781",
+      "display": "(3633862 / 3423398 - 1) * 100 = 6.14781",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "3633862",
+          "source": {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 199,
+            "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+            "filing": "0000794170-26-000118",
+            "period_end": "2026-10-31",
+            "filing_period_end": "2026-10-31",
+            "definition": "",
+            "period_start": null,
+            "duration": "3 months",
+            "start_basis": "Start date not stated; retain the explicit duration and end date.",
+            "unit": "USD thousands",
+            "column": 0,
+            "period_evidence": [
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 189,
+                "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 190,
+                "quote": "(Amounts in thousands, except per share data and percentages)",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 193,
+                "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 194,
+                "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 196,
+                "quote": "Revenues: | | | | | | | | | | |",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 197,
+                "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 198,
+                "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+                "filing": "0000794170-26-000118"
+              }
+            ],
+            "basis": "GAAP as reported; not adjusted."
+          }
+        },
+        {
+          "name": "b",
+          "value": "3423398",
+          "source": {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 199,
+            "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+            "filing": "0000794170-26-000118",
+            "period_end": "2025-10-31",
+            "filing_period_end": "2025-10-31",
+            "definition": "",
+            "period_start": null,
+            "duration": "3 months",
+            "start_basis": "Start date not stated; retain the explicit duration and end date.",
+            "unit": "USD thousands",
+            "column": 1,
+            "period_evidence": [
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 189,
+                "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 190,
+                "quote": "(Amounts in thousands, except per share data and percentages)",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 193,
+                "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 194,
+                "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 196,
+                "quote": "Revenues: | | | | | | | | | | |",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 197,
+                "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 198,
+                "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+                "filing": "0000794170-26-000118"
+              }
+            ],
+            "basis": "GAAP as reported; not adjusted."
+          }
+        }
+      ]
+    }
+  ],
+  "N00018": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "2.11"
+  ],
+  "N00019": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "2.53"
+  ],
+  "N00021": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "2217"
+  ],
+  "N00022": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "2598"
+  ],
+  "N00023": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "4.81"
+  ],
+  "N00024": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "5.49"
+  ],
+  "N00026": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "4097"
+  ],
+  "N00027": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "4647"
+  ],
+  "N00028": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "10966723000"
+  ],
+  "N00029": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "10846740000"
+  ],
+  "N00030": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1720614000"
+  ],
+  "N00031": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "2040187000"
+  ],
+  "N00032": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1346486000"
+  ],
+  "N00033": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1571195000"
+  ],
+  "N00034": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "13.49"
+  ],
+  "N00035": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "15.01"
+  ],
+  "N00036": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "8270663000"
+  ],
+  "N00037": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "7670928000"
+  ],
+  "N00038": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1112411000"
+  ],
+  "N00039": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1010167000"
+  ],
+  "N00040": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "86195000"
+  ],
+  "N00041": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "73643000"
+  ],
+  "N00042": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "1.106166",
+      "display": "(10966723000 / 10846740000 - 1) * 100 = 1.106166",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "10966723000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "10846740000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+            "period_start": "2023-11-01",
+            "period_end": "2024-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00043": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "15.689409",
+      "display": "1720614000 / 10966723000 * 100 = 15.689409",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "1720614000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "10966723000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00044": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "16.892743",
+      "display": "1346486000 / ((8270663000 + 7670928000) / 2) * 100 = 16.892743",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "1346486000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:NetIncomeLoss",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "8270663000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:StockholdersEquity",
+            "period_start": null,
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "c",
+          "value": "7670928000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:StockholdersEquity",
+            "period_start": null,
+            "period_end": "2024-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00045": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "1026216000",
+      "display": "1112411000 - 86195000 = 1026216000",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "1112411000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "86195000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00046": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "10.722016",
+      "display": "144.64 / 13.49 = 10.722016",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "13.49",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:EarningsPerShareDiluted",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD/shares"
+          }
+        },
+        {
+          "name": "b",
+          "value": "144.64",
+          "source": {
+            "kind": "input"
+          }
+        }
+      ]
+    }
+  ]
+}

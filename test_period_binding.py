@@ -7,7 +7,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 
-from period_binding import PeriodResolver
+from period_binding import PeriodResolver,TOKEN
 from team_runtime import ReportCompiler
 from desk_verifier import PERIOD_LABELS,SavedEvidence,report_numbers,Verifier
 from test_desk_verifier import Replies
@@ -61,6 +61,61 @@ class PeriodBindingTests(unittest.TestCase):
         self.assertEqual(evidence.code_check(wrong)[0],'wrong')
         dates='At October 31, 2025, there were 24 states. On Oct 31 2024, there were 23 states. Sales total $2,025.'
         self.assertEqual([row['value'] for row in report_numbers(dates+'\n'+PERIOD_LABELS)],['24','23','2025'])
+
+    def test_tol_quarter_highlights_bind_each_comparison_to_dated_table(self):
+        lines=['FY 2026\'s Fourth Quarter Financial Highlights (Compared to FY 2025\'s Fourth Quarter):',
+               '• Net income and earnings per diluted share were $381.4 million and $4.11, respectively, compared to net income of $446.7 million and $4.58 per diluted share in FY 2025\'s fourth quarter.',
+               '• Home sales revenues were $3.55 billion compared to $3.41 billion in FY 2025\'s fourth quarter; delivered homes were 3,432 compared to 3,443 in FY 2025\'s fourth quarter.',
+               '| Three Months Ended October 31, | | Year Ended October 31,',
+               '| 2026 | | 2025 | | 2026 | | 2025']
+        release='\n'.join(['']*10+lines+['']*5)
+        resolver=PeriodResolver({'earnings_release_99_1':release})
+        for line,value,expected,unit in ((12,'4.11','2026-10-31','USD/share'),
+                                          (12,'4.58','2025-10-31','USD/share'),
+                                          (13,'3.55','2026-10-31','USD billion'),
+                                          (13,'3.41','2025-10-31','USD billion'),
+                                          (13,'3432','2026-10-31','homes'),
+                                          (13,'3443','2025-10-31','homes')):
+            source_line=lines[line-11]
+            token=next(m for m in TOKEN.finditer(source_line)
+                       if m.group().replace('$','').replace(',','')==value)
+            binding=resolver.bind('earnings_release_99_1',line,token.group(),span=list(token.span()))
+            self.assertEqual(binding['status'],'resolved')
+            self.assertEqual(binding['period_end'],expected)
+            self.assertEqual(binding['unit'],unit)
+
+    def test_tol_quarter_repurchases_inherit_only_the_explicit_q4_section(self):
+        lines=['FY 2026\'s Fourth Quarter Financial Highlights (Compared to FY 2025\'s Fourth Quarter):',
+               '• The Company repurchased approximately 2.0 million shares at an average price of $138.95 per share for a total purchase price of $276.2 million.',
+               'Full FY 2026 Financial Highlights (Compared to Full FY 2025):',
+               '◦ The Company repurchased approximately 4.9 million shares at an average price of $143.39 per share for a total purchase price of $708.8 million.',
+               '| Three Months Ended October 31, | | Year Ended October 31,',
+               '| 2026 | | 2025 | | 2026 | | 2025']
+        release='\n'.join(['']*10+lines)
+        resolver=PeriodResolver({'earnings_release_99_1':release})
+        quarter=lines[1]; annual=lines[3]
+        for source_line,value,unit in ((12,'2.0','million shares'),(12,'138.95','USD/share'),
+                                        (12,'276.2','USD million')):
+            token=next(m for m in TOKEN.finditer(quarter) if m.group().replace('$','')==value)
+            binding=resolver.bind('earnings_release_99_1',source_line,token.group(),span=list(token.span()))
+            self.assertEqual((binding['status'],binding['period_end'],binding['unit']),
+                             ('resolved','2026-10-31',unit))
+        token=next(m for m in TOKEN.finditer(annual) if m.group().replace('$','')=='708.8')
+        self.assertEqual(resolver.bind('earnings_release_99_1',14,token.group(),span=list(token.span()))['status'],'unresolved')
+
+    def test_fiscal_years_before_respectively_percentages_keep_value_order(self):
+        claim=('In fiscal 2025 and 2024, approximately 54% and 49% of deliveries '
+               'were spec homes, respectively.')
+        resolver=PeriodResolver({'10-K':CALENDAR+'\n'+claim},bind_fiscal_changes=True)
+        rows=[]
+        for token in TOKEN.finditer(claim):
+            if token.group().endswith('%'):
+                rows.append(resolver.bind('10-K',2,token.group(),span=list(token.span())))
+        self.assertEqual([row['period_end'] for row in rows],['2025-08-31','2024-09-01'])
+        self.assertTrue(all(row['status']=='resolved' for row in rows))
+
+    def test_contact_phone_is_not_a_financial_claim(self):
+        self.assertEqual(report_numbers('FOR IMMEDIATE RELEASE | CONTACT: Person (215) 478-3820'),[])
 
     def test_draft_check_flags_wrong_year_before_the_repair_pass(self):
         quote=('Net contracts decreased 2% in fiscal 2025 compared to fiscal 2024, '

@@ -18,6 +18,11 @@ unavailable. Hermione Jiang completed the [human audit](../../../WEEK_7/KR_HUMAN
 The team approved the [client recommendation](../../../WEEK_7/CLIENT_DECISION_LOG.md)
 to defer opening a new position.
 
+For a period-by-period reconciliation of the quarter, release YTD data, earlier
+10-Q snapshot, annual valuation inputs, and remaining unavailable outputs, see
+the separate [resolved draft](../kroger_resolved_draft/README.md). It preserves
+this original run and does not change its automated verification status.
+
 ## Full stage artifacts
 
 The live-run package now includes the complete saved `skill/`, `team/`, and `worksheet/` directories. The Seeker output is at [`skill/seeker_output.txt`](skill/seeker_output.txt); team agent, Manager, Verifier, source, and node artifacts are under [`team/`](team/); and the worksheet inputs and rendered view are under [`worksheet/`](worksheet/). These show the pipeline inputs and outputs for this patched-clone KR run. The run passed configured automated numeric checks, while Hermione's hand audit separately found four missing Q3 disclosures; see the signed audit linked above.

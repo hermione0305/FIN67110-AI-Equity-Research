@@ -8,6 +8,7 @@ from __future__ import annotations
 import ast
 from copy import deepcopy
 from decimal import Decimal, InvalidOperation, localcontext, ROUND_HALF_UP
+from datetime import datetime
 import html
 import json
 from pathlib import Path
@@ -114,6 +115,11 @@ def source_label(source):
             label+='; period evidence='+', '.join(f"{s['document']}:L{s['line']}" for s in source.get('period_evidence',[]))
         return label
     if source.get('kind') == 'input':
+        receipt=source.get('market_close_receipt')
+        if receipt:
+            return (f"Dated regular-session close: {receipt.get('ticker')} {receipt.get('close')} USD/share on "
+                    f"{receipt.get('trading_date')}; source={receipt.get('source')}; field={receipt.get('price_field')}; "
+                    f"adjusted={receipt.get('adjusted')}; cutoff={receipt.get('cutoff')}; not an SEC filing")
         return 'Saved user price; not an SEC filing'
     return 'No source'
 
@@ -135,7 +141,8 @@ class SavedEvidence:
         self.texts = {p.stem: p.read_text(encoding='utf-8') for p in self.folder.glob('*.txt') if p.is_file()}
         self.periods=PeriodResolver(self.texts,bind_fiscal_changes=bind_fiscal_changes)
         self.files = {}
-        for name in ('facts.json', 'peers.json', 'verification_facts.json','quarterly_facts.json'):
+        for name in ('facts.json', 'peers.json', 'verification_facts.json','quarterly_facts.json',
+                     'selected_filings.json','company.json'):
             path = self.folder / name
             if path.exists():
                 self.files[name] = json.loads(path.read_text(encoding='utf-8'))
@@ -176,6 +183,25 @@ class SavedEvidence:
             price = self.aux.get('user_price')
             if price is None:
                 return 'unsupported', 'No saved user price exists.', None
+            receipt=source.get('market_close_receipt')
+            if receipt:
+                selected=self.files.get('selected_filings.json',{})
+                accepted=selected.get('8-K',{}).get('acceptanceDateTime')
+                try:
+                    close=dec(receipt['close'])
+                    cutoff=datetime.fromisoformat(receipt['cutoff'].replace('Z','+00:00'))
+                    close_time=datetime.fromisoformat(receipt['regular_session_close'].replace('Z','+00:00'))
+                    ticker=receipt['ticker']
+                    expected_ticker=self.files.get('company.json',{}).get('ticker')
+                    accepted_time=datetime.fromisoformat(accepted.replace('Z','+00:00')) if accepted else None
+                    valid=(ticker==expected_ticker and dec(price)==close and receipt.get('price_field')=='Close'
+                           and receipt.get('adjusted') is False and receipt.get('currency') in (None,'USD')
+                           and close_time<=cutoff and (accepted_time is None or cutoff<=accepted_time))
+                except (KeyError,TypeError,ValueError,InvalidOperation):
+                    valid=False
+                if not valid:
+                    return 'unsupported','Saved close receipt does not match the ticker, price, close field or filing cutoff.',None
+                return ('correct','Matches the saved dated, unadjusted regular-session close receipt.',numeric(close))
             return ('correct', 'Matches saved user price, not an SEC filing.', numeric(price)) if dec(value) == dec(price) else (
                 'wrong', 'Value differs from saved user price.', numeric(price))
         if kind == 'line':
@@ -296,6 +322,15 @@ class SavedEvidence:
 
 def report_numbers(report):
     excluded = [(m.start(), m.end()) for m in THESIS.finditer(report)]
+    # Phone numbers on contact lines are source metadata, not financial claims.
+    # Exclude only the telephone token, so other numeric content on a line can
+    # still be checked.
+    phone = re.compile(r'(?<!\d)(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]+\d{3}[\s.-]+\d{4}(?!\d)')
+    offset=0
+    for line in report.splitlines(keepends=True):
+        if re.search(r'\b(?:contact|telephone|phone|media contact|investor contact)\b',line,re.I):
+            excluded.extend((offset+m.start(),offset+m.end()) for m in phone.finditer(line))
+        offset+=len(line)
     # Annotations may split an identifier (ASC 450<!--...-->-30<!--...-->).
     # Match the visible text, then map back to original offsets. Do not exclude
     # monetary amounts merely because they occur near an accounting identifier.

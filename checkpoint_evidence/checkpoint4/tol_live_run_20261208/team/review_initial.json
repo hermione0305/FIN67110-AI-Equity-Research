@@ -1,0 +1,69 @@
+{
+  "Overview": [
+    "A quote is absent from the assigned source line or source record: 10-K:L80",
+    "A quote is absent from the assigned source line or source record: 10-K:L85",
+    "Put numbers in cited source records/metrics, not model-authored claim prose.",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L45",
+    "Claim 7: 525: Period cannot be independently established: Applicable prose does not establish one explicit period. / 535: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Quote is absent from source 10-K:L80 for the claim about the business model.",
+    "Quote is absent from source 10-K:L85 for the claim about operating in 24 states.",
+    "Numbers are embedded in claim prose rather than being cited from a source record.",
+    "Quote is absent from source earnings_release_99_1:L45 for the community‑count projection.",
+    "Claim 7 (community count 525‑535) lacks an explicit period; the prose does not link the number to a filing‑dated source.",
+    "Missing grounded Insight: the Overview contains an Insight, but it does not explicitly tie a filing‑supported driver to a quantified consequence (e.g., how much margin decline would affect profitability).",
+    "Repair: Provide exact source‑line quotes for the business‑model statement (10‑K line L80) and the geographic‑coverage statement (10‑K line L85). Replace any naked numbers with citations to the appropriate filing metric. Supply a source that documents the FY 2027 community‑count range and the date of that guidance. Add an Insight that links the margin‑reduction driver to a measurable impact on earnings or cash flow, citing the margin figure and the expected effect."
+  ],
+  "Market Positioning and Growth Outlook": [
+    "Put numbers in cited source records/metrics, not model-authored claim prose.",
+    "Put numbers in cited source records/metrics, not model-authored claim prose.",
+    "A quote is absent from the assigned source line or source record: 10-K:L145",
+    "A quote is absent from the assigned source line or source record: 10-K:L152",
+    "Put numbers in cited source records/metrics, not model-authored claim prose.",
+    "A quote is absent from the assigned source line or source record: 10-K:L212",
+    "A quote is absent from the assigned source line or source record: 10-K:L213",
+    "A quote is absent from the assigned source line or source record: 10-K:L430",
+    "Put numbers in cited source records/metrics, not model-authored claim prose.",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L41",
+    "Claim 3: $500,000: Number has no filing line, XBRL tag/period, or saved-input source. / $2: Number has no filing line, XBRL tag/period, or saved-input source. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 7: 8,500: Period cannot be independently established: Applicable prose does not establish one explicit period. / 9,500: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Numbers are placed in claim prose without corresponding source citations.",
+    "Quote missing from source 10‑K:L145 for the $500 k price‑point statistic.",
+    "Quote missing from source 10‑K:L152 for the >$2 M price‑point statistic.",
+    "Quote missing from source 10‑K:L212 for the backlog figure.",
+    "Quote missing from source 10‑K:L213 for the backlog‑value change explanation.",
+    "Quote missing from source 10‑K:L430 for the demand‑weakness attribution.",
+    "Quote missing from source earnings_release_99_1:L41 for the FY 2027 delivery guidance.",
+    "Claim 3 ($500 k and >$2 M price ranges) lacks filing line, XBRL tag, or period reference.",
+    "Claim 7 (8,500‑9,500 deliveries) lacks an explicit period reference.",
+    "Missing grounded Insight: no Insight statement is present in this section.",
+    "Repair: Attach a direct quote for each numeric statement from the indicated 10‑K lines (L145, L152, L212, L213, L430) and from the earnings release line L41. Include the filing period for each quote. Replace bare numbers with cited metrics. Add an Insight that ties a specific market‑positioning driver (e.g., the price‑point distribution) to an expected effect on revenue growth, referencing the appropriate source and period."
+  ],
+  "Valuation Insights": [
+    "Include a cited Insight: claim that explains a business implication.",
+    "No cited Insight is present; claims only state revenue and EPS disclosures without explaining a business implication.",
+    "Repair: Insert an Insight that connects the reported revenue growth (or margin) to a strategic outcome (e.g., ability to fund land acquisitions or affect valuation multiples). Cite the revenue‑growth ratio metric (ratio:subject:quarter_revenue_growth_pct) and the period it covers."
+  ],
+  "Future Developments and Strategic Recommendations": [
+    "A quote is absent from the assigned source line or source record: 10-K:L438",
+    "A quote is absent from the assigned source line or source record: 10-K:L429",
+    "Put numbers in cited source records/metrics, not model-authored claim prose.",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L45",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L36",
+    "Claim 1: 43,100: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 2: 8,800: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 4: 8: Number has no filing line, XBRL tag/period, or saved-input source. / 10%: Number has no filing line, XBRL tag/period, or saved-input source. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Quote missing from source 10‑K:L438 for the joint‑venture home‑site count.",
+    "Quote missing from source 10‑K:L429 for the spec‑home strategy description.",
+    "Numbers are embedded in prose without source citations.",
+    "Quote missing from source earnings_release_99_1:L45 for the community‑count target.",
+    "Quote missing from source earnings_release_99_1:L36 for the mortgage‑rate sensitivity comment.",
+    "Claim 1 (43,100 sites controlled) lacks an explicit period reference.",
+    "Claim 2 (8,800 additional sites) lacks an explicit period reference.",
+    "Claim 4 (8‑10% community‑count increase) lacks source and period for both the percentage and the numeric range.",
+    "Missing grounded Insight: no Insight statement is present in this section.",
+    "Repair: Provide direct quotes for the joint‑venture sites (10‑K L438) and the spec‑home strategy (10‑K L429). Cite the community‑count guidance from earnings_release_99_1:L45 and the mortgage‑rate sensitivity comment from L36, including the filing date. Replace all bare numbers with citations to filing‑based metrics and ensure each numeric claim includes a period. Add an Insight that explains how the planned land acquisitions or spec‑home expansion will impact future delivery capacity or profitability, referencing the appropriate source and period."
+  ],
+  "Investment Recommendation": [
+    "None – all code validation checks passed and the Advisor includes a required Insight tied to the deciding metric."
+  ]
+}

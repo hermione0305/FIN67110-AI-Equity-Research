@@ -1,0 +1,1761 @@
+[
+  {
+    "id": "N00003",
+    "number": "24",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "10-K",
+      "line": 80,
+      "quote": "We design, build, market, sell, and arrange financing for an array of luxury residential single-family detached home, attached home, master-planned, and urban low-, mid-, and high-rise communities. In recent years, we have pursued a strategy of broadening our product lines, price points and geographic footprint, as well as increasing the number of quick move-in (or “spec”) homes that we sell relative to our traditional build-to-order homes. We cater to luxury first-time, move-up, empty-nester (move-down), active-adult and second-home buyers in the United States. We also design, build, market, and sell high-density, high-rise urban luxury condominiums with third-party joint venture partners through Toll Brothers City Living ® (“City Living”). At October 31, 2025, we were operating in 24 states and in the District of Columbia.",
+      "filing": "0000794170-25-000112",
+      "period_end": "2025-10-31",
+      "filing_period_end": "2025-10-31",
+      "definition": "At October 31, 2025, we were operating in 24 states and in the District of Columbia.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "explicit date",
+        "period_end": "2025-10-31",
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          794,
+          796
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": null,
+      "number_span": [
+        794,
+        796
+      ],
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "10-K",
+          "line": 80,
+          "quote": "We design, build, market, sell, and arrange financing for an array of luxury residential single-family detached home, attached home, master-planned, and urban low-, mid-, and high-rise communities. In recent years, we have pursued a strategy of broadening our product lines, price points and geographic footprint, as well as increasing the number of quick move-in (or “spec”) homes that we sell relative to our traditional build-to-order homes. We cater to luxury first-time, move-up, empty-nester (move-down), active-adult and second-home buyers in the United States. We also design, build, market, and sell high-density, high-rise urban luxury condominiums with third-party joint venture partners through Toll Brothers City Living ® (“City Living”). At October 31, 2025, we were operating in 24 states and in the District of Columbia.",
+          "filing": "0000794170-25-000112"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00006",
+    "number": "54",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "10-K",
+      "line": 119,
+      "quote": "While historically most of our homes have been sold on a build-to-order basis where we do not begin construction of the home until we have a signed contract with a customer, over the past three years, we have increased the number of spec homes in most of our communities, which are homes started without a signed agreement with a customer. In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively. These homes allow us to compete more effectively with existing homes available in the market, especially for homebuyers that require a home within a short time frame. We sell our spec homes at various stages of construction, which allows many buyers of such homes to select their finishing options at our design studios. We determine our spec home strategy for each community based on local market factors and maintain a level of spec home inventory based on our current and planned sales pace and construction cadence for the community.",
+      "filing": "0000794170-25-000112",
+      "period_end": "2025-10-31",
+      "filing_period_end": "2025-10-31",
+      "definition": "In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "ordered parallel percentages",
+        "period_end": "2025-10-31",
+        "period_start": null,
+        "duration": null,
+        "unit": "percent",
+        "number_span": [
+          379,
+          382
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": null,
+      "number_span": [
+        379,
+        382
+      ],
+      "unit": "percent",
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "10-K",
+          "line": 7,
+          "quote": "For the fiscal year ended October 31 , 2025",
+          "filing": "0000794170-25-000112"
+        },
+        {
+          "kind": "line",
+          "document": "10-K",
+          "line": 119,
+          "quote": "While historically most of our homes have been sold on a build-to-order basis where we do not begin construction of the home until we have a signed contract with a customer, over the past three years, we have increased the number of spec homes in most of our communities, which are homes started without a signed agreement with a customer. In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively. These homes allow us to compete more effectively with existing homes available in the market, especially for homebuyers that require a home within a short time frame. We sell our spec homes at various stages of construction, which allows many buyers of such homes to select their finishing options at our design studios. We determine our spec home strategy for each community based on local market factors and maintain a level of spec home inventory based on our current and planned sales pace and construction cadence for the community.",
+          "filing": "0000794170-25-000112"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00007",
+    "number": "49",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "10-K",
+      "line": 119,
+      "quote": "While historically most of our homes have been sold on a build-to-order basis where we do not begin construction of the home until we have a signed contract with a customer, over the past three years, we have increased the number of spec homes in most of our communities, which are homes started without a signed agreement with a customer. In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively. These homes allow us to compete more effectively with existing homes available in the market, especially for homebuyers that require a home within a short time frame. We sell our spec homes at various stages of construction, which allows many buyers of such homes to select their finishing options at our design studios. We determine our spec home strategy for each community based on local market factors and maintain a level of spec home inventory based on our current and planned sales pace and construction cadence for the community.",
+      "filing": "0000794170-25-000112",
+      "period_end": "2024-10-31",
+      "filing_period_end": "2025-10-31",
+      "definition": "In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "ordered parallel percentages",
+        "period_end": "2024-10-31",
+        "period_start": null,
+        "duration": null,
+        "unit": "percent",
+        "number_span": [
+          387,
+          390
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": null,
+      "number_span": [
+        387,
+        390
+      ],
+      "unit": "percent",
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "10-K",
+          "line": 119,
+          "quote": "While historically most of our homes have been sold on a build-to-order basis where we do not begin construction of the home until we have a signed contract with a customer, over the past three years, we have increased the number of spec homes in most of our communities, which are homes started without a signed agreement with a customer. In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively. These homes allow us to compete more effectively with existing homes available in the market, especially for homebuyers that require a home within a short time frame. We sell our spec homes at various stages of construction, which allows many buyers of such homes to select their finishing options at our design studios. We determine our spec home strategy for each community based on local market factors and maintain a level of spec home inventory based on our current and planned sales pace and construction cadence for the community.",
+          "filing": "0000794170-25-000112"
+        },
+        {
+          "kind": "line",
+          "document": "10-K",
+          "line": 1352,
+          "quote": "| Year ended October 31,",
+          "filing": "0000794170-25-000112"
+        },
+        {
+          "kind": "line",
+          "document": "10-K",
+          "line": 1353,
+          "quote": "| 2025 | | 2024 | | 2023",
+          "filing": "0000794170-25-000112"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00008",
+    "number": "23",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 18,
+      "quote": "• Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%.",
+      "filing": "0000794170-26-000118",
+      "period_end": "2026-10-31",
+      "filing_period_end": "2026-12-07",
+      "definition": "Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "dated earnings-release quarter highlights",
+        "period_end": "2026-10-31",
+        "period_start": null,
+        "duration": "3 months",
+        "unit": "percent",
+        "comparison_period_end": "2025-10-31",
+        "number_span": [
+          30,
+          35
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": "3 months",
+      "number_span": [
+        30,
+        35
+      ],
+      "unit": "percent",
+      "comparison_period_end": "2025-10-31",
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 18,
+          "quote": "• Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%.",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 12,
+          "quote": "FY 2026's Fourth Quarter Financial Highlights (Compared to FY 2025's Fourth Quarter):",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 193,
+          "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 194,
+          "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+          "filing": "0000794170-26-000118"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00010",
+    "number": "25.5",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 18,
+      "quote": "• Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%.",
+      "filing": "0000794170-26-000118",
+      "period_end": "2025-10-31",
+      "filing_period_end": "2026-12-07",
+      "definition": "Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "release quarter comparison",
+        "period_end": "2025-10-31",
+        "period_start": null,
+        "duration": "3 months",
+        "unit": "percent",
+        "number_span": [
+          101,
+          106
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": "3 months",
+      "number_span": [
+        101,
+        106
+      ],
+      "unit": "percent",
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 11,
+          "quote": "FORT WASHINGTON, Pa., December 7, 2026 -- Toll Brothers, Inc. (NYSE:TOL) (TollBrothers.com), the nation’s leading builder of luxury homes, today announced results for its fourth quarter ended October 31, 2026.",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 12,
+          "quote": "FY 2026's Fourth Quarter Financial Highlights (Compared to FY 2025's Fourth Quarter):",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 18,
+          "quote": "• Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%.",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 51,
+          "quote": "Financial Highlights for the three months ended October 31, 2026 and 2025 (unaudited):",
+          "filing": "0000794170-26-000118"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00013",
+    "number": "24",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "10-K",
+      "line": 80,
+      "quote": "We design, build, market, sell, and arrange financing for an array of luxury residential single-family detached home, attached home, master-planned, and urban low-, mid-, and high-rise communities. In recent years, we have pursued a strategy of broadening our product lines, price points and geographic footprint, as well as increasing the number of quick move-in (or “spec”) homes that we sell relative to our traditional build-to-order homes. We cater to luxury first-time, move-up, empty-nester (move-down), active-adult and second-home buyers in the United States. We also design, build, market, and sell high-density, high-rise urban luxury condominiums with third-party joint venture partners through Toll Brothers City Living ® (“City Living”). At October 31, 2025, we were operating in 24 states and in the District of Columbia.",
+      "filing": "0000794170-25-000112",
+      "period_end": "2025-10-31",
+      "filing_period_end": "2025-10-31",
+      "definition": "At October 31, 2025, we were operating in 24 states and in the District of Columbia.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "explicit date",
+        "period_end": "2025-10-31",
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          794,
+          796
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": null,
+      "number_span": [
+        794,
+        796
+      ],
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "10-K",
+          "line": 80,
+          "quote": "We design, build, market, sell, and arrange financing for an array of luxury residential single-family detached home, attached home, master-planned, and urban low-, mid-, and high-rise communities. In recent years, we have pursued a strategy of broadening our product lines, price points and geographic footprint, as well as increasing the number of quick move-in (or “spec”) homes that we sell relative to our traditional build-to-order homes. We cater to luxury first-time, move-up, empty-nester (move-down), active-adult and second-home buyers in the United States. We also design, build, market, and sell high-density, high-rise urban luxury condominiums with third-party joint venture partners through Toll Brothers City Living ® (“City Living”). At October 31, 2025, we were operating in 24 states and in the District of Columbia.",
+          "filing": "0000794170-25-000112"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00014",
+    "number": "3633862",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 199,
+      "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+      "filing": "0000794170-26-000118",
+      "period_end": "2026-10-31",
+      "filing_period_end": "2026-10-31",
+      "definition": "GAAP as reported; not adjusted.",
+      "period_start": null,
+      "duration": "3 months",
+      "start_basis": "Start date not stated; retain the explicit duration and end date.",
+      "unit": "USD thousands",
+      "column": 0,
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 189,
+          "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 190,
+          "quote": "(Amounts in thousands, except per share data and percentages)",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 193,
+          "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 194,
+          "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 196,
+          "quote": "Revenues: | | | | | | | | | | |",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 197,
+          "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 198,
+          "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+          "filing": "0000794170-26-000118"
+        }
+      ],
+      "basis": "GAAP as reported; not adjusted."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00015",
+    "number": "3423398",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 199,
+      "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+      "filing": "0000794170-26-000118",
+      "period_end": "2025-10-31",
+      "filing_period_end": "2025-10-31",
+      "definition": "GAAP as reported; not adjusted.",
+      "period_start": null,
+      "duration": "3 months",
+      "start_basis": "Start date not stated; retain the explicit duration and end date.",
+      "unit": "USD thousands",
+      "column": 1,
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 189,
+          "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 190,
+          "quote": "(Amounts in thousands, except per share data and percentages)",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 193,
+          "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 194,
+          "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 196,
+          "quote": "Revenues: | | | | | | | | | | |",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 197,
+          "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 198,
+          "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+          "filing": "0000794170-26-000118"
+        }
+      ],
+      "basis": "GAAP as reported; not adjusted."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00016",
+    "number": "4.11",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 222,
+      "quote": "Diluted earnings | $ | 4.11 | | | | $ | 4.58 | | | | $ | 11.94 | | | | $ | 13.49 | |",
+      "filing": "0000794170-26-000118",
+      "period_end": "2026-10-31",
+      "filing_period_end": "2026-10-31",
+      "definition": "GAAP as reported; not adjusted.",
+      "period_start": null,
+      "duration": "3 months",
+      "start_basis": "Start date not stated; retain the explicit duration and end date.",
+      "unit": "USD/share",
+      "column": 0,
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 189,
+          "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 190,
+          "quote": "(Amounts in thousands, except per share data and percentages)",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 193,
+          "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 194,
+          "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 220,
+          "quote": "Per share: | | | | | | | | | | |",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 221,
+          "quote": "Basic earnings | $ | 4.13 | | | | $ | 4.62 | | | | $ | 12.02 | | | | $ | 13.60 | |",
+          "filing": "0000794170-26-000118"
+        }
+      ],
+      "basis": "GAAP as reported; not adjusted."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00017",
+    "number": "6.14781",
+    "mark": "correct",
+    "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "ratio",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "3633862",
+          "source": {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 199,
+            "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+            "filing": "0000794170-26-000118",
+            "period_end": "2026-10-31",
+            "filing_period_end": "2026-10-31",
+            "definition": "",
+            "period_start": null,
+            "duration": "3 months",
+            "start_basis": "Start date not stated; retain the explicit duration and end date.",
+            "unit": "USD thousands",
+            "column": 0,
+            "period_evidence": [
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 189,
+                "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 190,
+                "quote": "(Amounts in thousands, except per share data and percentages)",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 193,
+                "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 194,
+                "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 196,
+                "quote": "Revenues: | | | | | | | | | | |",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 197,
+                "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 198,
+                "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+                "filing": "0000794170-26-000118"
+              }
+            ],
+            "basis": "GAAP as reported; not adjusted."
+          }
+        },
+        {
+          "name": "b",
+          "value": "3423398",
+          "source": {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 199,
+            "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+            "filing": "0000794170-26-000118",
+            "period_end": "2025-10-31",
+            "filing_period_end": "2025-10-31",
+            "definition": "",
+            "period_start": null,
+            "duration": "3 months",
+            "start_basis": "Start date not stated; retain the explicit duration and end date.",
+            "unit": "USD thousands",
+            "column": 1,
+            "period_evidence": [
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 189,
+                "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 190,
+                "quote": "(Amounts in thousands, except per share data and percentages)",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 193,
+                "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 194,
+                "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 196,
+                "quote": "Revenues: | | | | | | | | | | |",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 197,
+                "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+                "filing": "0000794170-26-000118"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 198,
+                "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+                "filing": "0000794170-26-000118"
+              }
+            ],
+            "basis": "GAAP as reported; not adjusted."
+          }
+        }
+      ],
+      "definition": "GAAP total revenue growth versus the comparable prior-year quarter, not annual or sequential-quarter growth; current divided by prior quarter revenue minus one, in percent. Inputs retain their stated durations, dates and displayed monetary scale."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00018",
+    "number": "2.11",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 16,
+      "quote": "• Net signed contract value was $2.11 billion compared to $2.53 billion in FY 2025's fourth quarter; contracted homes were 2,217 compared to 2,598.",
+      "filing": "0000794170-26-000118",
+      "period_end": "2026-10-31",
+      "filing_period_end": "2026-12-07",
+      "definition": "Net signed contract value was $2.11 billion compared to $2.53 billion in FY 2025's fourth quarter; contracted homes were 2,217 compared to 2,598.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "dated earnings-release quarter highlights",
+        "period_end": "2026-10-31",
+        "period_start": null,
+        "duration": "3 months",
+        "unit": "USD billion",
+        "comparison_period_end": "2025-10-31",
+        "number_span": [
+          32,
+          37
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": "3 months",
+      "number_span": [
+        32,
+        37
+      ],
+      "unit": "USD billion",
+      "comparison_period_end": "2025-10-31",
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 16,
+          "quote": "• Net signed contract value was $2.11 billion compared to $2.53 billion in FY 2025's fourth quarter; contracted homes were 2,217 compared to 2,598.",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 12,
+          "quote": "FY 2026's Fourth Quarter Financial Highlights (Compared to FY 2025's Fourth Quarter):",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 193,
+          "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 194,
+          "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+          "filing": "0000794170-26-000118"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00019",
+    "number": "2.53",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 16,
+      "quote": "• Net signed contract value was $2.11 billion compared to $2.53 billion in FY 2025's fourth quarter; contracted homes were 2,217 compared to 2,598.",
+      "filing": "0000794170-26-000118",
+      "period_end": "2025-10-31",
+      "filing_period_end": "2026-12-07",
+      "definition": "Net signed contract value was $2.11 billion compared to $2.53 billion in FY 2025's fourth quarter; contracted homes were 2,217 compared to 2,598.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "dated earnings-release quarter highlights",
+        "period_end": "2025-10-31",
+        "period_start": null,
+        "duration": "3 months",
+        "unit": "USD billion",
+        "comparison_period_end": "2025-10-31",
+        "number_span": [
+          58,
+          63
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": "3 months",
+      "number_span": [
+        58,
+        63
+      ],
+      "unit": "USD billion",
+      "comparison_period_end": "2025-10-31",
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 16,
+          "quote": "• Net signed contract value was $2.11 billion compared to $2.53 billion in FY 2025's fourth quarter; contracted homes were 2,217 compared to 2,598.",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 12,
+          "quote": "FY 2026's Fourth Quarter Financial Highlights (Compared to FY 2025's Fourth Quarter):",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 193,
+          "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 194,
+          "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+          "filing": "0000794170-26-000118"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00021",
+    "number": "2217",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 16,
+      "quote": "• Net signed contract value was $2.11 billion compared to $2.53 billion in FY 2025's fourth quarter; contracted homes were 2,217 compared to 2,598.",
+      "filing": "0000794170-26-000118",
+      "period_end": "2026-10-31",
+      "filing_period_end": "2026-12-07",
+      "definition": "Net signed contract value was $2.11 billion compared to $2.53 billion in FY 2025's fourth quarter; contracted homes were 2,217 compared to 2,598.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "dated earnings-release quarter highlights",
+        "period_end": "2026-10-31",
+        "period_start": null,
+        "duration": "3 months",
+        "unit": "homes",
+        "comparison_period_end": "2025-10-31",
+        "number_span": [
+          123,
+          128
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": "3 months",
+      "number_span": [
+        123,
+        128
+      ],
+      "unit": "homes",
+      "comparison_period_end": "2025-10-31",
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 16,
+          "quote": "• Net signed contract value was $2.11 billion compared to $2.53 billion in FY 2025's fourth quarter; contracted homes were 2,217 compared to 2,598.",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 12,
+          "quote": "FY 2026's Fourth Quarter Financial Highlights (Compared to FY 2025's Fourth Quarter):",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 193,
+          "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 194,
+          "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+          "filing": "0000794170-26-000118"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00022",
+    "number": "2598",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 16,
+      "quote": "• Net signed contract value was $2.11 billion compared to $2.53 billion in FY 2025's fourth quarter; contracted homes were 2,217 compared to 2,598.",
+      "filing": "0000794170-26-000118",
+      "period_end": "2025-10-31",
+      "filing_period_end": "2026-12-07",
+      "definition": "Net signed contract value was $2.11 billion compared to $2.53 billion in FY 2025's fourth quarter; contracted homes were 2,217 compared to 2,598.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "dated earnings-release quarter highlights",
+        "period_end": "2025-10-31",
+        "period_start": null,
+        "duration": "3 months",
+        "unit": "homes",
+        "comparison_period_end": "2025-10-31",
+        "number_span": [
+          141,
+          146
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": "3 months",
+      "number_span": [
+        141,
+        146
+      ],
+      "unit": "homes",
+      "comparison_period_end": "2025-10-31",
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 16,
+          "quote": "• Net signed contract value was $2.11 billion compared to $2.53 billion in FY 2025's fourth quarter; contracted homes were 2,217 compared to 2,598.",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 12,
+          "quote": "FY 2026's Fourth Quarter Financial Highlights (Compared to FY 2025's Fourth Quarter):",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 193,
+          "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 194,
+          "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+          "filing": "0000794170-26-000118"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00023",
+    "number": "4.81",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 17,
+      "quote": "• Backlog value was $4.81 billion at fourth quarter end compared to $5.49 billion at FY 2025’s fourth quarter end; homes in backlog were 4,097 compared to 4,647.",
+      "filing": "0000794170-26-000118",
+      "period_end": "2026-10-31",
+      "filing_period_end": "2026-12-07",
+      "definition": "Backlog value was $4.81 billion at fourth quarter end compared to $5.49 billion at FY 2025’s fourth quarter end; homes in backlog were 4,097 compared to 4,647.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "dated earnings-release quarter highlights",
+        "period_end": "2026-10-31",
+        "period_start": null,
+        "duration": "3 months",
+        "unit": "USD billion",
+        "comparison_period_end": "2025-10-31",
+        "number_span": [
+          20,
+          25
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": "3 months",
+      "number_span": [
+        20,
+        25
+      ],
+      "unit": "USD billion",
+      "comparison_period_end": "2025-10-31",
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 17,
+          "quote": "• Backlog value was $4.81 billion at fourth quarter end compared to $5.49 billion at FY 2025’s fourth quarter end; homes in backlog were 4,097 compared to 4,647.",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 12,
+          "quote": "FY 2026's Fourth Quarter Financial Highlights (Compared to FY 2025's Fourth Quarter):",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 193,
+          "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 194,
+          "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+          "filing": "0000794170-26-000118"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00024",
+    "number": "5.49",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 17,
+      "quote": "• Backlog value was $4.81 billion at fourth quarter end compared to $5.49 billion at FY 2025’s fourth quarter end; homes in backlog were 4,097 compared to 4,647.",
+      "filing": "0000794170-26-000118",
+      "period_end": "2025-10-31",
+      "filing_period_end": "2026-12-07",
+      "definition": "Backlog value was $4.81 billion at fourth quarter end compared to $5.49 billion at FY 2025’s fourth quarter end; homes in backlog were 4,097 compared to 4,647.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "dated earnings-release quarter highlights",
+        "period_end": "2025-10-31",
+        "period_start": null,
+        "duration": "3 months",
+        "unit": "USD billion",
+        "comparison_period_end": "2025-10-31",
+        "number_span": [
+          68,
+          73
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": "3 months",
+      "number_span": [
+        68,
+        73
+      ],
+      "unit": "USD billion",
+      "comparison_period_end": "2025-10-31",
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 17,
+          "quote": "• Backlog value was $4.81 billion at fourth quarter end compared to $5.49 billion at FY 2025’s fourth quarter end; homes in backlog were 4,097 compared to 4,647.",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 12,
+          "quote": "FY 2026's Fourth Quarter Financial Highlights (Compared to FY 2025's Fourth Quarter):",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 193,
+          "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 194,
+          "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+          "filing": "0000794170-26-000118"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00026",
+    "number": "4097",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 17,
+      "quote": "• Backlog value was $4.81 billion at fourth quarter end compared to $5.49 billion at FY 2025’s fourth quarter end; homes in backlog were 4,097 compared to 4,647.",
+      "filing": "0000794170-26-000118",
+      "period_end": "2026-10-31",
+      "filing_period_end": "2026-12-07",
+      "definition": "Backlog value was $4.81 billion at fourth quarter end compared to $5.49 billion at FY 2025’s fourth quarter end; homes in backlog were 4,097 compared to 4,647.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "dated earnings-release quarter highlights",
+        "period_end": "2026-10-31",
+        "period_start": null,
+        "duration": "3 months",
+        "unit": "homes",
+        "comparison_period_end": "2025-10-31",
+        "number_span": [
+          137,
+          142
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": "3 months",
+      "number_span": [
+        137,
+        142
+      ],
+      "unit": "homes",
+      "comparison_period_end": "2025-10-31",
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 17,
+          "quote": "• Backlog value was $4.81 billion at fourth quarter end compared to $5.49 billion at FY 2025’s fourth quarter end; homes in backlog were 4,097 compared to 4,647.",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 12,
+          "quote": "FY 2026's Fourth Quarter Financial Highlights (Compared to FY 2025's Fourth Quarter):",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 193,
+          "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 194,
+          "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+          "filing": "0000794170-26-000118"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00027",
+    "number": "4647",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 17,
+      "quote": "• Backlog value was $4.81 billion at fourth quarter end compared to $5.49 billion at FY 2025’s fourth quarter end; homes in backlog were 4,097 compared to 4,647.",
+      "filing": "0000794170-26-000118",
+      "period_end": "2025-10-31",
+      "filing_period_end": "2026-12-07",
+      "definition": "Backlog value was $4.81 billion at fourth quarter end compared to $5.49 billion at FY 2025’s fourth quarter end; homes in backlog were 4,097 compared to 4,647.",
+      "period_binding": {
+        "status": "resolved",
+        "method": "dated earnings-release quarter highlights",
+        "period_end": "2025-10-31",
+        "period_start": null,
+        "duration": "3 months",
+        "unit": "homes",
+        "comparison_period_end": "2025-10-31",
+        "number_span": [
+          155,
+          160
+        ],
+        "origin": "quote"
+      },
+      "period_start": null,
+      "duration": "3 months",
+      "number_span": [
+        155,
+        160
+      ],
+      "unit": "homes",
+      "comparison_period_end": "2025-10-31",
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 17,
+          "quote": "• Backlog value was $4.81 billion at fourth quarter end compared to $5.49 billion at FY 2025’s fourth quarter end; homes in backlog were 4,097 compared to 4,647.",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 12,
+          "quote": "FY 2026's Fourth Quarter Financial Highlights (Compared to FY 2025's Fourth Quarter):",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 193,
+          "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+          "filing": "0000794170-26-000118"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 194,
+          "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+          "filing": "0000794170-26-000118"
+        }
+      ]
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00028",
+    "number": "10966723000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+      "period_start": "2024-11-01",
+      "period_end": "2025-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00029",
+    "number": "10846740000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+      "period_start": "2023-11-01",
+      "period_end": "2024-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00030",
+    "number": "1720614000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "period_start": "2024-11-01",
+      "period_end": "2025-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00031",
+    "number": "2040187000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "period_start": "2023-11-01",
+      "period_end": "2024-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00032",
+    "number": "1346486000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:NetIncomeLoss",
+      "period_start": "2024-11-01",
+      "period_end": "2025-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00033",
+    "number": "1571195000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:NetIncomeLoss",
+      "period_start": "2023-11-01",
+      "period_end": "2024-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00034",
+    "number": "13.49",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "period_start": "2024-11-01",
+      "period_end": "2025-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD/shares"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00035",
+    "number": "15.01",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "period_start": "2023-11-01",
+      "period_end": "2024-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD/shares"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00036",
+    "number": "8270663000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:StockholdersEquity",
+      "period_start": null,
+      "period_end": "2025-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00037",
+    "number": "7670928000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:StockholdersEquity",
+      "period_start": null,
+      "period_end": "2024-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00038",
+    "number": "1112411000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "period_start": "2024-11-01",
+      "period_end": "2025-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00039",
+    "number": "1010167000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "period_start": "2023-11-01",
+      "period_end": "2024-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00040",
+    "number": "86195000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "period_start": "2024-11-01",
+      "period_end": "2025-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00041",
+    "number": "73643000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "period_start": "2023-11-01",
+      "period_end": "2024-10-31",
+      "filing": "0000794170-25-000112",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00042",
+    "number": "1.106166",
+    "mark": "correct",
+    "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "ratio",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "10966723000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "10846740000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+            "period_start": "2023-11-01",
+            "period_end": "2024-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        }
+      ],
+      "definition": "Annual revenue growth: current divided by prior revenue, minus one, in percent. Selected input definitions: us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax: Amount, including tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value-added and excise. | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax: Amount, including tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value-added and excise."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00043",
+    "number": "15.689409",
+    "mark": "correct",
+    "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "ratio",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "1720614000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "10966723000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        }
+      ],
+      "definition": "GAAP operating income divided by total revenue for the same annual period, in percent. Selected fiscal period ended 2025-10-31; FY2025 where the inputs are annual. Selected input definitions: us-gaap:OperatingIncomeLoss: The net result for the period of deducting operating expenses from operating revenues. | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax: Amount, including tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value-added and excise."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00044",
+    "number": "16.892743",
+    "mark": "correct",
+    "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "ratio",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "1346486000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:NetIncomeLoss",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "8270663000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:StockholdersEquity",
+            "period_start": null,
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "c",
+          "value": "7670928000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:StockholdersEquity",
+            "period_start": null,
+            "period_end": "2024-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        }
+      ],
+      "definition": "Annual net income divided by average beginning/end stockholders equity, in percent. Selected input definitions: us-gaap:NetIncomeLoss: The portion of profit or loss for the period, net of income taxes, which is attributable to the parent. | us-gaap:StockholdersEquity: Total of all stockholders' equity (deficit) items, net of receivables from officers, directors, owners, and affiliates of the entity which are attributable to the parent. The amount of the economic entity's stockholders' equity attributable to the parent excludes the amount of stockholders' equity which is allocable to that ownership interest in subsidiary equity which is not attributable to the parent (noncontrolling interest, minority interest). This excludes temporary equity and is sometimes called permanent equity. | us-gaap:StockholdersEquity: Total of all stockholders' equity (deficit) items, net of receivables from officers, directors, owners, and affiliates of the entity which are attributable to the parent. The amount of the economic entity's stockholders' equity attributable to the parent excludes the amount of stockholders' equity which is allocable to that ownership interest in subsidiary equity which is not attributable to the parent (noncontrolling interest, minority interest). This excludes temporary equity and is sometimes called permanent equity."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00045",
+    "number": "1026216000",
+    "mark": "correct",
+    "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "ratio",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "1112411000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "86195000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD"
+          }
+        }
+      ],
+      "definition": "Operating cash flow minus cash payments for property, plant and equipment; not an adjusted filing definition. Selected fiscal period ended 2025-10-31; FY2025 where the inputs are annual. Selected input definitions: us-gaap:NetCashProvidedByUsedInOperatingActivities: Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities. | us-gaap:PaymentsToAcquirePropertyPlantAndEquipment: The cash outflow associated with the acquisition of long-lived, physical assets that are used in the normal conduct of business to produce goods and services and not intended for resale; includes cash outflows to pay for construction of self-constructed assets."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00046",
+    "number": "10.722016",
+    "mark": "unsupported",
+    "reason": "Recomputed from exact saved inputs; definition still requires semantic review. The visible claim text \"- price_to_earnings: 144.64 / 13.49 = 10.722016\" does not state the fiscal period (FY 2025), unit (USD per diluted share), or definition required for a price‑to‑earnings ratio. The period and definition are only present in the hidden annotation, not in the claim itself, thus the claim is unsupported.",
+    "correction": null,
+    "source": {
+      "kind": "ratio",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "13.49",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:EarningsPerShareDiluted",
+            "period_start": "2024-11-01",
+            "period_end": "2025-10-31",
+            "filing": "0000794170-25-000112",
+            "unit": "USD/shares"
+          }
+        },
+        {
+          "name": "b",
+          "value": "144.64",
+          "source": {
+            "kind": "input"
+          }
+        }
+      ],
+      "definition": "User price divided by fiscal-year GAAP diluted EPS including discontinued operations; not adjusted or trailing-twelve-month EPS. Selected input definitions: us-gaap:EarningsPerShareDiluted: The amount of net income (loss) for the period available to each share of common stock or common unit outstanding during the reporting period and to each share or unit that would have been outstanding assuming the issuance of common shares or units for all dilutive potential common shares or units outstanding during the reporting period."
+    },
+    "code_status": "correct",
+    "semantic_status": "unsupported"
+  }
+]

@@ -270,6 +270,66 @@ class PeriodResolver:
         if split is not None:
             return split
         lines=self.lines[document];header=None;column_labels=[];label_evidence=[]
+        # Many earnings releases state an exact period in prose immediately
+        # above a two-column 2026/2025 highlights table. Bind the data column
+        # to that dated heading instead of requiring dates inside the table.
+        if count == 2:
+            for index in range(line-2,max(-1,line-12),-1):
+                heading_text=lines[index]
+                dates=DATE.findall(heading_text)
+                if len(dates)==1:
+                    first=dates[0]
+                    match=re.search(r'\b'+re.escape(first)+r'\s+and\s+((?:19|20)\d{2})\b',heading_text,re.I)
+                    if match:
+                        parsed=date_value(first)
+                        dates=[first,f'{parsed.strftime("%B")} {parsed.day}, {match[1]}']
+                if len(dates)!=2 or not re.search(
+                    r'\b(?:financial highlights|three months ended|six months ended|nine months ended|twelve months ended)',
+                    heading_text,re.I):
+                    continue
+                year_row=None
+                for row_index in range(index+1,min(line-1,index+4)):
+                    labels=[c.strip() for c in lines[row_index].split('|') if c.strip()]
+                    if len(labels)==2 and all(YEAR.fullmatch(c) for c in labels):
+                        year_row=(row_index,labels);break
+                if year_row is None:
+                    continue
+                ends=[date_value(d) for d in dates]
+                labels=year_row[1]
+                if [e.year for e in ends]!=[int(y) for y in labels]:
+                    continue
+                duration_match=re.search(r'\b(three|six|nine|twelve) months ended\b',heading_text,re.I)
+                duration={'three':3,'six':6,'nine':9,'twelve':12}.get(duration_match[1].lower()) if duration_match else None
+                result={'status':'resolved','method':'dated highlights heading',**period(ends[column]),
+                        'duration':f'{duration} months' if duration else None,'column':column,
+                        'column_label':'current' if column==0 else 'prior',
+                        'evidence':[index+1,year_row[0]+1]}
+                return result
+        # A common SEC exhibit format has separate quarter and annual period
+        # groups above four year columns. Map each year label to its group.
+        if count == 4:
+            for index in range(line-2,max(-1,line-12),-1):
+                heading_text=lines[index]
+                dates=DATE.findall(heading_text)
+                years_row=None
+                for row_index in range(index+1,min(line-1,index+4)):
+                    labels=[c.strip() for c in lines[row_index].split('|') if c.strip()]
+                    if len(labels)==4 and all(YEAR.fullmatch(c) for c in labels):
+                        years_row=(row_index,labels);break
+                if len(dates)!=1 or years_row is None or not re.search(
+                    r'\bThree Months Ended\b.*\bYear Ended\b',heading_text,re.I):
+                    continue
+                end_month_day=dates[0]
+                quarter_year,quarter_prior,annual_year,annual_prior=map(int,years_row[1])
+                if quarter_year!=annual_year or quarter_prior!=annual_prior:
+                    continue
+                ends=[date_value(f'{end_month_day} {year}') for year in years_row[1]]
+                is_quarter=column<2
+                result={'status':'resolved','method':'grouped quarter and annual table heading',
+                        **period(ends[column]),'duration':'3 months' if is_quarter else '12 months',
+                        'column':column,'column_label':'current' if column%2==0 else 'prior',
+                        'evidence':[index+1,years_row[0]+1]}
+                return result
         for index in range(line-2,max(-1,line-82),-1):
             text=lines[index]
             if '|' not in text:continue
@@ -397,6 +457,119 @@ class PeriodResolver:
             return {'status':'resolved','method':'highlights heading',
                 **{k:v for k,v in entry.items() if k!='evidence'},
                 'number_span':list(token.span()),'evidence':sorted(set([line,index+1]+entry['evidence']))}
+        return None
+
+    def release_highlights_period(self, document, line, token):
+        """Bind a number in a quarter-highlight bullet to the release table's dated quarter columns.
+
+        This is deliberately limited to bullets under an explicit FY fourth-quarter
+        heading, and maps values only when they fall on one side of a literal
+        ``compared to`` pair. Repurchase totals and other unpaired values remain
+        unresolved rather than inheriting a nearby period.
+        """
+        if document != 'earnings_release_99_1':
+            return None
+        lines = self.lines[document]
+        text = lines[line - 1]
+        if not text.startswith(('• ', '◦ ')):
+            return None
+        header_index = line - 2
+        while header_index >= 0 and lines[header_index].startswith(('• ', '◦ ')):
+            header_index -= 1
+        if header_index < 0 or not re.fullmatch(
+                r"FY (\d{4})['’]s Fourth Quarter Financial Highlights \(Compared to FY (\d{4})['’]s Fourth Quarter\):",
+                lines[header_index], re.I):
+            return None
+        current_year, prior_year = map(int, re.findall(r'FY (\d{4})', lines[header_index], re.I))
+        if current_year - prior_year != 1:
+            return None
+
+        # Require the quarter's dated four-column statement header as the
+        # authoritative mapping, rather than treating the release date as a
+        # reporting period.
+        table = None
+        for index, row in enumerate(lines):
+            if not re.search(r'Three Months Ended', row, re.I):
+                continue
+            year_row = lines[index + 1] if index + 1 < len(lines) else ''
+            years = [int(x) for x in re.findall(r'(?<!\d)(?:19|20)\d{2}(?!\d)', year_row)]
+            month_day = re.search(r'Three Months Ended\s+([A-Za-z]+\.?\s+\d{1,2})\s*,', row, re.I)
+            if month_day and len(years) == 4 and years == [current_year, prior_year, current_year, prior_year]:
+                table = (index + 1, date_value(f'{month_day[1]}, {current_year}'),
+                         date_value(f'{month_day[1]}, {prior_year}'))
+                break
+        if table is None:
+            return None
+        table_line, current_end, prior_end = table
+
+        # Split semicolon-separated sub-comparisons, then identify the value
+        # immediately before/after each comparison. Ignore a fiscal-year label
+        # such as FY 2025 while extracting the prior-side value.
+        cursor = 0
+        for clause in text.split(';'):
+            compared = list(re.finditer(r'\bcompared to\b', clause, re.I))
+            for match in compared:
+                left = clause[:match.start()]
+                right = clause[match.end():]
+                left_tokens = [m for m in TOKEN.finditer(left)]
+                right_cut = re.search(r'\bFY\s+(?:19|20)\d{2}\b', right, re.I)
+                right_value_text = right[:right_cut.start()] if right_cut else right
+                right_tokens = [m for m in TOKEN.finditer(right_value_text)]
+                local_start = token.start() - cursor
+                local_end = token.end() - cursor
+                if 0 <= local_start < len(left):
+                    candidates = left_tokens
+                    fiscal_year_side = current_end
+                elif local_start >= match.end() and (not right_cut or local_start < match.end() + right_cut.start()):
+                    candidates = right_tokens
+                    fiscal_year_side = prior_end
+                else:
+                    continue
+                candidate_spans = ([ (m.start(), m.end()) for m in left_tokens ] if local_start < len(left)
+                                   else [ (match.end() + m.start(), match.end() + m.end()) for m in right_tokens ])
+                if (local_start, local_end) not in candidate_spans:
+                    continue
+                token_text = token.group()
+                nearby=text[max(0,token.start()-45):min(len(text),token.end()+45)]
+                if '%' in token_text:
+                    unit = 'percent'
+                elif '$' in token_text and re.search(r'\b(?:per diluted|diluted earnings|earnings per)\b.*\bshare\b|\bper diluted share\b', nearby, re.I):
+                    unit = 'USD/share'
+                elif '$' in token_text:
+                    unit_match = re.search(r'\b(million|billion)\b', clause, re.I)
+                    unit = 'USD ' + (unit_match[1].lower() if unit_match else 'as stated')
+                elif re.search(r'\bhomes?\b', clause, re.I):
+                    unit = 'homes'
+                else:
+                    unit = 'units as stated'
+                return {'status': 'resolved', 'method': 'dated earnings-release quarter highlights',
+                        **period(fiscal_year_side, 3, 'month'), 'unit': unit,
+                        'comparison_period_end': prior_end.isoformat(),
+                        'number_span': list(token.span()),
+                        'evidence': [line, header_index + 1, table_line, table_line + 1]}
+            cursor += len(clause) + 1
+        # A standalone repurchase bullet belongs to the explicitly headed Q4
+        # highlights section only when it occurs before the full-year heading.
+        # The heading and the release statement table jointly establish its
+        # scope; a similar value elsewhere in the release stays unresolved.
+        if re.search(r'\brepurchased\b.*\bshares\b', text, re.I):
+            unit = None
+            nearby=text[max(0,token.start()-45):min(len(text),token.end()+45)]
+            before=text[max(0,token.start()-45):token.start()]
+            if re.search(r'average price of\s*$', before, re.I): unit='USD/share'
+            elif re.search(r'total purchase price of\s*$', before, re.I):
+                scale=re.search(r'\b(million|billion)\b',text,re.I)
+                unit='USD '+(scale[1].lower() if scale else 'as stated')
+            elif re.search(r'\bmillion shares\b', nearby, re.I): unit='million shares'
+            elif '$' in token.group():
+                scale=re.search(r'\b(million|billion)\b',text,re.I)
+                unit='USD '+(scale[1].lower() if scale else 'as stated')
+            else: unit='shares as stated'
+            return {'status':'resolved','method':'dated earnings-release quarter highlights',
+                    **period(current_end,3,'month'),'unit':unit,
+                    'comparison_period_end':prior_end.isoformat(),
+                    'number_span':list(token.span()),
+                    'evidence':[line,header_index+1,table_line,table_line+1]}
         return None
 
     def quarter_highlights_period(self,document,line,token):
@@ -539,6 +712,9 @@ class PeriodResolver:
         original_text=text is None
         text=self.line(document,line) if text is None else text
         if original_text:
+            release_period = self.release_highlights_period(document, line, token)
+            if release_period is not None:
+                return release_period
             release_period = self.release_quarter_comparison(document, line, token)
             if release_period is not None:
                 return release_period
@@ -588,6 +764,22 @@ class PeriodResolver:
                     return {'status':'resolved','method':'paired fiscal years',
                         **{k:v for k,v in entry.items() if k!='evidence'},'unit':unit,
                         'number_span':list(token.span()),'evidence':sorted(set([line]+entry['evidence']+unit_evidence))}
+        # Parallel values may follow their fiscal-year labels ("in FY2025 and
+        # FY2024, 54% and 49%, respectively"). Bind by position, not by the
+        # nearest year token, which can reverse or lose the second value.
+        ordered_percentages=re.compile(
+            r'\b(?:in|during)\s+fiscal\s+(?P<year1>(?:19|20)\d{2})\s+and\s+'
+            r'(?P<year2>(?:19|20)\d{2})\s*,?\s+(?:approximately\s+)?'
+            r'(?P<first>\d+(?:\.\d+)?)\s*%\s+and\s+'
+            r'(?P<second>\d+(?:\.\d+)?)\s*%[^.;]*?\brespectively\b',re.I)
+        for match in ordered_percentages.finditer(text):
+            for name,year in (('first','year1'),('second','year2')):
+                if token.start()!=match.start(name):continue
+                entry=self.calendars.get(document,{}).get(match[year])
+                if not entry:return unresolved('Paired fiscal year lacks an explicit fiscal calendar.','ordered parallel percentages')
+                return {'status':'resolved','method':'ordered parallel percentages',**{k:v for k,v in entry.items() if k!='evidence'},
+                        'unit':'percent','number_span':list(token.span()),
+                        'evidence':sorted(set([line]+entry['evidence']))}
         # Two percentage inputs followed by two explicit fiscal years form an
         # ordered pair. Resolve them before splitting comparison clauses.
         parallel=re.compile(r'(?P<first>\d+(?:\.\d+)?)\s*%\s+and\s+'

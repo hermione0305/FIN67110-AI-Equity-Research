@@ -1,0 +1,55 @@
+{
+  "Overview": [
+    "A quote is absent from the assigned source line or source record: 10-K:L80",
+    "A quote is absent from the assigned source line or source record: 10-K:L85",
+    "Put numbers in cited source records/metrics, not model-authored claim prose.",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L45",
+    "Claim 8: 525: Period cannot be independently established: Applicable prose does not establish one explicit period. / 535: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Quote is missing from source 10-K:L80 for the claim describing the company’s design‑build‑sell‑financing activities.",
+    "Quote is missing from source 10-K:L85 for the claim about exiting the multifamily development business.",
+    "Numbers are embedded in claim prose instead of being pulled from cited source records/metrics.",
+    "Quote is missing from earnings_release_99_1:L45 for the projected community‑count range.",
+    "Period cannot be established for the community‑count range (525‑535) – the source does not state an explicit fiscal‑year period."
+  ],
+  "Market Positioning and Growth Outlook": [
+    "Put numbers in cited source records/metrics, not model-authored claim prose.",
+    "A quote is absent from the assigned source line or source record: 10-K:L148",
+    "A quote is absent from the assigned source line or source record: 10-K:L152",
+    "A quote is absent from the assigned source line or source record: 10-K:L212",
+    "A quote is absent from the assigned source line or source record: 10-K:L213",
+    "A quote is absent from the assigned source line or source record: 10-K:L430",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L41",
+    "Claim 3: $500,000: Period cannot be independently established: Value occurs in more than one table column or disagrees with its column. / $2,000,000: Period cannot be independently established: Value occurs in more than one table column or disagrees with its column. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 7: 8,500: Period cannot be independently established: Applicable prose does not establish one explicit period. / 9,500: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Numbers are embedded in claim prose rather than cited from source records/metrics.",
+    "Quote is missing from source 10-K:L148 for the $500,000 low‑price point.",
+    "Quote is missing from source 10-K:L152 for the $2,000,000 high‑price point.",
+    "Quote is missing from source 10-K:L212 for the backlog value.",
+    "Quote is missing from source 10-K:L213 for the backlog‑decline explanation.",
+    "Quote is missing from source 10-K:L430 for the demand‑weakness attribution.",
+    "Quote is missing from earnings_release_99_1:L41 for the FY2027 delivery guidance (8,500‑9,500).",
+    "Period cannot be established for the $500,000 and $2,000,000 price‑range figures – the source does not tie the values to a specific table column or period.",
+    "Period cannot be established for the FY2027 delivery range (8,500‑9,500) – the source does not specify an explicit fiscal period."
+  ],
+  "Valuation Insights": [
+    "Include a cited Insight: claim that explains a business implication.",
+    "Valuation Insights lacks a grounded Insight that links a filing‑supported driver to a business consequence and specifies what evidence would change the view."
+  ],
+  "Future Developments and Strategic Recommendations": [
+    "A quote is absent from the assigned source line or source record: 10-K:L438",
+    "Put numbers in cited source records/metrics, not model-authored claim prose.",
+    "A quote is absent from the assigned source line or source record: 10-K:L429",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L45",
+    "Claim 1: 43,100: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 2: 8,800: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 4: 8: Number has no filing line, XBRL tag/period, or saved-input source. / 10%: Number has no filing line, XBRL tag/period, or saved-input source. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Quote is missing from source 10‑K:L438 for the joint‑venture land‑site ownership claim.",
+    "Numbers are embedded in claim prose rather than being cited from source records/metrics.",
+    "Quote is missing from source 10‑K:L429 for the spec‑home program claim.",
+    "Quote is missing from earnings_release_99_1:L45 for the projected community‑count range (525‑535).",
+    "Period cannot be established for the 43,100 site figure – the source does not provide an explicit period.",
+    "Period cannot be established for the 8,800 additional site figure – the source does not provide an explicit period.",
+    "The 8‑10% community‑count increase claim lacks a source line, XBRL tag, or saved‑input source for both the percentage and the numeric range."
+  ],
+  "Investment Recommendation": []
+}

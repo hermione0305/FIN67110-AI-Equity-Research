@@ -1,0 +1,83 @@
+{
+  "status": "needs_review",
+  "advisor": {
+    "generated": true,
+    "release_status": "withheld",
+    "advisor_findings": [],
+    "manager_clear": false,
+    "verifier_clear": false
+  },
+  "analyst_claims_by_section": {
+    "Overview": 8,
+    "Market Positioning and Growth Outlook": 7,
+    "Valuation Insights": 5,
+    "Future Developments and Strategic Recommendations": 6
+  },
+  "number_count": 37,
+  "semantic_completed": true,
+  "semantic_batch_count": 4,
+  "unresolved_numbers": 1,
+  "errors": [],
+  "model_calls": {
+    "Research Analyst": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-86103168c327bb6a"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-866942222183fb2c"
+      }
+    ],
+    "Financial Analyst": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-8bb702b93eda2017"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-95aa144c20b9a3ef"
+      }
+    ],
+    "Investment Advisor": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-88cae44702c8d5bc"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-95f31346b43ed7de"
+      }
+    ],
+    "Strategy Manager": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-b7dad5f555f891af"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-8e24c0c0c23733b8"
+      }
+    ],
+    "Verifier": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-b872fcada3b8a28d"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-b4e46ecd558d6157"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-ac1e0333c03172b2"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-8f08ce6b5fd8fad7"
+      }
+    ]
+  },
+  "report": "/Users/shashankgopalakrishnan/Documents/Courses/Mastering AI for finance/WEEK_7/desk-live-ui/runs/practice/TOL_2026-12-08_16-56-04_647346-0500_9d276fd14c/team/report.md",
+  "verified_report": "/Users/shashankgopalakrishnan/Documents/Courses/Mastering AI for finance/WEEK_7/desk-live-ui/runs/practice/TOL_2026-12-08_16-56-04_647346-0500_9d276fd14c/team/verified_report.md"
+}

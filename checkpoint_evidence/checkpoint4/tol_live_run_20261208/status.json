@@ -1,0 +1,17 @@
+{
+  "status": "completed_with_limitations",
+  "order": [
+    "Inputs",
+    "Registry",
+    "Skill",
+    "Team",
+    "Worksheet",
+    "Final"
+  ],
+  "ticker": "TOL",
+  "client_view": "withheld",
+  "decision_blockers": {
+    "per_share_value": "Cash-flow capitalization needs a reviewed equity bridge and dated share count before a per-share comparison.",
+    "release_view": "A supported per-share estimate and dated reference close are both required."
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "quarter:subject:revenue:current": {
+    "source_id": "quarter:subject:revenue:current",
+    "kind": "quarter_fact",
+    "value": "3633862",
+    "document": "earnings_release_99_1",
+    "line": 199,
+    "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+    "filing": "0000794170-26-000118",
+    "period_start": null,
+    "period_end": "2026-10-31",
+    "duration": "3 months",
+    "start_basis": "Start date not stated; retain the explicit duration and end date.",
+    "unit": "USD thousands",
+    "column": 0,
+    "period_evidence": [
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 189,
+        "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 190,
+        "quote": "(Amounts in thousands, except per share data and percentages)",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 193,
+        "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 194,
+        "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 196,
+        "quote": "Revenues: | | | | | | | | | | |",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 197,
+        "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 198,
+        "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+        "filing": "0000794170-26-000118"
+      }
+    ],
+    "basis": "GAAP as reported; not adjusted."
+  },
+  "quarter:subject:revenue:prior": {
+    "source_id": "quarter:subject:revenue:prior",
+    "kind": "quarter_fact",
+    "value": "3423398",
+    "document": "earnings_release_99_1",
+    "line": 199,
+    "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+    "filing": "0000794170-26-000118",
+    "period_start": null,
+    "period_end": "2025-10-31",
+    "duration": "3 months",
+    "start_basis": "Start date not stated; retain the explicit duration and end date.",
+    "unit": "USD thousands",
+    "column": 1,
+    "period_evidence": [
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 189,
+        "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 190,
+        "quote": "(Amounts in thousands, except per share data and percentages)",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 193,
+        "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 194,
+        "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 196,
+        "quote": "Revenues: | | | | | | | | | | |",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 197,
+        "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 198,
+        "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+        "filing": "0000794170-26-000118"
+      }
+    ],
+    "basis": "GAAP as reported; not adjusted."
+  },
+  "quarter:subject:diluted_eps:current": {
+    "source_id": "quarter:subject:diluted_eps:current",
+    "kind": "quarter_fact",
+    "value": "4.11",
+    "document": "earnings_release_99_1",
+    "line": 222,
+    "quote": "Diluted earnings | $ | 4.11 | | | | $ | 4.58 | | | | $ | 11.94 | | | | $ | 13.49 | |",
+    "filing": "0000794170-26-000118",
+    "period_start": null,
+    "period_end": "2026-10-31",
+    "duration": "3 months",
+    "start_basis": "Start date not stated; retain the explicit duration and end date.",
+    "unit": "USD/share",
+    "column": 0,
+    "period_evidence": [
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 189,
+        "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 190,
+        "quote": "(Amounts in thousands, except per share data and percentages)",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 193,
+        "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 194,
+        "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 220,
+        "quote": "Per share: | | | | | | | | | | |",
+        "filing": "0000794170-26-000118"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 221,
+        "quote": "Basic earnings | $ | 4.13 | | | | $ | 4.62 | | | | $ | 12.02 | | | | $ | 13.60 | |",
+        "filing": "0000794170-26-000118"
+      }
+    ],
+    "basis": "GAAP as reported; not adjusted."
+  },
+  "ratio:subject:quarter_revenue_growth_pct": {
+    "source_id": "ratio:subject:quarter_revenue_growth_pct",
+    "kind": "ratio",
+    "value": "6.14781",
+    "quote": "Comparable prior-year quarter revenue growth: (3633862 / 3423398 - 1) * 100 = 6.14781",
+    "arithmetic": "(3633862 / 3423398 - 1) * 100 = 6.14781",
+    "inputs": [
+      {
+        "source_id": "quarter:subject:revenue:current",
+        "kind": "quarter_fact",
+        "value": "3633862",
+        "document": "earnings_release_99_1",
+        "line": 199,
+        "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+        "filing": "0000794170-26-000118",
+        "period_start": null,
+        "period_end": "2026-10-31",
+        "duration": "3 months",
+        "start_basis": "Start date not stated; retain the explicit duration and end date.",
+        "unit": "USD thousands",
+        "column": 0,
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 189,
+            "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 190,
+            "quote": "(Amounts in thousands, except per share data and percentages)",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 193,
+            "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 194,
+            "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 196,
+            "quote": "Revenues: | | | | | | | | | | |",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 197,
+            "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 198,
+            "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+            "filing": "0000794170-26-000118"
+          }
+        ],
+        "basis": "GAAP as reported; not adjusted."
+      },
+      {
+        "source_id": "quarter:subject:revenue:prior",
+        "kind": "quarter_fact",
+        "value": "3423398",
+        "document": "earnings_release_99_1",
+        "line": 199,
+        "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+        "filing": "0000794170-26-000118",
+        "period_start": null,
+        "period_end": "2025-10-31",
+        "duration": "3 months",
+        "start_basis": "Start date not stated; retain the explicit duration and end date.",
+        "unit": "USD thousands",
+        "column": 1,
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 189,
+            "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 190,
+            "quote": "(Amounts in thousands, except per share data and percentages)",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 193,
+            "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 194,
+            "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 196,
+            "quote": "Revenues: | | | | | | | | | | |",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 197,
+            "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 198,
+            "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+            "filing": "0000794170-26-000118"
+          }
+        ],
+        "basis": "GAAP as reported; not adjusted."
+      }
+    ],
+    "period_end": "2026-10-31"
+  }
+}
