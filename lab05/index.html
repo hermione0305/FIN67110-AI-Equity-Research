@@ -1,12 +1,86 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 05 · Research desk</title>
-<style>:root{font:16px/1.6 system-ui,sans-serif;color:#1c2926;background:#f5f3ec}body{max-width:1100px;margin:auto;padding:36px 24px}header{border-bottom:2px solid #214c42;padding-bottom:20px}small{letter-spacing:.12em;text-transform:uppercase;color:#52635a}h1{font:500 42px/1.15 Georgia,serif;margin:10px 0}p{max-width:760px}form{display:flex;gap:16px;align-items:end;flex-wrap:wrap;background:white;padding:24px;margin:28px 0;border:1px solid #d5d9cf;border-radius:8px}label{display:flex;flex-direction:column;gap:6px;font-size:14px}input,select,button{font:inherit;padding:10px 12px;border:1px solid #a6b2aa;border-radius:5px}button{background:#214c42;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:wait}#progress{padding:18px;background:#e9eee7;border-left:4px solid #214c42;white-space:pre-wrap;overflow-wrap:anywhere}#report{background:white;padding:28px;border:1px solid #d5d9cf;margin-top:28px;overflow-x:auto;overflow-wrap:anywhere}#report h1,#report h2{font-family:Georgia,serif}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}blockquote{border-left:3px solid #ccd6cd;padding-left:18px;color:#44564b}a{color:#245d4a}#download{display:inline-block;margin-top:12px}pre{white-space:pre-wrap}.empty{color:#64736a}</style></head>
+<style>:root{font:16px/1.6 system-ui,sans-serif;color:#1c2926;background:#f5f3ec}body{max-width:1100px;margin:auto;padding:36px 24px}header{border-bottom:2px solid #214c42;padding-bottom:20px}small{letter-spacing:.12em;text-transform:uppercase;color:#52635a}h1{font:500 42px/1.15 Georgia,serif;margin:10px 0}p{max-width:760px}form{display:flex;gap:16px;align-items:end;flex-wrap:wrap;background:white;padding:24px;margin:28px 0;border:1px solid #d5d9cf;border-radius:8px}label{display:flex;flex-direction:column;gap:6px;font-size:14px}input,select,button{font:inherit;padding:10px 12px;border:1px solid #a6b2aa;border-radius:5px}button{background:#214c42;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:wait}#progress{padding:18px;background:#e9eee7;border-left:4px solid #214c42;white-space:pre-wrap;overflow-wrap:anywhere}#report{background:white;padding:28px;border:1px solid #d5d9cf;margin-top:28px;overflow-x:auto;overflow-wrap:anywhere}#report h1,#report h2{font-family:Georgia,serif}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}blockquote{border-left:3px solid #ccd6cd;padding-left:18px;color:#44564b}a{color:#245d4a}#download{display:inline-block;margin-top:12px}pre{white-space:pre-wrap}.empty{color:#64736a}
+#report{font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+#report h1,#report h2,#report h3,#report h4,#report h5,#report h6{line-height:1.25;margin:1.5em 0 .6em}
+#report h1{font-size:clamp(26px,3vw,34px)}
+#report h2{font-size:23px;border-top:1px solid #dce6e3;padding-top:18px}
+#report h3{font-size:19px}
+#report h4,#report h5,#report h6{font-size:16px}
+#report p,#report ul,#report ol,#report blockquote{margin:0 0 1em}
+#report li+li{margin-top:.5em}
+#report ul,#report ol{padding-inline-start:1.5em}
+#report .report-table{overflow-x:auto;margin:1.25em 0}
+#report table{border-collapse:collapse;width:100%;min-width:32rem;font-size:14px;line-height:1.5}
+#report th,#report td{border-bottom:1px solid #dce6e3;padding:10px 12px;text-align:left;vertical-align:top}
+#report th{background:#edf3f1}
+#report .verification-table table{min-width:46rem}
+#report .verification-table th{white-space:nowrap}
+#report .verification-table td:nth-child(-n+3){white-space:nowrap;font-variant-numeric:tabular-nums}
+#report .verification-table th:nth-child(4){min-width:12rem}
+#report .verification-table th:nth-child(5){min-width:18rem}
+#report .verification-table td:nth-child(n+4){overflow-wrap:break-word}
+#report blockquote{border-left:3px solid #bbd8ca;background:#f4f8f6;padding:12px 16px}
+#report hr{border:0;border-top:1px solid #dce6e3;margin:2em 0}
+</style></head>
 <body><header><small>FIN67110 · Lab 05</small><h1>Research desk</h1><p>Enter a ticker, or enter <strong>screen</strong> to research the highest-ranked eligible spinoff. The verified team report is followed by its saved-input worksheet.</p></header>
 <form id="form"><label>Ticker or screen<input id="target" required maxlength="15" autocomplete="off" placeholder="Ticker or screen"></label><label>Reporting period<select id="mode"><option value="auto">Automatic: annual, otherwise quarterly</option><option value="annual">Annual</option><option value="quarterly">Quarterly</option></select></label><label>Optional price (USD)<input id="price" type="number" min="0.000001" step="any" placeholder="Not supplied"></label><button id="run">Run desk</button></form>
 <button id="latest" type="button">Open latest saved report</button><section id="progress" role="status">Ready. No research run has started.</section><a id="download" hidden>Download final Markdown</a><article id="report" class="empty"><p>The final report will appear here after all required parts and output checks finish.</p></article>
 <script>
 const el=id=>document.getElementById(id),esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function inline(s){return esc(s).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a target="_blank" rel="noreferrer" href="$2">$1</a>')}
-function markdown(text){let out=[],table=false;for(const raw of text.replace(/<!--[\s\S]*?-->/g,'').split('\n')){if(raw.startsWith('|')){if(!table){out.push('<table>');table=true}if(!/^\|[\s:|\-]+\|$/.test(raw))out.push('<tr>'+raw.replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(c=>'<td>'+inline(c.replace(/\\\|/g,'|'))+'</td>').join('')+'</tr>');continue}if(table){out.push('</table>');table=false}let m=raw.match(/^(#{1,4}) (.*)$/);if(m)out.push('<h'+m[1].length+'>'+inline(m[2])+'</h'+m[1].length+'>');else if(raw.startsWith('> '))out.push('<blockquote>'+inline(raw.slice(2))+'</blockquote>');else if(raw==='---')out.push('<hr>');else if(raw.trim())out.push('<p>'+inline(raw)+'</p>')}if(table)out.push('</table>');return out.join('\n')}
+function markdown(text) {
+  const out = [];
+  let table = false;
+  let list = null;
+  function closeList() {
+    if (list) out.push('</' + list + '>');
+    list = null;
+  }
+  for (const row of text.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
+    if (row.startsWith('|')) {
+      closeList();
+      const first = !table;
+      if (first) {
+        const verification = /^\|\s*ID\s*\|\s*(?:Number\s*\|\s*Mark|Mark\s*\|\s*Number)\s*\|\s*Correction\s*\|/i.test(row);
+        const tableClass = verification ? 'report-table verification-table' : 'report-table';
+        const tableLabel = verification ? 'Numeric verification table' : 'Report table';
+        out.push('<div class="' + tableClass + '" role="region" aria-label="' + tableLabel + '" tabindex="0"><table>');
+        table = true;
+      }
+      if (!/^\|[\s:|\-]+\|$/.test(row)) {
+        const tag = first ? 'th' : 'td';
+        out.push('<tr>' + row.replace(/^\||\|\s*$/g, '').split(/(?<!\\)\|/)
+          .map(cell => '<' + tag + '>' + inline(cell.replace(/\\\|/g, '|')) + '</' + tag + '>').join('') + '</tr>');
+      }
+      continue;
+    }
+    if (table) { out.push('</table></div>'); table = false; }
+    if (!row.trim()) continue;
+    const item = row.match(/^([-*+]|\d+\.)\s+(.+)$/);
+    if (item) {
+      const kind = item[1].endsWith('.') ? 'ol' : 'ul';
+      if (list !== kind) {
+        closeList();
+        const start = kind === 'ol' ? ' start="' + Number.parseInt(item[1], 10) + '"' : '';
+        list = kind;
+        out.push('<' + kind + start + '>');
+      }
+      out.push('<li>' + inline(item[2]) + '</li>');
+      continue;
+    }
+    closeList();
+    const heading = row.match(/^(#{1,6}) (.*)$/);
+    if (heading) {
+      const tag = 'h' + heading[1].length;
+      out.push('<' + tag + '>' + inline(heading[2]) + '</' + tag + '>');
+    } else if (row.startsWith('> ')) out.push('<blockquote>' + inline(row.slice(2)) + '</blockquote>');
+    else if (row === '---') out.push('<hr>');
+    else out.push('<p>' + inline(row) + '</p>');
+  }
+  closeList();
+  if (table) out.push('</table></div>');
+  return out.join('\n');
+}
 el('latest').addEventListener('click',async()=>{try{let r=await fetch('/api/latest'),data=await r.json();if(!r.ok)throw Error(data.error);r=await fetch('/api/report/'+data.id);if(!r.ok)throw Error('Saved report is not available.');el('report').className='';el('report').innerHTML=markdown(await r.text());el('download').href='/api/report/'+data.id;el('download').download='final_report.md';el('download').hidden=false;el('progress').textContent='Showing a completed saved desk report. No new research was run.'}catch(error){el('progress').textContent=error.message}});
 el('form').addEventListener('submit',async event=>{event.preventDefault();el('run').disabled=true;el('download').hidden=true;el('progress').textContent='Starting the desk…';try{let body={target:el('target').value.trim(),mode:el('mode').value};if(el('price').value)body.price=Number(el('price').value);let r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),job=await r.json();if(!r.ok)throw Error(job.error);while(true){await new Promise(resolve=>setTimeout(resolve,1500));r=await fetch('/api/status/'+job.id);let state=await r.json();if(!r.ok)throw Error(state.error);el('progress').textContent=(state.status==='running'?'Desk is running.':'Desk '+state.status+'.')+'\n'+state.lines.slice(-8).join('\n');if(state.status==='failed')throw Error(state.error);if(state.status==='completed'){let response=await fetch('/api/report/'+job.id);if(!response.ok)throw Error('The final report is not available.');let text=await response.text();el('report').className='';el('report').innerHTML=markdown(text);el('download').href='/api/report/'+job.id;el('download').download='final_report.md';el('download').hidden=false;break}}}catch(error){el('progress').textContent='Stopped: '+error.message+'\nAny saved run files are kept.'}finally{el('run').disabled=false}});
 </script></body></html>

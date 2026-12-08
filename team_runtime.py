@@ -15,7 +15,7 @@ from jsonschema import validate
 from pydantic import BaseModel, Field
 from crewai.tools import BaseTool
 
-from equity_desk import ROOT, STEPS, save_json
+from equity_desk import CONCEPTS, ROOT, STEPS, save_json
 from research_roles import (ADVISOR, FINANCIAL, MANAGER, RESEARCH, PARTS, OWNERS,
                             CATALOGUE, EXTRA_RATIOS, SourceBundle, StrategyManager, check_claim, peer_pe_supported)
 from desk_verifier import NUMBER, PERIOD_LABELS, SavedEvidence, arithmetic, dec, marker, numeric, report_numbers, source_label
@@ -520,17 +520,26 @@ class ReportCompiler:
                    'Latest-quarter total revenue')
             source=self.source(record,record.get('basis',''))
             return label+': '+self.atom(record['value'],source,label,definition=record.get('basis',''))+' '+record['unit']+' [source: '+source_label(source)+']'
-        if record.get('value') is None:
-            if record['source_id'] in self.bundle.required_quarter_metrics: return record['quote']
-            return record['source_id'].split(':')[-2] + ': unavailable.'
+        source_id = record['source_id']
+        missing = record.get('value') is None
+        if missing and source_id in self.bundle.required_quarter_metrics:
+            return record['quote']
+        name, period = source_id.split(':')[-2:]
+        label = {'us-gaap:LongTermDebtNoncurrent': 'Noncurrent long-term debt (excluding current maturities)',
+                 'us-gaap:LongTermDebtCurrent': 'Current portion of long-term debt',
+                 'us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths':
+                     'Current portion of long-term debt'}.get(record.get('tag'), name)
+        if self.quarterly and source_id.startswith('fact:'):
+            window = {'current': 'current quarter', 'prior': 'prior-year quarter',
+                      'ytd_current': 'current year-to-date', 'ytd_prior': 'prior year-to-date'}.get(period, period)
+            concept = CONCEPTS.get(name)
+            if concept and not concept[1]:
+                date = record.get('period_end')
+                window = f'as of {date}' if date else f'{window} end'
+            label += f' ({window})'
+        if missing:
+            return label + ': unavailable.'
         source = self.source(record)
-        label={'us-gaap:LongTermDebtNoncurrent':'Noncurrent long-term debt (excluding current maturities)',
-               'us-gaap:LongTermDebtCurrent':'Current portion of long-term debt',
-               'us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths':'Current portion of long-term debt'}.get(record.get('tag'),record['source_id'].split(':')[-2])
-        if self.quarterly and record['kind']=='fact':
-            period=record['source_id'].split(':')[-1]
-            label+=' ('+{'current':'current quarter / period end','prior':'prior-year quarter / period end',
-                         'ytd_current':'current year-to-date / period end','ytd_prior':'prior year-to-date / period end'}.get(period,period)+')'
         return label + ': ' + self.atom(record['value'], source, label,definition=record.get('quote','')) + ' [source: ' + source_label(source) + ']'
 
     def compile(self, findings):
