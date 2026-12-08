@@ -14,7 +14,7 @@ from desk_verifier import report_numbers
 from equity_desk import save_json
 from research_roles import RESEARCH, FINANCIAL, ADVISOR, MANAGER, PARTS
 from team_runtime import SingleCalls, unique_folder
-from test_research_roles import FixtureDesk,quarter_claim
+from test_research_roles import FixtureDesk,quarter_claims
 
 
 class ToolDesk(FixtureDesk):
@@ -67,7 +67,7 @@ class Provider:
             source=next(s for s in packet['context']['ratios'] if s['source_id']=='ratio:subject:operating_margin_pct')
             return Response({'parts':[{'title':PARTS[2],'claims':[{'text':'Insight: The cited operating margin supports profitability if the cost mix holds.',
                 'evidence':[{'source_id':source['source_id'],'quote':source['quote']}],
-                'calculation_ids':[source['source_id']]},quarter_claim(packet)]}],'metric_ids':packet['expected_output']['required_metric_ids']})
+                'calculation_ids':[source['source_id']]},*quarter_claims(packet)]}],'metric_ids':packet['expected_output']['required_metric_ids']})
         self.assert_context(packet,{'research_analyst','financial_analyst'})
         return Response({'thesis':'The cited business model and profitability support the thesis, subject to execution risk.',
             'recommendation':'Hold','deciding_metric_id':'ratio:subject:operating_margin_pct',
@@ -112,6 +112,52 @@ class FlowTests(unittest.TestCase):
             self.assertEqual(request['messages'][0]['role'],'system')
         self.assertEqual(set(flow._definition.methods),{'steps','research_analyst','financial_analyst','investment_advisor','strategy_manager','verifier'})
 
+    def test_missing_manager_review_cannot_be_a_pass(self):
+        flow, _, _ = self.run_flow()
+        result = flow.state.outputs['Verifier']
+        (self.folder / 'review_final.json').unlink()
+        with (patch('desk_flow.Verifier.run', return_value=result),
+              patch('desk_flow.audit'), contextlib.redirect_stdout(io.StringIO())):
+            flow._runtime.verifier(flow.state)
+        self.assertEqual(flow.state.outputs['Run Status']['status'], 'needs_review')
+
+    def test_verified_advisor_rating_reaches_joined_final_report(self):
+        from integrated_desk.pipeline import Desk
+
+        flow, _, _ = self.run_flow()
+        self.assertEqual(flow.state.outputs['Run Status']['status'], 'passed')
+        save_json(self.folder / 'company.json', {'ticker': 'TEST', 'cik': '0000000001'})
+        with tempfile.TemporaryDirectory() as output, contextlib.redirect_stdout(io.StringIO()):
+            desk = Desk(output)
+            joined = desk.execute('TEST', team_run=self.folder)
+            final = (joined / 'final_report.md').read_text()
+            status = json.loads((joined / 'status.json').read_text())
+            self.assertEqual(status['status'], 'completed')
+            self.assertIn('**Hold**', final)
+            self.assertIn('Deciding number:', final)
+            self.assertIn('## Worksheet', final)
+            self.assertEqual(status['client_view'], 'withheld')
+            replay = Desk(Path(output) / 'replay').replay(joined)
+            self.assertEqual((replay / 'final_report.md').read_bytes(), (joined / 'final_report.md').read_bytes())
+
+    def test_corrected_mark_does_not_approve_advisor_for_release(self):
+        flow, _, _ = self.run_flow()
+        self.assertEqual(flow.state.outputs['Run Status']['advisor']['release_status'],
+                         'approved_for_research_report')
+        result = deepcopy(flow.state.outputs['Verifier'])
+        result['marks'][0].update(mark='wrong', correction='100')
+        # A correction can leave zero unresolved numbers, but the original
+        # draft still has a non-correct mark and cannot pass the Desk hook.
+        self.assertEqual(result['unresolved_count'], 0)
+        with (patch('desk_flow.Verifier.run', return_value=result),
+              patch('desk_flow.audit'), contextlib.redirect_stdout(io.StringIO())):
+            flow._runtime.verifier(flow.state)
+        status = flow.state.outputs['Run Status']
+        self.assertEqual(status['status'], 'needs_review')
+        self.assertTrue(status['advisor']['generated'])
+        self.assertEqual(status['advisor']['release_status'], 'withheld')
+        self.assertFalse(status['advisor']['verifier_clear'])
+
     def test_saved_inputs_outputs_report_header_and_every_tool(self):
         flow,_,_=self.run_flow()
         nodes=self.folder/'nodes'
@@ -148,6 +194,33 @@ class FlowTests(unittest.TestCase):
         self.assertTrue((self.folder/'verified_report.md').exists())
         self.assertEqual(flow.state.call_counts[MANAGER],2)
         self.assertEqual(flow.state.call_counts['Verifier'],flow.state.outputs['Verifier']['batch_count'])
+        report = (self.folder / 'report.md').read_text()
+        self.assertIn('Recommendation withheld', report)
+        self.assertNotIn('**Hold**', report)
+
+    def test_unmatched_citation_is_withheld_from_report_and_preserved_in_audit(self):
+        class BadCitationProvider(Provider):
+            def create(self, **kwargs):
+                response = super().create(**kwargs)
+                if 'You are the Research Analyst.' not in kwargs['messages'][0]['content']:
+                    return response
+                payload = json.loads(response.choices[0].message.content)
+                for part in payload['parts']:
+                    if part['title'] == PARTS[0]:
+                        claim = part['claims'][0]
+                        claim['text'] = 'Insight: An unsupported driver explains the result.'
+                        claim['evidence'][0]['quote'] = 'This quotation is absent from the filing.'
+                return Response(payload)
+
+        flow, _, _ = self.run_flow(BadCitationProvider())
+        for name in ('report.md', 'verified_report.md'):
+            report = (self.folder / name).read_text()
+            self.assertIn('Claim withheld', report)
+            self.assertNotIn('An unsupported driver', report)
+            self.assertNotIn('This quotation is absent', report)
+        self.assertIn('An unsupported driver', (self.folder / 'research_analyst.json').read_text())
+        self.assertNotEqual(flow.state.outputs['Run Status']['status'], 'passed')
+        self.assertEqual(flow.state.node_order[-1], 'Verifier')
 
     def test_verify_only_copies_sources_and_never_changes_original(self):
         self.run_flow()

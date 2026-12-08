@@ -97,8 +97,14 @@ are in `final_report.md`. When the team draft still needs review but the SEC
 facts can be reproduced, `completed_with_limitations` writes a financial
 summary and worksheet to `final_report.md`. That summary withholds the
 investment thesis and rating. The original draft and all verification marks
-remain in `team/`. Use `--mode quarterly` to analyze the latest original `10-Q`.
+remain in `team/`. The Desk writes `client_view: withheld` to `status.json`
+and lists worksheet decision blockers when a worksheet is available. A
+completed research report is still subject to human review before a client
+decision. Use `--mode quarterly` to analyze the latest original `10-Q`.
 Pass `--env-file PATH` to use an existing private configuration file.
+
+For class, use the [presentation rehearsal and pass gate](WEEK_7/FINAL_PRESENTATION.md).
+Run `python -B demo_review.py RUN_FOLDER` to inspect the saved report checks and valuation blockers before presenting a client view.
 
 ### Local SEC inputs
 

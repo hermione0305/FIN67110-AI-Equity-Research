@@ -447,7 +447,8 @@ class StrategyManager:
     def packet(self, role, titles=None, feedback=None):
         assignment = self.plan[role]
         if role == ADVISOR:
-            context = {'research_analyst': self.outputs[RESEARCH], 'financial_analyst': self.outputs[FINANCIAL]}
+            context = {'research_analyst': self.outputs[RESEARCH], 'financial_analyst': {key:value for key,value in self.outputs[FINANCIAL].items()
+                                              if key != 'statement_metrics'}}
         else:
             context = self.bundle.context(assignment['context'])
         task = assignment['task']
@@ -456,6 +457,13 @@ class StrategyManager:
         expected = {'instructions': assignment['expected_output'],
                     'parts': titles or [part for part in PARTS if OWNERS[part] == role],
                     'required_metric_ids': self.bundle.required_metrics if role == FINANCIAL else []}
+        if role == ADVISOR:
+            expected['format_rules'] = [
+                'Select one available deciding_metric_id from the Financial Analyst metrics.',
+                'Keep thesis and rationale free of digits. Python renders the deciding number and its evidence.',
+                'Start rationale with Insight: and give an evidence-based condition for reconsideration in words.',
+                'Do not turn a review instruction into a numerical threshold or a financial claim.',
+            ]
         if role in (RESEARCH, FINANCIAL):
             expected['latest_earnings_release_period'] = deepcopy(self.bundle.release_period)
             expected['period_priority'] = (
@@ -478,6 +486,9 @@ class StrategyManager:
                     'claim.text must contain NO digits, including dates, years, amounts, percentages, or numbered labels. Put them only in evidence.quote and selected metric_ids.',
                     ('Explain quarter and separately labeled year-to-date performance, peers and definitions in words; no annualization. Python renders all numerical metrics and arithmetic.' if getattr(self.desk.args,'mode','annual')=='quarterly' else 'Explain annual performance, quarter, peers and definitions in words; Python renders all numerical metrics and arithmetic.'),
                     'Every cited ratio with a value must appear in that claim.calculation_ids. Cite an unavailable ratio only to explain why it is unavailable, with the exact supplied quotation and no calculation.'])
+                expected['format_rules'].append(
+                    'The Desk renders the required statement inventory from saved evidence. '
+                    'Use metric_ids to select analytical metrics and cite all required quarter metrics in the claims.')
                 expected['required_quarter_metric_ids']=self.bundle.required_quarter_metrics
                 if getattr(self.desk.args,'mode','annual')=='quarterly':
                     expected['required_quarter_sources']={key:deepcopy(self.bundle.sources[key]) for key in self.bundle.required_quarter_metrics}
@@ -498,18 +509,32 @@ class StrategyManager:
                                  calculator=self.bundle.calculator if role == FINANCIAL else None)
         if role in (RESEARCH, FINANCIAL):
             restorations=[]
+            allowed = {key for group in self.plan[role]['context'] for key in self.bundle.groups[group]}
             for part in output.get('parts', []):
                 for claim in part.get('claims', []):
                     for citation in claim.get('evidence', []):
                         key=citation['source_id'];quote=citation['quote']
-                        original=self.bundle.sources.get(key,{}).get('quote','')
-                        if not quote.strip() or not original or direct_quote_matches(quote,original):continue
-                        span=quote_token_span(original,quote,0,len(quote))
-                        if span:
-                            literal=original[slice(*span)]
-                            if direct_quote_matches(literal,original):
-                                citation['quote']=literal
-                                restorations.append({'source_id':key,'submitted_quote':quote,'saved_literal':literal})
+                        record = self.bundle.sources.get(key, {})
+                        original = record.get('quote', '')
+                        if key not in allowed or not quote.strip() or not original or direct_quote_matches(quote, original):
+                            continue
+                        span = quote_token_span(original, quote, 0, len(quote))
+                        literal = original[slice(*span)] if span else quote
+                        if direct_quote_matches(literal, original):
+                            citation['quote'] = literal
+                            restorations.append({'source_id': key, 'submitted_quote': quote, 'saved_literal': literal})
+                        elif record.get('kind') == 'line' and len(quote.strip()) >= 24:
+                            matches = [
+                                candidate for candidate, row in self.bundle.sources.items()
+                                if candidate in allowed and row.get('kind') == 'line'
+                                and row.get('document') == record['document']
+                                and row.get('filing') == record['filing']
+                                and direct_quote_matches(quote, row['quote'])
+                            ]
+                            if len(matches) == 1:
+                                citation['source_id'] = matches[0]
+                                restorations.append({'source_id': matches[0], 'submitted_source_id': key,
+                                                     'submitted_quote': quote, 'saved_literal': quote})
             if restorations:
                 suffix='repair' if feedback else 'initial'
                 save_json(self.desk.folder()/f"{role.lower().replace(' ','_')}_literal_quotes_{suffix}.json",
@@ -530,11 +555,23 @@ class StrategyManager:
                 save_json(self.desk.folder()/f'financial_analyst_peer_pe_withheld_{suffix}.json',
                           {'reason':'No cited saved prices and Python annual P/E results for subject and peers.',
                            'claims':withheld})
+            # The statement table is a code-owned inventory. The Advisor still sees
+            # only metrics selected or cited by the Financial Analyst.
+            output['statement_metrics'] = {
+                key: deepcopy(self.bundle.sources[key])
+                for key in self.bundle.required_metrics
+                if key in allowed and key not in self.bundle.required_quarter_metrics
+            }
             # A model may select IDs, but only Python supplies their numbers and provenance.
             output['metrics'] = {key: deepcopy(self.bundle.sources[key]) for key in output.get('metric_ids', [])
                                  if key in self.bundle.sources and self.bundle.sources[key]['kind'] in {'fact', 'quarter_fact', 'ratio', 'price', 'missing'}}
             for part in output.get('parts', []):
                 for claim in part['claims']:
+                    if not check_claim(claim, self.bundle.sources, allowed, role):
+                        for citation in claim['evidence']:
+                            key = citation['source_id']
+                            if key in self.bundle.required_quarter_metrics:
+                                output['metrics'][key] = deepcopy(self.bundle.sources[key])
                     for key in claim.get('calculation_ids', []):
                         if key in self.bundle.sources and self.bundle.sources[key]['kind'] == 'ratio':
                             output['metrics'][key] = deepcopy(self.bundle.sources[key])
@@ -562,7 +599,8 @@ class StrategyManager:
             if role == RESEARCH and output.get('metric_ids'):
                 issues[PARTS[0]].append('Research must not introduce metric IDs.')
             if role == FINANCIAL:
-                missing = set(self.bundle.required_metrics) - set(output.get('metrics', {}))
+                missing = (set(self.bundle.required_metrics) - set(output.get('metrics', {}))
+                           - set(output.get('statement_metrics', {})))
                 if missing:
                     issues[PARTS[2]].append('Missing required facts/ratios: ' + ', '.join(sorted(missing)))
                 cited={e.get('source_id') for claim in part_claims(output,PARTS[2]) for e in claim.get('evidence',[])}
@@ -669,7 +707,8 @@ class StrategyManager:
                 lines.append('')
             if role == FINANCIAL:
                 lines.extend(['### Cited facts and calculator results', ''])
-                for record in self.outputs[FINANCIAL].get('metrics', {}).values():
+                for record in {**self.outputs[FINANCIAL].get('statement_metrics', {}),
+                               **self.outputs[FINANCIAL].get('metrics', {})}.values():
                     lines.extend(['- ' + self.render_source(record), ''])
         path = self.desk.folder() / 'report.md'
         path.write_text('\n'.join(lines) + '\n', encoding='utf-8')

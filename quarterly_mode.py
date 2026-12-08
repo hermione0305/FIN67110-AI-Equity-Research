@@ -33,7 +33,12 @@ def extract_quarterly_facts(raw,cik,filing,html):
     # A 60–120-day duration is classified as a quarter only when the actual
     # filing explicitly labels a three-month or 12–14-week reporting column.
     text=BeautifulSoup(html,'html.parser').get_text(' ',strip=True)
-    explicit=bool(re.search(r'\b(?:three\s+months|(?:twelve|thirteen|fourteen|12|13|14)\s+weeks)\s+ended\b',text,re.I))
+    explicit = bool(re.search(
+        r'\b(?:three\s+months|(?:twelve|thirteen|fourteen|12|13|14)\s+weeks)\s+ended\b'
+        r'|\b(?:twelve|thirteen|fourteen|12|13|14)\s+and\s+'
+        r'(?:2[4-9]|3[0-9]|4[01])[-\s]+week\s+periods\s+(?:then\s+)?ended\b',
+        text, re.I,
+    ))
     def days(pair):return (date.fromisoformat(pair[1])-date.fromisoformat(pair[0])).days+1
     # Revenue/EPS/operating/net-income contexts establish periods, not every
     # historical contract date in the XBRL header. No unknown tags are guessed.

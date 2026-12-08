@@ -1,4 +1,4 @@
-"""Local Lab 05 page connected to exactly the same desk.py command."""
+"""Local research desk connected to exactly the same desk.py command."""
 import argparse,json,re,subprocess,sys,threading
 from pathlib import Path
 from uuid import uuid4
@@ -8,7 +8,7 @@ from integrated_desk.pipeline import PROJECT,TICKER
 from integrated_desk.storage import digest
 
 class Jobs:
- def __init__(self,output):self.output=Path(output).resolve();self.jobs={};self.lock=threading.Lock()
+ def __init__(self,output,env_file=None):self.output=Path(output).resolve();self.env_file=env_file;self.jobs={};self.lock=threading.Lock()
  def launch(self,target,mode='auto',price=None):
   if target.lower()!='screen' and not TICKER.fullmatch(target.upper()):raise ValueError('Enter a ticker or screen')
   if mode not in ('auto','annual','quarterly'):raise ValueError('Invalid reporting mode')
@@ -20,6 +20,7 @@ class Jobs:
   with self.lock:self.jobs[identifier]=job
   argv=[sys.executable,'-u','-B',str(PROJECT/'desk.py'),target,'--mode',mode,'--output',str(self.output)]
   if price is not None:argv+=['--price',str(price)]
+  if self.env_file is not None:argv+=['--env-file',str(self.env_file)]
   def work():
    try:
     process=subprocess.Popen(argv,cwd=PROJECT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,shell=False)
@@ -47,16 +48,47 @@ class Jobs:
   if job['status']!='completed' or not job['folder']:raise ValueError('Final report is not available')
   path=(Path(job['folder'])/'final_report.md').resolve()
   if not path.is_relative_to(self.output):raise ValueError('Report escapes output directory')
-  return path.read_text()
+  status = self.summary(Path(job['folder']))
+  if status is None:raise ValueError('Final report did not pass the saved report integrity check')
+  return path.read_text(encoding='utf-8')
+ def summary(self,folder):
+  manifest=folder/'manifest.json';report=folder/'final_report.md'
+  try:
+   saved=json.loads(manifest.read_text())
+   if saved.get('status') not in ('completed','completed_with_limitations','empty_screen') or digest(report)!=saved.get('final_sha256'):
+    return None
+   result={'status':saved['status'],'ticker':saved.get('ticker'),'decision_blockers':{}}
+   status=folder/'status.json'
+   expected=saved.get('artifacts',{}).get('status.json')
+   if expected and status.is_file() and digest(status)==expected:
+    data=json.loads(status.read_text())
+    result['decision_blockers']=data.get('decision_blockers',{})
+    result['client_view']=data.get('client_view')
+   return result
+  except (OSError,ValueError):
+   return None
  def latest(self):
   manifests=sorted(self.output.glob('*/manifest.json'),key=lambda p:p.stat().st_mtime,reverse=True)
   for path in manifests:
-   data=json.loads(path.read_text());report=path.parent/'final_report.md'
-   if data.get('status') in ('completed','completed_with_limitations','empty_screen') and report.is_file() and digest(report)==data.get('final_sha256'):
+   if self.summary(path.parent) is not None:
     identifier=uuid4().hex
     with self.lock:self.jobs[identifier]={'id':identifier,'status':'completed','lines':['Opened a completed saved desk report.'],'folder':str(path.parent),'error':None}
     return {'id':identifier}
   raise ValueError('No completed saved desk report is available')
+
+def prepared_case():
+ folder=PROJECT/'checkpoint_evidence/checkpoint4/kroger'
+ status=json.loads((folder/'evidence/run_status.json').read_text())
+ records=json.loads((folder/'evidence/quarterly_facts.json').read_text())
+ worksheet=json.loads((folder/'worksheet/worksheet.json').read_text())
+ return {
+  'ticker':'KR','kind':'prepared',
+  'price':worksheet['inputs']['user_price_USD_per_share'],
+  'growth':records['ratio:subject:quarter_revenue_growth_pct']['value'],
+  'verified_count':status['number_count']-status['unresolved_numbers'],
+  'number_count':status['number_count'],
+  'report':(folder/'final_report.md').read_text(encoding='utf-8'),
+ }
 
 def handler(jobs):
  class Handler(BaseHTTPRequestHandler):
@@ -67,11 +99,15 @@ def handler(jobs):
    path=urlparse(self.path).path
    try:
     if path=='/':return self.send(200,(PROJECT/'lab05/index.html').read_text(),'text/html')
+    if path=='/api/prepared':return self.send(200,json.dumps(prepared_case()))
     if path=='/api/latest':return self.send(200,json.dumps(jobs.latest()))
     m=re.fullmatch(r'/api/(status|report)/([0-9a-f]{32})',path)
     if not m:return self.send(404,json.dumps({'error':'Not found'}))
     if m[1]=='report':return self.send(200,jobs.report(m[2]),'text/markdown')
-    return self.send(200,json.dumps(jobs.get(m[2])))
+    job=jobs.get(m[2])
+    if job['status']=='completed' and job['folder']:
+     job['summary']=jobs.summary(Path(job['folder']))
+    return self.send(200,json.dumps(job))
    except (KeyError,ValueError,FileNotFoundError) as exc:self.send(404,json.dumps({'error':str(exc)}))
   def do_POST(self):
    if self.path!='/api/run':return self.send(404,json.dumps({'error':'Not found'}))
@@ -86,8 +122,8 @@ def handler(jobs):
  return Handler
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',type=int,default=8080);p.add_argument('--output',type=Path,default=PROJECT/'runs/live');a=p.parse_args()
- server=ThreadingHTTPServer(('127.0.0.1',a.port),handler(Jobs(a.output)));print(f'Lab 05 desk: http://127.0.0.1:{server.server_port}',flush=True)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',type=int,default=8080);p.add_argument('--output',type=Path,default=PROJECT/'runs/live');p.add_argument('--env-file',type=Path);a=p.parse_args()
+ server=ThreadingHTTPServer(('127.0.0.1',a.port),handler(Jobs(a.output,a.env_file)));print(f'Equity Research Desk: http://127.0.0.1:{server.server_port}',flush=True)
  try:server.serve_forever()
  except KeyboardInterrupt:pass
  finally:server.server_close()

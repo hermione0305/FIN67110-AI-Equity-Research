@@ -102,7 +102,15 @@ class Desk:
       'spinoff':json.loads((self.root/'inputs/spinoff.json').read_text())})
   return self.root/'team/worksheet_input.json'
  def finish(self,status):
-  put(self.root/'status.json',{'status':status,'order':self.order,'ticker':self.ticker})
+  run_status = {'status': status, 'order': self.order, 'ticker': self.ticker,
+                'client_view': 'withheld'}
+  worksheet_path = self.root / 'worksheet/worksheet.json'
+  if worksheet_path.is_file():
+   blockers = worksheet.decision_blockers(json.loads(worksheet_path.read_text()))
+   if not (self.root / 'inputs/closing_price.json').is_file():
+    blockers['reference_close'] = 'A dated close receipt was not saved by this run.'
+   run_status['decision_blockers'] = blockers
+  put(self.root/'status.json',run_status)
   self.hook.scan()
   files={p.relative_to(self.root).as_posix():digest(p) for p in self.root.rglob('*') if p.is_file() and '.desk_audit' not in p.relative_to(self.root).parts and p.name!='manifest.json'}
   put(self.root/'manifest.json',{'format':1,'ticker':self.ticker,'artifacts':files,'final_sha256':digest(self.root/'final_report.md'),'status':status})
@@ -125,7 +133,7 @@ class Desk:
      put(self.root/'inputs/closing_price.json',receipt)
      price=float(receipt['close'])
     desk_input={'target':target,'ticker':self.ticker,'started_at':started.isoformat(),'mode':mode,'price':price,
-                'include_checked_release':True}
+                'include_checked_release':True,'include_revenue_period_comparison':True}
     put(self.root/'inputs/desk_input.json',desk_input)
     shutil.copyfile(PROJECT/'worksheet_rules.json',self.root/'inputs/worksheet_rules.json')
     shutil.copyfile(PROJECT/'spinoff_seeker/factors.json',self.root/'inputs/factors.json')
@@ -200,7 +208,7 @@ class Desk:
    return self.finish('completed_with_limitations' if (self.root/'team/evidence_report.md').exists() else 'completed')
   except Exception as exc:
    failure=exc if isinstance(exc,PartFailure) else PartFailure('Desk',self.redact(exc),self.root)
-   put(self.root/'status.json',{'status':'failed','part':failure.part,'error':failure.error,'order':self.order})
+   put(self.root/'status.json',{'status':'failed','part':failure.part,'error':failure.error,'client_view':'withheld','order':self.order})
    try:self.hook.scan()
    except Exception:pass
    raise failure
@@ -243,4 +251,4 @@ class Desk:
     return self.finish(manifest['status'])
   except Exception as exc:
    failure=exc if isinstance(exc,PartFailure) else PartFailure('Replay',self.redact(exc),self.root)
-   put(self.root/'status.json',{'status':'failed','part':failure.part,'error':failure.error});self.hook.scan();raise failure
+   put(self.root/'status.json',{'status':'failed','part':failure.part,'error':failure.error,'client_view':'withheld'});self.hook.scan();raise failure

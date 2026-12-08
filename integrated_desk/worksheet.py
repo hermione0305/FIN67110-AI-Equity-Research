@@ -49,6 +49,32 @@ def compute(team,rules,spinoff):
  result['limitations']='Saved-input worksheet only. Missing separation, ownership and liquidity evidence is not estimated. Cash-flow capitalization is not equity value or a recommendation.'
  return result
 
+def decision_blockers(data):
+    """Explain which saved worksheet inputs can support a price comparison."""
+    unavailable = data.get('unavailable', {})
+    blockers = {
+        name: unavailable[name]
+        for name in ('after_tax_earnings', 'capital_spending', 'depreciation',
+                     'owner_cash_flow', 'value_cases', 'per_share_value', 'release_view')
+        if name in unavailable
+    }
+    if data.get('kind') == 'reviewed_lab07':
+        return {'reviewed_worksheet': 'Confirm the reviewed valuation and dated reference price with the client.'}
+
+    calculations = data.get('calculations', {})
+    if 'owner_cash_flow' not in calculations:
+        capex = data.get('inputs', {}).get('capital_spending')
+        if capex is not None and Decimal(capex) < 0:
+            blockers['capital_spending'] = 'Saved capex is negative. Check the filing sign convention.'
+    blockers['per_share_value'] = (
+        'Cash-flow capitalization needs a reviewed equity bridge and dated share count before a per-share comparison.'
+        if 'low_cash_flow_capitalization' in calculations
+        else 'No supported cash-flow value case and reviewed per-share calculation were saved.'
+    )
+    blockers['release_view'] = 'A supported per-share estimate and dated reference close are both required.'
+    return blockers
+
+
 def render(data):
  lines=['## Worksheet','',f"Reporting mode: {data['mode']}. Quarter and year-to-date amounts are not annual amounts.",'',
         '### Spinoff worksheet','', 'not applicable' if data['spinoff']=='not applicable' else 'See the saved seeker skill output; values are carried unchanged.','',

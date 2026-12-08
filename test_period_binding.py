@@ -22,15 +22,16 @@ class PeriodBindingTests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory();self.folder=Path(self.temp.name)
     def tearDown(self):self.temp.cleanup()
 
-    def compile(self,lines,quote=None,prose=None):
+    def compile(self,lines,quote=None,prose=None,row=None):
         self.lines=lines
         (self.folder/'10-K.txt').write_text('\n'.join(lines)+'\n')
-        self.record={'source_id':f'10-K:L{len(lines)}','kind':'line','document':'10-K','line':len(lines),
-                     'quote':lines[-1],'filing':'0000000001-26-000001','period_end':'2026-08-30'}
+        row = len(lines) if row is None else row
+        self.record={'source_id':f'10-K:L{row}','kind':'line','document':'10-K','line':row,
+                     'quote':lines[row-1],'filing':'0000000001-26-000001','period_end':'2026-08-30'}
         desk=SimpleNamespace(folder=lambda:self.folder)
         bundle=SimpleNamespace(desk=desk,sources={},required_quarter_metrics=[])
         compiler=ReportCompiler(SimpleNamespace(bundle=bundle))
-        rendered=compiler.prose(prose or quote or lines[-1],[self.record],source_quote=prose is None)
+        rendered=compiler.prose(prose or quote or lines[row-1],[self.record],source_quote=prose is None)
         return rendered,report_numbers(rendered)
 
     def test_n00075_reproduction_current_prior_and_older_columns(self):
@@ -91,6 +92,47 @@ class PeriodBindingTests(unittest.TestCase):
         self.assertEqual([e['source']['duration'] for e in entries],['16 weeks','16 weeks','52 weeks','52 weeks'])
         self.assertEqual([e['source']['period_start'] for e in entries],['2026-05-11','2025-05-12','2025-09-01','2024-09-02'])
         self.assertTrue(all(SavedEvidence(self.folder).code_check(e)[0]=='correct' for e in entries))
+
+    def test_split_sales_table_keeps_quarter_and_ytd_amounts_separate(self):
+        header = [
+            '($ in millions)', '\u200b | \u200b',
+            '| Second Quarter Ended | Two Quarters Ended |',
+            '| August 15, | Percentage | August 16, | Percentage | '
+            'August 15, | Percentage | August 16, | Percentage |',
+            '| 2026 | Change (1) | 2025 | Change (2) | 2026 | Change (3) | 2025 | Change (4) |',
+        ]
+        sales = 'Total sales | $ | 34,621 | 2.0 | % | $ | 33,940 | 0.1 | % | $ | 80,742 | 2.1 | % | $ | 79,058 | 0.2 | %'
+        _, entries = self.compile([*header, sales])
+        amounts = entries[::2]
+        self.assertEqual([e['source']['period_end'] for e in amounts],
+                         ['2026-08-15', '2025-08-16', '2026-08-15', '2025-08-16'])
+        self.assertEqual([e['source']['duration'] for e in amounts],
+                         ['quarter', 'quarter', 'year to date', 'year to date'])
+        evidence = SavedEvidence(self.folder)
+        self.assertTrue(all(evidence.code_check(e)[0] == 'correct' for e in amounts))
+        self.assertTrue(all(evidence.code_check(e)[0] == 'unsupported' for e in entries[1::2]))
+
+        notes = [
+            '(1) | This column represents the percentage change in the second quarter of 2026, compared to the second quarter of 2025.',
+            '(2) | This column represents the percentage change in the second quarter of 2025, compared to the second quarter of 2024.',
+            '(3) | This column represents the percentage change in the first two quarters of 2026, compared to the first two quarters of 2025.',
+        ]
+        _, with_notes = self.compile([*header, sales, *notes], row=len(header) + 1)
+        evidence = SavedEvidence(self.folder)
+        for position in (1, 5):
+            entry = with_notes[position]
+            self.assertEqual(entry['source']['comparison_period_end'], '2025-08-16')
+            self.assertEqual(evidence.code_check(entry)[0], 'correct')
+        for position in (3, 7):
+            self.assertEqual(evidence.code_check(with_notes[position])[0], 'unsupported')
+        notes[0] = notes[0].replace('2025.', '2024.')
+        _, mismatched = self.compile([*header, sales, *notes], row=len(header) + 1)
+        self.assertEqual(SavedEvidence(self.folder).code_check(mismatched[1])[0], 'unsupported')
+
+        header[4] = header[4].replace('2026 | Change (3)', '2024 | Change (3)')
+        _, conflicting = self.compile([*header, sales])
+        self.assertTrue(all(SavedEvidence(self.folder).code_check(e)[0] == 'unsupported'
+                            for e in conflicting))
 
     def test_equal_quarter_and_annual_values_still_use_their_own_columns(self):
         _,entries=self.compile(['| 16 Weeks Ended | 52 Weeks Ended',
@@ -266,6 +308,25 @@ class PeriodBindingTests(unittest.TestCase):
         _,entries=self.compile([source])
         for entry in entries:
             if entry['value'] in ('30','40'):self.assertEqual(SavedEvidence(self.folder).code_check(entry)[0],'unsupported')
+
+    def test_release_highlights_bind_both_sides_using_explicit_quarter_dates(self):
+        document = 'earnings_release_99_1'
+        rows = [
+            'The issuer announced results for its fourth quarter ended October 31, 2026.',
+            "FY 2026's Fourth Quarter Financial Highlights (Compared to FY 2025's Fourth Quarter):",
+            '• Operating margin was 23.0%, compared to FY 2025’s fourth quarter margin of 25.5%.',
+            'Financial Highlights for the three months ended October 31, 2026 and 2025 (unaudited):',
+        ]
+        resolver = PeriodResolver({document: '\n'.join(rows)})
+        current = resolver.bind(document, 3, '23')
+        prior = resolver.bind(document, 3, '25.5')
+        self.assertEqual((current['period_end'], prior['period_end']), ('2026-10-31', '2025-10-31'))
+        self.assertEqual((current['duration'], prior['unit']), ('3 months', 'percent'))
+        self.assertEqual(prior['evidence'], [1, 2, 3, 4])
+
+        rows.append(rows[-1].replace('October 31', 'October 30'))
+        conflicting = PeriodResolver({document: '\n'.join(rows)})
+        self.assertEqual(conflicting.bind(document, 3, '23')['status'], 'unresolved')
 
     def test_highlights_heading_binds_current_values_but_keeps_prior_comparison(self):
         lines=[CALENDAR,'Highlights for 2026 include:',

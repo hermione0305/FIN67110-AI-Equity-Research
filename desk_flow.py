@@ -122,9 +122,21 @@ class Runtime:
         counts = {part:sum(len(p.get('claims',[])) for p in self.coordinator.outputs[owner].get('parts',[])
                           if p.get('title')==part)
                   for part,owner in ((PARTS[0],RESEARCH),(PARTS[1],RESEARCH),(PARTS[2],FINANCIAL),(PARTS[3],RESEARCH))}
+        manager_clear = set(review) == set(PARTS) and all(review[part] == [] for part in PARTS)
+        marks = result['marks']
+        verifier_clear = (result['status'] == 'passed' and result['semantic_completed']
+                          and result['number_count'] > 0 and len(marks) == result['number_count']
+                          and all(row['mark'] == 'correct' for row in marks))
         status = ('failed' if state.errors or result['status']=='failed' or not all(counts.values()) else
-                  'needs_review' if any(review.values()) or result['status']=='needs_review' else 'passed')
-        summary = {'status':status,'analyst_claims_by_section':counts,'number_count':result['number_count'],
+                  'needs_review' if not manager_clear or not verifier_clear else 'passed')
+        advisor = self.coordinator.outputs[ADVISOR]
+        advisor_checks = review.get(PARTS[4], [])
+        advisor_status = {'generated': advisor.get('recommendation') in ('Buy', 'Hold', 'Sell'),
+                          'release_status': 'approved_for_research_report' if status == 'passed' else 'withheld',
+                          'advisor_findings': advisor_checks,
+                          'manager_clear': manager_clear, 'verifier_clear': verifier_clear}
+        summary = {'status':status,'advisor':advisor_status,
+                   'analyst_claims_by_section':counts,'number_count':result['number_count'],
                    'semantic_completed':result['semantic_completed'],'semantic_batch_count':result['batch_count'],
                    'unresolved_numbers':result['unresolved_count'],'errors':list(state.errors),
                    'model_calls':getattr(self.calls,'outcomes',{}),'report':state.report,

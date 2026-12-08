@@ -186,6 +186,28 @@ class FinancialCoverageTests(unittest.TestCase):
         del output['metrics'][QUARTER_IDS[0]]
         self.assertTrue(any('Missing required facts' in i for i in c.validation()[PARTS[2]]))
 
+    def test_code_supplies_statement_inventory_when_model_omits_ids(self):
+        class SparseCalls(self.InsightCalls):
+            def call(self, role, packet, schema, calculator=None):
+                output = super().call(role, packet, schema, calculator)
+                if role == FINANCIAL:
+                    output['metric_ids'] = []
+                return output
+
+        c = Coordinator(self.desk, SourceBundle(self.desk), SparseCalls(), [])
+        for role in fixtures.CATALOGUE:
+            c.visit(role)
+        output = c.outputs[FINANCIAL]
+        capex = 'fact:subject:capex:current'
+        self.assertIn(capex, output['statement_metrics'])
+        self.assertNotIn(capex, output['metrics'])
+        advisor_packet = c.packet(fixtures.ADVISOR)
+        self.assertNotIn('statement_metrics', advisor_packet['context']['financial_analyst'])
+        self.assertFalse(c.validation()[PARTS[2]])
+        with contextlib.redirect_stdout(io.StringIO()):
+            report = ReportCompiler(c).compile(c.validation())
+        self.assertIn('capex =', Path(report).read_text())
+
     def test_report_has_quarter_block_with_dates_units_and_growth(self):
         c,_=self.coordinator()
         with contextlib.redirect_stdout(io.StringIO()): report=ReportCompiler(c).compile(c.validation())

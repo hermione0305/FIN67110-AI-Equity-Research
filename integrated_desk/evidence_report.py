@@ -51,6 +51,7 @@ def render(root):
         raise ValueError('Saved report figures differ from the source-backed SEC extraction.')
 
     release_lines_for_report = []
+    release_records = {}
     earnings = selected.get('8-K', {})
     if inputs.get('include_checked_release') and earnings.get('release_url'):
         base, index_url = filing_urls(cik, earnings)
@@ -60,8 +61,8 @@ def render(root):
             if any(doc['url']==release_url and re.fullmatch(r'EX-99\.0?1',doc['type'],re.I) for doc in documents):
                 release = document_text(SimpleNamespace(content=checked_response(release_url)))
                 currency = (primary['concepts']['revenue'].get('current') or {}).get('unit')
-                records = quarter_records(release, release_lines(release), earnings['accessionNumber'], currency)
-                release_lines_for_report = release_summary(records, release_url)
+                release_records = quarter_records(release, release_lines(release), earnings['accessionNumber'], currency)
+                release_lines_for_report = release_summary(release_records, release_url)
     source_description = ('The figures below were checked against the saved SEC exhibit and XBRL response.'
                           if release_lines_for_report else
                           'The figures below were checked against the saved SEC XBRL response.')
@@ -94,6 +95,9 @@ def render(root):
             suffix = ' percent' if detail['value'] is not None else ''
             lines.append(f"- {label} {name} — {detail['arithmetic']}{suffix}")
 
+    if inputs.get('include_revenue_period_comparison'):
+        lines.extend(revenue_period_comparison(release_records, earnings.get('release_url'), quarterly))
+
     lines += ['', '## Review still required', '',
               'Investment thesis and rating withheld. Missing metrics remain unavailable. '
               'See `team/verified_report.md` and `team/run_status.json` for the original review.', '']
@@ -117,3 +121,34 @@ def release_summary(records, release_url):
     if eps['value'] is None:
         lines += ['', 'Diluted EPS could not be established from the release table.']
     return [*lines, '', '## Historical SEC XBRL figures', '']
+
+
+def revenue_period_comparison(release, release_url, quarterly):
+    if not release or not quarterly:
+        return []
+    recent, recent_prior, _, growth = (release[key] for key in QUARTER_IDS)
+    history = quarterly['concepts']['revenue']
+    earlier, earlier_prior = history.get('current'), history.get('prior')
+    if not earlier or not earlier_prior or growth.get('value') is None:
+        return []
+    if (not recent.get('period_end') or not recent_prior.get('period_end')
+            or recent['period_end'] <= earlier['end'] or recent_prior['period_end'] <= earlier_prior['end']
+            or recent.get('unit') != recent_prior.get('unit')
+            or earlier['unit'] != earlier_prior['unit']
+            or recent['unit'].split()[0] != earlier['unit']):
+        return []
+    historical_growth = calculate(quarterly)['revenue_growth_pct']['value']
+    if historical_growth is None:
+        return []
+
+    return [
+        '', '## Revenue growth across reporting periods', '',
+        '| Source | Quarter end | Comparable prior-year quarter end | Revenue growth YoY |',
+        '| --- | --- | --- | ---: |',
+        f"| [Latest SEC earnings release]({release_url}), line {recent['line']} | "
+        f"{recent['period_end']} | {recent_prior['period_end']} | {float(growth['value']):+.2f}% |",
+        f"| Earlier Form 10-Q, accession {earlier['accn']} | "
+        f"{earlier['end']} | {earlier_prior['end']} | {historical_growth:+.2f}% |",
+        '', 'Each row compares its own quarter with the corresponding prior-year quarter. '
+        'The two rows describe different reporting periods.', '',
+    ]

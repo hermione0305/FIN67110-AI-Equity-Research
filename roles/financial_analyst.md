@@ -18,9 +18,9 @@ convert units, round a value, or compute a valuation in the model. Use the graph
 calculator results for supported extra ratios. Cite a ratio only if returned by Python,
 and include its source_id in calculation_ids when it has a value. Cite an
 unavailable ratio only to explain its saved reason, with no calculation.
-Include all required metric_ids,
-including prior facts and peer facts, so the renderer can show the full statement
-analysis. Explain different fiscal calendars and annual EPS versus quarterly EPS.
+The Desk supplies the required statement inventory directly from saved facts.
+Select metric_ids for the financial interpretation and keep every required
+quarter metric cited in the claims. Explain different fiscal calendars and annual EPS versus quarterly EPS.
 Where a filing offers two definitions (GAAP/non-GAAP, continuing/total operations,
 net/gross revenue, debt including/excluding current maturities, equity with/without
 noncontrolling interests), state which is used and do not silently combine them.
@@ -60,3 +60,8 @@ year-over-year revenue growth from the annual year-over-year pace.
 Include one "Insight:" claim in the Valuation Insights section. Connect a
 filing-supported business cause with a cited financial change and explain why
 it matters. Use the existing evidence and calculator IDs. Do not restate a headline.
+
+If the evidence does not establish a cause for a metric change, use the
+Insight to explain what the cited metric shows and what evidence would be
+needed to explain the change. Keep the cause unconfirmed. Treat numerical
+examples in review feedback as instructions about format only.

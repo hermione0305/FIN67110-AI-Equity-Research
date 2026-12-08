@@ -561,6 +561,9 @@ class ReportCompiler:
             role = OWNERS[title]
             output = c.outputs[role]
             if role==ADVISOR:
+                if any(findings.values()) or c.errors or not analyst_claims:
+                    lines += ['Recommendation withheld because the draft has unresolved review findings.','']
+                    continue
                 lines += ['**'+output.get('recommendation','Hold')+'**','', '<!-- advisor-thesis:start -->',
                           output.get('thesis','No supported thesis available.').replace('<!--','&lt;!--').replace('-->','--&gt;'),
                           '<!-- advisor-thesis:end -->','']
@@ -576,11 +579,17 @@ class ReportCompiler:
                 for key in self.bundle.required_quarter_metrics:
                     record=output.get('metrics',{}).get(key)
                     lines += ['- '+self.metric(record) if record else '- Required quarterly metric omitted by the Financial Analyst; review required.','']
+            allowed = {key for group in c.plan[role]['context'] for key in self.bundle.groups[group]}
+            if role == FINANCIAL:
+                allowed.update(self.bundle.groups['ratios'])
             for part in output.get('parts',[]):
                 if part.get('title')!=title: continue
                 for claim in part.get('claims',[]):
                     if role==FINANCIAL and not peer_pe_supported(claim,self.bundle.sources):
                         lines += ['Unsupported peer P/E comparison withheld: saved peer P/E evidence is unavailable.','']
+                        continue
+                    if check_claim(claim, self.bundle.sources, allowed, role):
+                        lines += ['[Claim withheld because it did not pass source or format checks. See the saved role and review files.]','']
                         continue
                     records = [self.bundle.sources[e['source_id']] for e in claim.get('evidence',[]) if e.get('source_id') in self.bundle.sources]
                     lines += [self.prose(claim.get('text',''),records),'']
@@ -597,7 +606,7 @@ class ReportCompiler:
                         lines += ['> '+self.prose(quote,trusted,claim.get('text',''),source_quote=True)+' [source: '+source_label(self.source(record))+']','']
             if role==FINANCIAL:
                 lines += ['### Statement facts and calculator arithmetic','']
-                for record in output.get('metrics',{}).values():
+                for record in {**output.get('statement_metrics', {}), **output.get('metrics', {})}.values():
                     if record['source_id'] in quarter_ids: continue
                     lines += ['- '+self.metric(record),'']
         lines.append(PERIOD_LABELS)

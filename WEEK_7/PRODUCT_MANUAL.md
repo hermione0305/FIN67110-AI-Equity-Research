@@ -107,3 +107,8 @@ Shashank's successful Kroger run used a patched clone based on `aa200e5` and
 his local key. That patch overlaps the team's later filing parser and context
 changes. Integration of the Kroger patch and an independent clean-clone run of
 the team snapshot remain open. [Kroger patch review notes](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/1466933f4fe44d1b8647e9f255976bc9900c0110/WEEK_7/TEAM_DESK_KROGER_PATCH_NOTES.md).
+
+## Final presentation
+
+Use the [10-minute rehearsal and live pass gate](FINAL_PRESENTATION.md) to show
+one client question from the filing through the worksheet and client decision.

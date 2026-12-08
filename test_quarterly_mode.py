@@ -33,6 +33,15 @@ class QuarterlyModeTests(unittest.TestCase):
   self.assertEqual(c['ytd_current']['val'],350);self.assertEqual(c['current']['accn'],ACC)
   self.assertIsNone(f['concepts']['operating_cash_flow']['current'])
   self.assertEqual(f['concepts']['operating_cash_flow']['ytd_current']['val'],90)
+ def test_combined_week_period_label_keeps_quarter_separate(self):
+  html = HTML.replace('Three Months Ended', '12 and 28-week periods then ended')
+  facts = self.facts(html=html)
+  revenue = facts['concepts']['revenue']
+  self.assertEqual(revenue['current']['val'], 120)
+  self.assertEqual(revenue['prior']['val'], 100)
+  self.assertEqual(revenue['ytd_current']['val'], 350)
+  ambiguous = self.facts(html=html.replace('12 and 28-week', '28-week'))
+  self.assertIsNone(ambiguous['concepts']['revenue']['current'])
  def test_unknown_tag_missing_context_and_conflicts_stay_unavailable(self):
   raw=fixture();rows=raw['facts']['us-gaap'].pop('RevenueFromContractWithCustomerExcludingAssessedTax')
   raw['facts']['us-gaap']['UnrecognizedRevenue']=rows

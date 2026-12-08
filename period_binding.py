@@ -196,7 +196,79 @@ class PeriodResolver:
         try:return self.text_period(document,line,tokens[0])
         except ValueError:return unresolved('Original prose contains an invalid period date.','text')
 
+    def split_quarter_sales_period(self, document, line, count, column, span):
+        """Bind dollar and supported change cells in the split quarter/YTD sales layout."""
+        if count != 8:
+            return None
+        lines = self.lines[document]
+
+        def cells(row):
+            return [cell.strip() for cell in row.replace('\u200b', '').split('|') if cell.strip()]
+
+        for index in range(line - 2, max(1, line - 12), -1):
+            labels = cells(lines[index])
+            if not any(re.fullmatch(r'Change \(\d+\)', label, re.I) for label in labels):
+                # Skip only blank or data rows between the header and the quote.
+                if labels and (len(labels) < 2 or '%' not in labels or not any(TOKEN.fullmatch(cell) for cell in labels[1:])):
+                    return None
+                continue
+            headings = cells(lines[index - 2])
+            if [h.casefold() for h in headings] != ['second quarter ended', 'two quarters ended']:
+                return None
+            dates = cells(lines[index - 1])
+            if (len(labels) != 8 or len(dates) != 8
+                    or any(not YEAR.fullmatch(labels[i]) for i in (0, 2, 4, 6))
+                    or any(labels[i + 1].casefold() != f'change ({i // 2 + 1})'
+                           or dates[i + 1].casefold() != 'percentage' for i in (0, 2, 4, 6))):
+                return unresolved('Split sales table has incomplete or conflicting period columns.', 'table')
+            if cells(lines[index - 3]) and cells(lines[index - 3])[0].casefold() != '($ in millions)':
+                return unresolved('Split sales table has no governing dollar scale.', 'table')
+            scale = next((i for i in range(index - 3, max(-1, index - 7), -1)
+                          if cells(lines[i])), None)
+            if scale is None or cells(lines[scale]) != ['($ in millions)']:
+                return unresolved('Split sales table has no governing dollar scale.', 'table')
+            if any(not re.fullmatch(r'[A-Za-z]+\.?\s+\d{1,2},', dates[i]) for i in (0, 2, 4, 6)):
+                return unresolved('Split sales table has an incomplete end date.', 'table')
+            ends = [date_value(f'{dates[i]} {labels[i]}') for i in (0, 2, 4, 6)]
+            if ends[:2] != ends[2:] or not 350 <= (ends[0] - ends[1]).days <= 380:
+                return unresolved('Quarter and year-to-date columns disagree on their fiscal end dates.', 'table')
+            row_cells = cells(lines[line - 1])[1:]
+            if len(row_cells) != 16 or any(row_cells[i:i + 1] != ['$']
+                    or row_cells[i + 3] != '%' for i in (0, 4, 8, 12)):
+                return unresolved('Split sales table row does not match the amount and change headings.', 'table')
+            scope = 'quarter' if column < 4 else 'year to date'
+            result = {'status': 'resolved', 'method': 'table', **period(ends[column // 2]),
+                      'duration': scope, 'column_label': scope, 'unit': 'USD millions',
+                      'column': column, 'number_span': list(span),
+                      'evidence': [scale + 1, index - 1, index, index + 1]}
+            if column % 2:
+                if column in (3, 7):
+                    return unresolved('The prior-year change has no dated comparison column.', 'table')
+                footnote = f'({column // 2 + 1})'
+                period_label = 'second quarter' if column == 1 else 'first two quarters'
+                current, prior = ends[column // 2:column // 2 + 2]
+                expected = (f'This column represents the percentage change in the {period_label} of '
+                            f'{current.year}, compared to the {period_label} of {prior.year}.')
+                matching = []
+                for note_index in range(line, min(len(lines), line + 12)):
+                    note = cells(lines[note_index])
+                    if not note or ('%' in note and len(note) > 2 and not note[0].startswith('(')):
+                        continue
+                    if not re.fullmatch(r'\(\d+\)', note[0]):
+                        break
+                    if note[0] == footnote:
+                        matching.append((note_index + 1, note[1:]))
+                if len(matching) != 1 or matching[0][1] != [expected]:
+                    return unresolved('The sales change footnote is missing or conflicts with its dated columns.', 'table')
+                result.update(column_label='change', unit='percent', comparison_period_end=prior.isoformat())
+                result['evidence'].append(matching[0][0])
+            return result
+        return None
+
     def table_period(self,document,line,count,column,span):
+        split = self.split_quarter_sales_period(document, line, count, column, span)
+        if split is not None:
+            return split
         lines=self.lines[document];header=None;column_labels=[];label_evidence=[]
         for index in range(line-2,max(-1,line-82),-1):
             text=lines[index]
@@ -402,9 +474,74 @@ class PeriodResolver:
         return {'status':'resolved','method':'quarter comparison heading',**period(end),'duration':'3 months',
             'comparison_period_end':prior.isoformat(),'number_span':list(token.span()),'evidence':[line-1,line]}
 
+    def release_quarter_comparison(self, document, line, token):
+        """Resolve a paired metric in a dated earnings-release highlights block."""
+        if document != 'earnings_release_99_1':
+            return None
+        lines = self.lines[document]
+        text = lines[line - 1]
+        if not text.startswith(('• ', '◦ ')):
+            return None
+        comparison = list(re.finditer(r'\bcompared (?:to|with)\b', text, re.I))
+        if len(comparison) != 1 or ';' in text:
+            return None
+        cut = comparison[0]
+        metrics = r'(?P<metric>\$\d[\d,]*(?:\.\d+)?\s+(?:million|billion)|\d+(?:\.\d+)?%)'
+        left = list(re.finditer(metrics, text[:cut.start()], re.I))
+        right = list(re.finditer(metrics, text[cut.end():], re.I))
+        if len(left) != 1 or len(right) != 1:
+            return None
+        spans = [left[0].start(), cut.end() + right[0].start()]
+        if token.start() not in spans:
+            return None
+        scale = lambda match: match[0].split()[-1].lower() if match[0].startswith('$') else 'percent'
+        if scale(left[0]) != scale(right[0]):
+            return None
+        index = line - 2
+        while index >= 0 and lines[index].startswith(('• ', '◦ ')):
+            index -= 1
+        quarter = r'(first|second|third|fourth)'
+        header = re.fullmatch(r"FY (\d{4})['’]s " + quarter + r" Quarter Financial Highlights "
+                              + r"\(Compared to FY (\d{4})['’]s " + quarter + r" Quarter\):",
+                              lines[index], re.I) if index >= 0 else None
+        if not header or header[2].lower() != header[4].lower() or int(header[1]) - int(header[3]) != 1:
+            return None
+        prior = re.findall(r"FY (\d{4})['’]s " + quarter + r" quarter", text[cut.end():], re.I)
+        if prior != [(header[3], header[4].lower())] or YEAR.search(text[:cut.start()]):
+            return None
+
+        dates = {}
+        pattern = (r'Financial Highlights for the three months ended '
+                   r'([A-Za-z]+\s+\d{1,2}),\s*(\d{4}) and (\d{4})(?: \(unaudited\))?:')
+        for i, row in enumerate(lines, 1):
+            dated = re.fullmatch(pattern, row, re.I)
+            if dated and (dated[2], dated[3]) == (header[1], header[3]):
+                ends = (date_value(f'{dated[1]}, {dated[2]}'), date_value(f'{dated[1]}, {dated[3]}'))
+                dates.setdefault(ends, i)
+        if len(dates) != 1:
+            return None
+        ends, date_line = next(iter(dates.items()))
+        covers = []
+        for i, row in enumerate(lines[:index], 1):
+            for match in re.finditer(r'\b' + re.escape(header[2]) + r' quarter ended (' + DATE.pattern + r')', row, re.I):
+                covers.append((date_value(match[1]), i))
+        if not covers or {date for date, _ in covers} != {ends[0]}:
+            return None
+
+        unit = scale(left[0])
+        return {'status': 'resolved', 'method': 'release quarter comparison',
+                **period(ends[spans.index(token.start())], 3, 'month'),
+                'unit': unit if unit == 'percent' else 'USD ' + unit,
+                'number_span': list(token.span()),
+                'evidence': sorted({line, index + 1, date_line, covers[0][1]})}
+
     def text_period(self,document,line,token,text=None):
         original_text=text is None
         text=self.line(document,line) if text is None else text
+        if original_text:
+            release_period = self.release_quarter_comparison(document, line, token)
+            if release_period is not None:
+                return release_period
         event=self.narrative_event_date(document,line,token,text=text)
         if event is not None:return event
         if self.bind_fiscal_changes:
