@@ -13,6 +13,10 @@ DATE=re.compile(r'\b(?:[A-Z][a-z]+\.?\s+\d{1,2}\s*,\s+\d{4}|\d{4}-\d{2}-\d{2})\b
 YEAR=re.compile(r'\b(?:19|20)\d{2}\b')
 WORDS={'three':3,'six':6,'nine':9,'twelve':12,'thirteen':13,'fourteen':14,'sixteen':16,'seventeen':17}
 DURATION=re.compile(r'\b(\d+|'+ '|'.join(WORDS)+r')[\s-]+(weeks?|months?)(?:\s+ended)?\b',re.I)
+MONEY_COUNT = r'(?P<{side}_amount>\$\d[\d,]*(?:\.\d+)?)\s+(?:million|billion)\s+\((?P<{side}_count>\d[\d,]*)\s+[a-z]+\)'
+FISCAL_CHANGE = re.compile(
+    r'\bfiscal(?: year)? (?P<later>(?:19|20)\d{2}) compared (?:to|with) fiscal(?: year)? (?P<earlier>(?:19|20)\d{2}),\s+from '
+    + MONEY_COUNT.format(side='earlier') + r'\s+to ' + MONEY_COUNT.format(side='later'), re.I)
 
 
 def amount(text):
@@ -94,7 +98,8 @@ def prose_clause(text,token):
 
 
 class PeriodResolver:
-    def __init__(self,texts):
+    def __init__(self,texts,*,bind_fiscal_changes=False):
+        self.bind_fiscal_changes=bind_fiscal_changes
         self.lines={name:text.splitlines() for name,text in texts.items()}
         self.calendars={}
         for document,lines in self.lines.items():
@@ -176,7 +181,7 @@ class PeriodResolver:
             if len(tokens)!=1:return unresolved('Numeric offset does not identify the stated original value.')
         cells=[]
         for cell in re.finditer(r'(?:^|\|)([^|]*)',text):
-            if cell.start()==0:continue # Row label is not a data column.
+            if cell.start(1)==0:continue # The field before the first delimiter is the row label.
             body=cell[1].strip()
             if re.fullmatch(r'\(?[-−]?\$?\s*\d[\d,]*(?:\.\d+)?\s*%?\)?',body):
                 match=TOKEN.search(cell[1])
@@ -266,7 +271,10 @@ class PeriodResolver:
             for j in range(index-1,max(-1,index-9),-1):
                 found=list(DURATION.finditer(lines[j]))
                 if found:
-                    durations=[(int(m[1]) if m[1].isdigit() else WORDS[m[1].lower()],m[2].lower().rstrip('s')) for m in found]
+                    groups=[(m.start(),int(m[1]) if m[1].isdigit() else WORDS[m[1].lower()],
+                             m[2].lower().rstrip('s')) for m in found]
+                    groups.extend((m.start(),12,'month') for m in re.finditer(r'\byear\s+ended\b',lines[j],re.I))
+                    durations=[(length,unit) for _,length,unit in sorted(groups)]
                     duration_line=j+1;break
                 if re.search(r'years?\s+ended',lines[j],re.I):break
             n=unit=None
@@ -399,6 +407,17 @@ class PeriodResolver:
         text=self.line(document,line) if text is None else text
         event=self.narrative_event_date(document,line,token,text=text)
         if event is not None:return event
+        if self.bind_fiscal_changes:
+            for match in FISCAL_CHANGE.finditer(text):
+                for side in ('earlier','later'):
+                    if token.span() not in (match.span(side+'_amount'),match.span(side+'_count')):
+                        continue
+                    entry=self.calendars[document].get(match[side])
+                    if int(match['later'])!=int(match['earlier'])+1 or not entry:
+                        return unresolved('Fiscal comparison lacks consecutive years or an explicit calendar.','ordered fiscal comparison')
+                    return {'status':'resolved','method':'ordered fiscal comparison',
+                            **{key:value for key,value in entry.items() if key!='evidence'},
+                            'number_span':list(token.span()),'evidence':sorted(set([line]+entry['evidence']))}
         if original_text and text.startswith('Highlights from the '):
             label=self.quarter_highlights_period(document,line,token)
             if label is not None and label['status']=='resolved':return label

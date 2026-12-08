@@ -1,8 +1,11 @@
 """Render a limited report from checked SEC facts when the team draft needs review."""
 import json
 from pathlib import Path
+import re
+from types import SimpleNamespace
 
-from equity_desk import DATA, calculate, extract_facts, filing_urls
+from equity_desk import DATA, calculate, document_text, extract_facts, filing_urls, index_details, release_lines
+from quarterly_evidence import QUARTER_IDS, quarter_records
 from quarterly_mode import extract_quarterly_facts
 from .storage import canonical, digest
 
@@ -47,11 +50,26 @@ def render(root):
     if primary != facts:
         raise ValueError('Saved report figures differ from the source-backed SEC extraction.')
 
+    release_lines_for_report = []
+    earnings = selected.get('8-K', {})
+    if inputs.get('include_checked_release') and earnings.get('release_url'):
+        base, index_url = filing_urls(cik, earnings)
+        release_url = earnings['release_url']
+        if release_url.startswith(base) and canonical(index_url) in index and canonical(release_url) in index:
+            _, documents = index_details(checked_response(index_url), index_url)
+            if any(doc['url']==release_url and re.fullmatch(r'EX-99\.0?1',doc['type'],re.I) for doc in documents):
+                release = document_text(SimpleNamespace(content=checked_response(release_url)))
+                currency = (primary['concepts']['revenue'].get('current') or {}).get('unit')
+                records = quarter_records(release, release_lines(release), earnings['accessionNumber'], currency)
+                release_lines_for_report = release_summary(records, release_url)
+    source_description = ('The figures below were checked against the saved SEC exhibit and XBRL response.'
+                          if release_lines_for_report else
+                          'The figures below were checked against the saved SEC XBRL response.')
     lines = [f"# {company['ticker']} — SEC financial summary", '',
-             '**Completed with limitations.** The analyst draft requires review. '
-             'The figures below were checked against the saved SEC XBRL response.', '',
-             '| Metric | Reporting window | Value | Unit | Start | End | SEC accession | XBRL tag |',
-             '| --- | --- | ---: | --- | --- | --- | --- | --- |']
+             f'**Completed with limitations.** The analyst draft requires review. {source_description}', '',
+             *release_lines_for_report]
+    lines += ['| Metric | Reporting window | Value | Unit | Start | End | SEC accession | XBRL tag |',
+              '| --- | --- | ---: | --- | --- | --- | --- | --- |']
     windows = {'current': 'Current', 'prior': 'Prior-year comparison',
                'ytd_current': 'Current year to date', 'ytd_prior': 'Prior year to date'}
     groups = [primary, quarterly] if quarterly and primary is not quarterly else [primary]
@@ -80,3 +98,22 @@ def render(root):
               'Investment thesis and rating withheld. Missing metrics remain unavailable. '
               'See `team/verified_report.md` and `team/run_status.json` for the original review.', '']
     return '\n'.join(lines)
+
+
+def release_summary(records, release_url):
+    current, prior, eps, growth = (records[key] for key in QUARTER_IDS)
+    if current['value'] is None:
+        return []
+    lines = ['## Earnings release — reported quarter', '',
+             f"[SEC Exhibit 99.1]({release_url}) · {current['filing']}", '',
+             '| Metric | Duration | Period end | Value | Unit | Saved release line |',
+             '| --- | --- | --- | ---: | --- | ---: |']
+    for label, record in (('Total revenue', current), ('Prior-year total revenue', prior), ('Diluted EPS', eps)):
+        if record['value'] is not None:
+            lines.append(f"| {label} | {record['duration']} | {record['period_end']} | {record['value']} | "
+                         f"{record['unit']} | {record['line']} |")
+    if growth['value'] is not None:
+        lines += ['', f"- Year-over-year revenue growth — {growth['arithmetic']} percent"]
+    if eps['value'] is None:
+        lines += ['', 'Diluted EPS could not be established from the release table.']
+    return [*lines, '', '## Historical SEC XBRL figures', '']

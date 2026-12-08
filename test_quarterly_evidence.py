@@ -91,6 +91,39 @@ class QuarterParserTests(unittest.TestCase):
                 self.assertTrue(all(r['value'] is None for r in rows.values()))
                 self.assertTrue(all('unavailable' in r['quote'] for r in rows.values()))
 
+    def test_unlabeled_revenue_subtotal_and_per_share_section(self):
+        from equity_desk import release_lines
+        text = '\n'.join([
+            'Condensed Consolidated Statements of Operations',
+            '(Amounts in thousands, except per share data and percentages)',
+            '| Three Months Ended October 31, | Year Ended October 31,',
+            '| 2026 | 2025 | 2026 | 2025',
+            'Revenues: | | | |',
+            'Home sales | 90 | 80 | 330 | 300',
+            'Land sales and other | 10 | 5 | 30 | 20',
+            '| 100 | 85 | 360 | 320',
+            'Per share: | | | |',
+            'Basic earnings | 2.10 | 1.90 | 7.40 | 7.10',
+            'Diluted earnings | 2.00 | 1.80 | 7.20 | 6.90',
+            'Weighted-average number of shares: | | | |',
+            'Diluted | 50 | 46 | 49 | 46',
+            'Supplemental Data',
+            'Revenues | 123 | 456 | 789 | 321',
+        ])
+        current, prior, eps, growth = self.parse(text, release_lines(text)).values()
+        self.assertEqual([row['value'] for row in (current, prior, eps, growth)],
+                         ['100', '85', '2', '17.647059'])
+        self.assertEqual([e['line'] for e in current['period_evidence'][-3:]], [5, 6, 7])
+        from period_binding import PeriodResolver
+        resolver = PeriodResolver({'release':text})
+        for value, column, end, duration in ((100,0,'2026-10-31','3 months'),
+                                              (85,1,'2025-10-31','3 months'),
+                                              (360,2,'2026-10-31','12 months')):
+            binding = resolver.bind('release',8,value,column=column)
+            self.assertEqual((binding['period_end'],binding['duration']),(end,duration))
+        mismatched = text.replace('| 100 | 85 |', '| 101 | 85 |')
+        self.assertTrue(all(row['value'] is None for row in self.parse(mismatched, release_lines(mismatched)).values()))
+
     def test_forged_step_six_anchor_is_rejected(self):
         matches=anchors(release_sample());matches['revenue'][0]['text']='Total revenue | 999 | 888'
         self.assertIsNone(self.parse(matches=matches)[QUARTER_IDS[0]]['value'])

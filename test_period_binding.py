@@ -9,7 +9,7 @@ import unittest
 
 from period_binding import PeriodResolver
 from team_runtime import ReportCompiler
-from desk_verifier import SavedEvidence,report_numbers,Verifier
+from desk_verifier import PERIOD_LABELS,SavedEvidence,report_numbers,Verifier
 from test_desk_verifier import Replies
 
 CALENDAR=('References to 2026, 2025, and 2024 relate to the 52-week fiscal years '
@@ -42,6 +42,39 @@ class PeriodBindingTests(unittest.TestCase):
         self.assertTrue(all(evidence.code_check(e)[0]=='correct' for e in entries))
         self.assertEqual(entries[1]['value'],'9.25')
         self.assertEqual([s['line'] for s in entries[1]['source']['period_evidence']],[1,2])
+
+    def test_period_labels_are_context_for_ordered_fiscal_comparisons(self):
+        quote=('Net contracts decreased 2% in fiscal 2025 compared to fiscal 2024, '
+               'from $10.07 billion (10,231 homes) to $9.85 billion (9,943 homes).')
+        rendered,_=self.compile([CALENDAR,quote])
+        verified=report_numbers(rendered+'\n'+PERIOD_LABELS)
+        self.assertEqual([row['value'] for row in verified],['2','10.07','10231','9.85','9943'])
+        older,newer=verified[2],verified[4]
+        self.assertEqual((older['source']['period_end'],newer['source']['period_end']),
+                         ('2024-09-01','2025-08-31'))
+        evidence=SavedEvidence(self.folder,bind_fiscal_changes=True)
+        self.assertEqual(evidence.code_check(older)[0],'correct')
+        self.assertEqual(evidence.code_check(newer)[0],'correct')
+        wrong=deepcopy(older)
+        wrong['source']['period_end']='2025-08-31'
+        self.assertEqual(evidence.code_check(wrong)[0],'wrong')
+        dates='At October 31, 2025, there were 24 states. On Oct 31 2024, there were 23 states. Sales total $2,025.'
+        self.assertEqual([row['value'] for row in report_numbers(dates+'\n'+PERIOD_LABELS)],['24','23','2025'])
+
+    def test_draft_check_flags_wrong_year_before_the_repair_pass(self):
+        quote=('Net contracts decreased 2% in fiscal 2025 compared to fiscal 2024, '
+               'from $10.07 billion (10,231 homes) to $9.85 billion (9,943 homes).')
+        self.compile([CALENDAR,quote])
+        key = self.record['source_id']
+        bundle = SimpleNamespace(desk=SimpleNamespace(folder=lambda:self.folder),sources={key:self.record})
+        compiler = ReportCompiler(SimpleNamespace(bundle=bundle))
+        evidence = SavedEvidence(self.folder,bind_fiscal_changes=True)
+        claim = {'text':'The company signed contracts for 9,943 homes in fiscal 2024.',
+                 'evidence':[{'source_id':key,'quote':quote}]}
+        self.assertTrue(any('9,943:' in message and 'Explicit claim period disagrees' in message
+                            for message in compiler.draft_number_issues(claim,evidence)))
+        claim['text'] = claim['text'].replace('2024','2025')
+        self.assertFalse(compiler.draft_number_issues(claim,evidence))
 
     def test_same_number_in_two_year_columns_uses_original_offsets(self):
         _,entries=self.compile([CALENDAR,'| 2026 | 2025','Revenue | 100 | 100'])

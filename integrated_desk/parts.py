@@ -138,6 +138,7 @@ def team(root,shared,ticker,mode,price,key):
  if not key or key=='paste-here':raise ValueError('Set API_KEY in .env for Purdue GenAI Studio')
  from desk_flow import Runtime,EquityTeamFlow
  def factory(args):
+  args.check_draft_numbers=True
   desk=Desk(client,args);desk._folder=folder;desk._company=identity
   desk.stamp=json.loads((Path(root)/'inputs/desk_input.json').read_text())['started_at']
   desk.args.skill_output=Path(root)/'skill/seeker_output.txt'

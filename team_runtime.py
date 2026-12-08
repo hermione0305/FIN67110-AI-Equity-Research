@@ -18,7 +18,7 @@ from crewai.tools import BaseTool
 from equity_desk import ROOT, STEPS, save_json
 from research_roles import (ADVISOR, FINANCIAL, MANAGER, RESEARCH, PARTS, OWNERS,
                             CATALOGUE, EXTRA_RATIOS, SourceBundle, StrategyManager, check_claim, peer_pe_supported)
-from desk_verifier import NUMBER, arithmetic, dec, marker, numeric, source_label
+from desk_verifier import NUMBER, PERIOD_LABELS, SavedEvidence, arithmetic, dec, marker, numeric, report_numbers, source_label
 from period_binding import PeriodResolver,quote_token_span,token_amount
 from quote_matching import quote_matches
 
@@ -319,6 +319,17 @@ class Coordinator(StrategyManager):
                 findings[part].append('Include a cited Insight: claim that explains a business implication.')
         if not re.match(r'^Insight:\s*\S', self.outputs[ADVISOR].get('rationale', '').strip()):
             findings[PARTS[4]].append('Begin the rationale with an Insight: and include a condition for reassessment.')
+        if getattr(self.desk.args,'check_draft_numbers',False):
+            compiler = ReportCompiler(self)
+            evidence = SavedEvidence(self.desk.folder(),bind_fiscal_changes=True)
+            for role in (RESEARCH,FINANCIAL):
+                for part in self.outputs[role].get('parts',[]):
+                    for index,claim in enumerate(part.get('claims',[]),1):
+                        issues = compiler.draft_number_issues(claim,evidence)
+                        if issues:
+                            findings[part['title']].append(
+                                f"Claim {index}: {' / '.join(issues)} "
+                                'Use an exact source and period, or omit the unsupported sentence during repair.')
         return findings
 
     def manage(self):
@@ -361,7 +372,24 @@ class ReportCompiler:
         desk=getattr(self.bundle,'desk',None)
         texts=({p.stem:p.read_text(encoding='utf-8') for p in desk.folder().glob('*.txt')}
                if desk is not None else {})
-        self.periods=PeriodResolver(texts)
+        self.periods=PeriodResolver(texts,bind_fiscal_changes=True)
+
+    def draft_number_issues(self, claim, evidence):
+        sources = self.bundle.sources
+        records = [sources[citation['source_id']] for citation in claim.get('evidence',[])
+                   if citation.get('source_id') in sources]
+        passages = [self.prose(claim.get('text',''),records)]
+        for citation in claim.get('evidence',[]):
+            record = sources.get(citation.get('source_id'))
+            quote = citation.get('quote','')
+            if record and record['kind']=='line' and quote_matches(quote,record['quote']):
+                passages.append(self.prose(quote,[record],source_quote=True))
+        issues = []
+        for entry in report_numbers('\n'.join([*passages,PERIOD_LABELS])):
+            status,reason,_ = evidence.code_check(entry)
+            if status!='correct':
+                issues.append(f"{entry['display']}: {reason}")
+        return list(dict.fromkeys(issues))
 
     def source(self, record, definition=''):
         kind = record.get('kind')
@@ -569,6 +597,7 @@ class ReportCompiler:
                 for record in output.get('metrics',{}).values():
                     if record['source_id'] in quarter_ids: continue
                     lines += ['- '+self.metric(record),'']
+        lines.append(PERIOD_LABELS)
         path = c.desk.folder()/'report.md'
         with path.open('x',encoding='utf-8') as stream: stream.write('\n'.join(lines)+'\n')
         print(f'Report: {path}',flush=True)

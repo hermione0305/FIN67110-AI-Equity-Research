@@ -7,6 +7,8 @@ from integrated_desk.pipeline import Desk,PartFailure,PROJECT
 def main(argv=None):
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('target',nargs='?',help='Ticker or screen')
  p.add_argument('--replay',type=Path,help='Replay a sealed desk run with no network or model calls')
+ p.add_argument('--verify-only',type=Path,help='Run a fresh Verifier review of a saved draft using its original evidence')
+ p.add_argument('--report',type=Path,help='With --verify-only, review this revised draft against the saved evidence')
  p.add_argument('--mode',choices=['auto','annual','quarterly'],default='auto')
  prices=p.add_mutually_exclusive_group()
  prices.add_argument('--price',type=float,help='Use an externally verified closing price in USD')
@@ -22,7 +24,13 @@ def main(argv=None):
  sec_inputs.add_argument('--live-sec',action='store_true',help='Skip any local SEC packet and look up one ticker in EDGAR')
  p.add_argument('--start-date',type=date.fromisoformat)
  p.add_argument('--discovery-start',type=date.fromisoformat,default=date(1994,1,1));a=p.parse_args(argv)
- if bool(a.target)==bool(a.replay):p.error('Supply one ticker/screen or --replay SAVED_DESK_RUN')
+ if sum(value is not None for value in (a.target,a.replay,a.verify_only))!=1:
+  p.error('Supply one ticker/screen, --replay SAVED_DESK_RUN, or --verify-only SAVED_DESK_RUN')
+ if a.report and not a.verify_only:p.error('--report requires --verify-only')
+ if a.verify_only and (a.mode!='auto' or a.worksheet_source or a.reviewed_worksheet or a.team_run or
+                       a.reuse_sec_inputs or a.archive_cache_from or a.registry or a.price is not None or
+                       a.price_cutoff or a.live_sec or a.start_date):
+  p.error('--verify-only uses saved filing evidence and does not accept live run options')
  if a.price is not None and (not math.isfinite(a.price) or a.price<=0):p.error('--price must be finite and positive')
  if a.price_cutoff:
   from closing_price import parse_cutoff
@@ -41,6 +49,25 @@ def main(argv=None):
   if a.env_file and not env_file.is_file():p.error('--env-file must point to an existing file')
   config=dotenv_values(env_file);key=(config.get('API_KEY') or '').strip()
   ua=(config.get('SEC_USER_AGENT') or '').strip()
+ if a.verify_only:
+  if not key or key=='paste-here':p.error('Set API_KEY in .env for Purdue GenAI Studio')
+  from desk_flow import VerificationFlow, copy_saved_run
+  from team_runtime import SingleCalls
+  source=a.verify_only.expanduser().resolve()
+  if (source/'team/report.md').is_file():source=source/'team'
+  try:
+   folder=copy_saved_run(source,a.output or PROJECT/'runs/verification',a.report,reuse_semantic=False)
+   print('Verification folder: '+str(folder),flush=True)
+   flow=VerificationFlow(SingleCalls(key,folder))
+   flow.kickoff(inputs={'folder':str(folder)})
+   status=json.loads((folder/'run_status.json').read_text())
+   print(f"Verifier-only status: {status['status'].upper()} "
+         f"({status['unresolved_numbers']} of {status['number_count']} numbers unresolved)",flush=True)
+   return 0 if status['status']=='passed' else 1
+  except Exception as error:
+   print('Verification failed ('+type(error).__name__+'). Check the saved run path and verification log.',
+         file=sys.stderr)
+   return 1
   # Credential errors occur inside the responsible part, after preserving its
   # run folder. They never trigger another provider or a missing-data fallback.
  desk=Desk(a.output or PROJECT/('runs/replay' if a.replay else 'runs/live'),key=key,ua=ua,forbidden=[value for value in (key,ua) if value])

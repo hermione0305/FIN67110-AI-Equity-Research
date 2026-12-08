@@ -16,10 +16,10 @@ QUARTER_IDS = ('quarter:subject:revenue:current', 'quarter:subject:revenue:prior
                'quarter:subject:diluted_eps:current', 'ratio:subject:quarter_revenue_growth_pct')
 WORDS = {'three':3, 'six':6, 'nine':9, 'twelve':12, 'thirteen':13,
          'fourteen':14, 'sixteen':16, 'seventeen':17, 'fifty-two':52, 'fifty-three':53}
-DURATION = re.compile(r'\b(\d+|'+ '|'.join(WORDS)+r')\s+(weeks?|months?)\s+ended\b',re.I)
+DURATION = re.compile(r'\b(?:(\d+|'+ '|'.join(WORDS)+r')\s+(weeks?|months?)|(year))\s+ended\b',re.I)
 DATES = re.compile(r'\b[A-Za-z]+\.?\s+\d{1,2},\s+\d{4}\b')
 STATEMENT = re.compile(r'consolidated\s+statements?\s+of\s+(?:income|operations|earnings)',re.I)
-NEXT_STATEMENT = re.compile(r'^\s*(?:consolidated\s+(?:balance|statements?)|reconciliation)',re.I)
+NEXT_STATEMENT = re.compile(r'^\s*(?:(?:condensed\s+)?consolidated\s+(?:balance|statements?)|reconciliation|supplemental data\s*$)',re.I)
 
 
 def values(line):
@@ -62,10 +62,21 @@ def quarter_records(text, matches, accession, currency='USD'):
         for head in (i for i,t in enumerate(lines) if STATEMENT.search(t)):
             stop=next((i for i in range(head+1,len(lines)) if NEXT_STATEMENT.match(lines[i])),len(lines))
             for i in range(head+1,stop):
-                if re.match(r'^\s*(?:(?:total\s+)?revenues?|total\s+net\s+sales)\s*\|',lines[i],re.I):
-                    candidates[i]=(head,stop)
+                if re.match(r'^\s*(?:(?:total\s+)?revenues?|total\s+net\s+sales)\s*:?\s*\|',lines[i],re.I):
+                    if values(lines[i]):
+                        candidates[i]=(head,stop,[])
+                    elif re.fullmatch(r'\s*revenues?:?\s*[|\s]+',lines[i],re.I):
+                        components=[]
+                        for j in range(i+1,stop):
+                            if not values(lines[j]):
+                                break
+                            if not lines[j].split('|',1)[0].strip():
+                                if len(components)>=2:
+                                    candidates[j]=(head,stop,[i,*components])
+                                break
+                            components.append(j)
         if len(candidates)!=1: raise ValueError('No unique revenue row in the consolidated income statement.')
-        revenue_line,(statement,stop)=next(iter(candidates.items()))
+        revenue_line,(statement,stop,components)=next(iter(candidates.items()))
         if re.search(r'non.?GAAP|adjusted', ' '.join(lines[max(0,statement-1):statement+2]),re.I):
             raise ValueError('Adjusted/non-GAAP table cannot supply the GAAP quarter.')
         unit_line=max((i for i in range(statement,revenue_line)
@@ -80,7 +91,8 @@ def quarter_records(text, matches, accession, currency='USD'):
                 date_line=i
                 break
         if min(unit_line,duration_line,date_line)<0: raise ValueError('Quarter units, duration or dates are not explicit.')
-        durations=[(int(m[1]) if m[1].isdigit() else WORDS[m[1].lower()],m[2].lower().rstrip('s'))
+        durations=[(1,'year') if m[3] else
+                   (int(m[1]) if m[1].isdigit() else WORDS[m[1].lower()],m[2].lower().rstrip('s'))
                    for m in DURATION.finditer(lines[duration_line])]
         dates=[date_value(d) for d in date_labels]
         quarter_groups=[i for i,(n,u) in enumerate(durations) if (u=='month' and n==3) or (u=='week' and 12<=n<=17)]
@@ -94,7 +106,11 @@ def quarter_records(text, matches, accession, currency='USD'):
         scale=re.search(r'\bin\s+(millions|thousands)\b',lines[unit_line],re.I)[1].lower()
         amounts=values(lines[revenue_line])
         if len(amounts)!=len(dates): raise ValueError('Revenue cells do not match explicit period columns.')
-        if not any(values(lines[i])==amounts or values(lines[i])[:2]==amounts[first:first+2] for i in anchors):
+        if components:
+            rows=[values(lines[i]) for i in components[1:]]
+            if any(len(row)!=len(dates) for row in rows) or [sum(col) for col in zip(*rows)]!=amounts:
+                raise ValueError('Unlabeled revenue subtotal does not equal its labeled components.')
+        elif not any(values(lines[i])==amounts or values(lines[i])[:2]==amounts[first:first+2] for i in anchors):
             raise ValueError('Consolidated quarter revenue does not reconcile to saved Step 6 total-revenue evidence.')
         headers=[location(i) for i in (statement,unit_line,duration_line,date_line)]
         def record(key,value,index,period,measurement):
@@ -108,6 +124,8 @@ def quarter_records(text, matches, accession, currency='USD'):
                     (' Unaudited.' if re.search(r'unaudited',lines[unit_line],re.I) else '')}
         a=record(QUARTER_IDS[0],amounts[column],revenue_line,current,'USD '+scale)
         b=record(QUARTER_IDS[1],amounts[prior_column],revenue_line,prior,'USD '+scale)
+        for row in (a,b):
+            row['period_evidence'].extend(location(i) for i in components)
         records[a['source_id']]=a;records[b['source_id']]=b
         if amounts[prior_column]>0:
             operands=[{'name':'a','value':a['value']},{'name':'b','value':b['value']}]
@@ -119,8 +137,13 @@ def quarter_records(text, matches, accession, currency='USD'):
         eps_anchors=[original_anchor(e) for e in matches.get('diluted_eps',[])]
         if not eps_anchors: raise ValueError('No saved Step 6 diluted-EPS evidence.')
         eps_candidates=[]
+        per_share_rows={}
         for i in range(revenue_line+1,stop):
-            if re.match(r'^\s*(?:Diluted(?: earnings per (?:common )?share)?|Assuming dilution)\s*\|',lines[i],re.I):
+            if re.match(r'^\s*Diluted earnings\s*\|',lines[i],re.I) and i>=statement+2:
+                if re.fullmatch(r'Per share\s*:\s*[|\s]*',lines[i-2],re.I) and re.match(r'^Basic earnings\s*\|',lines[i-1],re.I) and len(values(lines[i-1]))==len(dates):
+                    eps_candidates.append(i)
+                    per_share_rows[i]=[i-2,i-1]
+            elif re.match(r'^\s*(?:Diluted(?: earnings per (?:common )?share)?|Assuming dilution)\s*\|',lines[i],re.I):
                 last_share=max((j for j in range(statement,i) if re.search(r'shares\s+(?:used|outstanding)',lines[j],re.I)),default=-1)
                 last_eps=max((j for j in range(statement,i+1) if j!=last_share and re.search(r'(?:income|earnings)\s+per\s+(?:common\s+)?share',lines[j],re.I)),default=-1)
                 if last_share>last_eps:continue
@@ -129,8 +152,8 @@ def quarter_records(text, matches, accession, currency='USD'):
                 eps_candidates.append(i)
         if len(eps_candidates)!=1: raise ValueError('No unique GAAP diluted EPS row, distinct from diluted share counts.')
         eps_line=eps_candidates[0]; eps=values(lines[eps_line])
-        confirmation=[]
-        supported=any(abs(eps_line-i)<=5 for i in eps_anchors)
+        confirmation=per_share_rows.get(eps_line,[])
+        supported=bool(confirmation) or any(abs(eps_line-i)<=5 for i in eps_anchors)
         if not supported:
             for i in eps_anchors:
                 match=re.search(r'\bquarter\b.*?(\(?[-−]?\$?\s*\d[\d,]*(?:\.\d+)?\)?)\s+per\s+diluted\s+share',lines[i],re.I)

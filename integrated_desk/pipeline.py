@@ -124,7 +124,8 @@ class Desk:
      receipt=read_close(self.ticker,price_cutoff,calendar_name=price_calendar)
      put(self.root/'inputs/closing_price.json',receipt)
      price=float(receipt['close'])
-    desk_input={'target':target,'ticker':self.ticker,'started_at':started.isoformat(),'mode':mode,'price':price}
+    desk_input={'target':target,'ticker':self.ticker,'started_at':started.isoformat(),'mode':mode,'price':price,
+                'include_checked_release':True}
     put(self.root/'inputs/desk_input.json',desk_input)
     shutil.copyfile(PROJECT/'worksheet_rules.json',self.root/'inputs/worksheet_rules.json')
     shutil.copyfile(PROJECT/'spinoff_seeker/factors.json',self.root/'inputs/factors.json')

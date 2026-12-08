@@ -14,13 +14,18 @@ from pathlib import Path
 import re
 import unicodedata
 from quote_matching import quote_matches, quote_normalized, retains_paired_sentence,paired_quarter_sentences
-from period_binding import PeriodResolver
+from period_binding import DATE, YEAR, PeriodResolver, date_value
 
 NUMBER = re.compile(r'(?<![\w])[-−]?\$?\d[\d,]*(?:\.\d+)?%?')
 ANNOTATION = re.compile(r'<!-- number:(.*?) -->', re.S)
 THESIS = re.compile(r'<!-- advisor-thesis:start -->.*?<!-- advisor-thesis:end -->', re.S)
 METADATA = re.compile(r'\[source:[^\]\n]*\]')
 LEGACY_METADATA = re.compile(r'\[[^\]\n]*(?:tag=|filing=|:L\d)[^\]\n]*\]')
+PERIOD_LABELS = '<!-- audit-period-labels: separate -->'
+UNPUNCTUATED_DATE = re.compile(r'\b([A-Z][a-z]+\.?)\s+(\d{1,2})\s+((?:19|20)\d{2})\b(?![.%]\d|%)')
+FISCAL_YEAR = r'(?:19|20)\d{2}\b(?![.,]\d|%)'
+FISCAL_LABEL = re.compile(r'\b(?:FY\s*|fiscal(?:\s+year)?\s+)'+FISCAL_YEAR+
+                          r'(?:\s+(?:and|compared (?:to|with))\s+(?:fiscal(?:\s+year)?\s+)?'+FISCAL_YEAR+r')?',re.I)
 
 
 def dec(value):
@@ -125,10 +130,10 @@ FORMULAS = {
 
 
 class SavedEvidence:
-    def __init__(self, folder):
+    def __init__(self, folder, *, bind_fiscal_changes=False):
         self.folder = Path(folder)
         self.texts = {p.stem: p.read_text(encoding='utf-8') for p in self.folder.glob('*.txt') if p.is_file()}
-        self.periods=PeriodResolver(self.texts)
+        self.periods=PeriodResolver(self.texts,bind_fiscal_changes=bind_fiscal_changes)
         self.files = {}
         for name in ('facts.json', 'peers.json', 'verification_facts.json','quarterly_facts.json'):
             path = self.folder / name
@@ -300,6 +305,19 @@ def report_numbers(report):
         visible.extend(report[cursor:comment.start()]); offsets.extend(range(cursor,comment.start()))
         cursor = comment.end()
     visible.extend(report[cursor:]); offsets.extend(range(cursor,len(report)))
+    if PERIOD_LABELS in report:
+        prose = ''.join(visible)
+        for pattern in (DATE,UNPUNCTUATED_DATE):
+            for label in pattern.finditer(prose):
+                raw = label[0] if pattern is DATE else f'{label[1]} {label[2]}, {label[3]}'
+                try:
+                    date_value(raw)
+                except ValueError:
+                    continue
+                excluded.append((offsets[label.start()], offsets[label.end()-1]+1))
+        for label in FISCAL_LABEL.finditer(prose):
+            for year in YEAR.finditer(prose,label.start(),label.end()):
+                excluded.append((offsets[year.start()], offsets[year.end()-1]+1))
     for identifier in re.finditer(r'\b(?:ASC\)?\s+\d{3}|ASU\)?\s+\d{4}|(?:IFRS|IAS)\)?\s+\d{1,2})(?:[-\u2010\u2011]\d+)*\b', ''.join(visible)):
         excluded.append((offsets[identifier.start()], offsets[identifier.end()-1]+1))
     # A filing identifier names a source, not a financial amount. Keep nearby
@@ -428,7 +446,7 @@ def visible_number_contexts(report,entries):
     return entries
 
 
-def semantic_request(report, evidence, entries=None):
+def semantic_request(report, evidence, entries=None, *, separate_period_labels=False):
     """Build the source-focused packet without making a model call or writing files."""
     entries = visible_number_contexts(report,report_numbers(report)) if entries is None else entries
     from verifier_evidence import select_evidence,compact_facts,compact_report
@@ -447,6 +465,11 @@ def semantic_request(report, evidence, entries=None):
     packet['context']['report']['visible_claims']=[{'id':e['id'],'text':e.get('visible_context',e.get('claim',''))} for e in entries]
     packet['task'] += (' Read visible_claims as the actual visible report wording, including units adjacent to the displayed token. '
                        'The isolated display token is not the complete claim. Check it together with its visible wording and original saved evidence; never infer a missing unit.')
+    if separate_period_labels:
+        packet['task'] += (' Dates and fiscal-year labels in the visible wording are context for the associated amount. '
+                           'Check the full period against the cited line. In “fiscal A compared to fiscal B, from X to Y,” '
+                           'X belongs to B and Y belongs to A when the sentence explicitly describes the change from B to A. '
+                           'Keep amounts grouped with their parenthetical counts or units.')
     packet['task'] += (' Filing text is supplied as source-focused excerpts with ORIGINAL L-number labels. '
                        'Use those labels for citations. Every numerical claim and saved fact is retained. '
                        'Resolve definition_text_ref through facts._shared_definition_texts; these are losslessly deduplicated taxonomy definitions. '
@@ -464,7 +487,8 @@ class Verifier:
         if (self.folder / 'verified_report.md').exists():
             raise FileExistsError('Verification must use a fresh run folder.')
         report = (self.folder / 'report.md').read_text(encoding='utf-8')
-        evidence = SavedEvidence(self.folder)
+        separate_period_labels = PERIOD_LABELS in report
+        evidence = SavedEvidence(self.folder,bind_fiscal_changes=separate_period_labels)
         entries = report_numbers(report)
         visible_number_contexts(report,entries)
         prechecks = {entry['id']: evidence.code_check(entry) for entry in entries}
@@ -476,7 +500,7 @@ class Verifier:
             # Only claims from this batch enter the semantic packet, not the
             # entire annotated report. Original source locations are unchanged.
             subset = '\n'.join(e['display']+marker(e) for e in rows)
-            packet,selection = semantic_request(subset,evidence,rows)
+            packet,selection = semantic_request(subset,evidence,rows,separate_period_labels=separate_period_labels)
             budget = ({'fits':False,'offline_cache_only':True,'model_calls_allowed':False} if self.offline else
                       request_budget(request_parameters(settings().model,instructions,packet,SEMANTIC_SCHEMA)))
             if not self.offline and not budget['fits'] and len(rows)>1:

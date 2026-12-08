@@ -23,7 +23,7 @@ from crewai.flow import Flow, listen, start
 from equity_desk import Desk, ROOT, SecClient, save_json
 from research_roles import ADVISOR, FINANCIAL, MANAGER, RESEARCH, PARTS
 from team_runtime import Coordinator, SingleCalls, audit, prepare_bundle, tools_for, unique_folder
-from desk_verifier import Verifier
+from desk_verifier import PERIOD_LABELS, Verifier
 
 
 class TeamState(BaseModel):
@@ -203,13 +203,14 @@ class VerificationFlow(Flow[VerificationState]):
         return result['path']
 
 
-def copy_saved_run(source, parent=None, report=None):
+def copy_saved_run(source, parent=None, report=None, *, reuse_semantic=True):
     source = Path(source).expanduser().resolve()
     if not source.is_dir() or not (source/'report.md').is_file():
         raise ValueError('--verify-only must name a saved run folder containing report.md')
     selected_report=Path(report).expanduser().resolve() if report else source/'report.md'
     if not selected_report.is_file():raise ValueError('--report must name an existing revised Markdown report')
-    company = re.split(r'_\d{4}-\d{2}-\d{2}_',source.name,maxsplit=1)[0]
+    run_name=source.parent.name if source.name=='team' else source.name
+    company = re.split(r'_\d{4}-\d{2}-\d{2}_',run_name,maxsplit=1)[0]
     destination,stamp = unique_folder(company, parent)
     names = ['report.md','facts.json','peers.json','verification_facts.json','quarterly_facts.json','companyfacts_raw.json']
     names += [p.name for p in source.glob('peer_*_companyfacts_raw.json')]
@@ -217,10 +218,17 @@ def copy_saved_run(source, parent=None, report=None):
     for name in dict.fromkeys(names):
         path = selected_report if name=='report.md' else source/name
         if path.is_file(): shutil.copyfile(path,destination/name)
+    if not reuse_semantic:
+        copied_report = destination/'report.md'
+        if PERIOD_LABELS not in copied_report.read_text(encoding='utf-8'):
+            with copied_report.open('a',encoding='utf-8') as stream:
+                stream.write('\n'+PERIOD_LABELS+'\n')
     # Only exact-packet, schema-valid completed responses can establish meaning.
     # Failed attempts are copied only to schedule smaller packets, never as proof.
-    cache_pairs=list(source.glob('verification_batch_*_input.json'))
-    cache_pairs+=list((source/'semantic_cache').glob('*_input.json'))
+    cache_pairs=[]
+    if reuse_semantic:
+        cache_pairs.extend(source.glob('verification_batch_*_input.json'))
+        cache_pairs.extend((source/'semantic_cache').glob('*_input.json'))
     for index,path in enumerate(cache_pairs,1):
         output=path.with_name(path.name.replace('_input.json','_output.json'))
         if not output.exists(): continue

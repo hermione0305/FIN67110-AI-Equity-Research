@@ -198,5 +198,28 @@ class FlowTests(unittest.TestCase):
                 self.assertEqual(main(['--verify-only',str(self.folder)]),0)
             self.assertEqual(len(provider.requests),0)  # Exact completed batches reused.
 
+    def test_integrated_desk_can_recheck_saved_draft_without_sec_or_analysts(self):
+        import shutil
+        from desk import main as desk_main
+
+        self.run_flow()
+        original=(self.folder/'report.md').read_bytes()
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            saved_run=root/'saved'
+            shutil.copytree(self.folder,saved_run/'team')
+            output=root/'verification'
+            provider=Provider()
+            with patch('dotenv.dotenv_values',return_value={'API_KEY':'fixture-key'}), \
+                 patch('requests.get',side_effect=AssertionError('SEC must not run')), \
+                 patch('desk_flow.Runtime',side_effect=AssertionError('Analysts must not run')), \
+                 patch('team_runtime.SingleCalls',side_effect=lambda key,folder:SingleCalls(key,folder,client=provider)), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(desk_main(['--verify-only',str(saved_run),'--output',str(output)]),0)
+            reviewed,=output.iterdir()
+            self.assertTrue(provider.requests)
+            self.assertTrue((reviewed/'verified_report.md').is_file())
+            self.assertEqual((saved_run/'team/report.md').read_bytes(),original)
+
 
 if __name__=='__main__': unittest.main()
