@@ -1,0 +1,10 @@
+{
+  "task": "Run the seven SEC data tools in order.",
+  "context": {
+    "ticker": "KR",
+    "peers": [],
+    "price": 66.94,
+    "mode": "quarterly"
+  },
+  "expected_output": "Saved filing texts, facts, ratios, release lines and peer facts."
+}

@@ -1,0 +1,84 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00013",
+        "status": "correct",
+        "reason": "Fact file shows us-gaap:NetIncomeLoss YTD 2026‑08‑15 = 1,543,000,000 USD, matching the claim and the 10‑Q line L102 ($ 1,543 million).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00014",
+        "status": "correct",
+        "reason": "Fact file shows us-gaap:NetIncomeLoss YTD 2025‑08‑16 = 1,475,000,000 USD, matching the claim and the 10‑Q line L102 ($ 1,475 million).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00015",
+        "status": "correct",
+        "reason": "Fact file shows us-gaap:EarningsPerShareDiluted YTD 2026‑08‑15 = 2.51 USD/share, matching the claim and the 10‑Q line L108 ($ 2.51).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00016",
+        "status": "correct",
+        "reason": "Fact file shows us-gaap:EarningsPerShareDiluted YTD 2025‑08‑16 = 2.20 USD/share, matching the claim and the 10‑Q line L108 ($ 2.20).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00017",
+        "status": "correct",
+        "reason": "Fact file shows us-gaap:StockholdersEquity YTD 2026‑08‑15 = 5,840,000,000 USD, matching the claim and the 10‑Q line L198 ($ 5,840 million).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00018",
+        "status": "correct",
+        "reason": "Fact file shows us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest YTD 2025‑08‑16 = 9,277,000,000 USD, matching the claim (no contradictory filing line).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00019",
+        "status": "correct",
+        "reason": "Fact file shows us-gaap:LongTermDebtNoncurrent YTD 2026‑08‑15 = 13,915,000,000 USD, matching the claim and the 10‑Q line L427 ($ 13,915 million).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00020",
+        "status": "correct",
+        "reason": "Fact file shows us-gaap:LongTermDebtCurrent YTD 2026‑08‑15 = 1,452,000,000 USD, matching the claim and the 10‑Q line L425 (less current portion $ 1,452 million).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00021",
+        "status": "correct",
+        "reason": "Fact file shows us-gaap:NetCashProvidedByUsedInOperatingActivities YTD 2026‑08‑15 = 3,085,000,000 USD, matching the claim and the 10‑Q line L240 (Net cash provided by operating activities $ 3,085 million).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00022",
+        "status": "correct",
+        "reason": "Fact file shows us-gaap:NetCashProvidedByUsedInOperatingActivities YTD 2025‑08‑16 = 3,688,000,000 USD, matching the claim and the 10‑Q line L240 (prior $ 3,688 million).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00023",
+        "status": "correct",
+        "reason": "Quarter‑revenue‑growth‑pct ratio uses inputs 34,874 and 33,859 (USD millions) from earnings_release_99_1 lines L181, with definition “GAAP total revenue growth versus comparable prior‑year quarter”. The arithmetic (34,874/33,859‑1)*100 = 2.997726 % matches the displayed value.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-95735fca979d6235"
+}

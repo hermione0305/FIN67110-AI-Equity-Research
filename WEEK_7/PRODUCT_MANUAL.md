@@ -23,6 +23,8 @@ Joseph's records confirm Purdue API access and a successful short model request.
 | Manager and Verifier | Check the five parts, require Insight lines, and check numbers against saved evidence. A failure keeps the run folder for review. | `team/review_final.json`, `team/run_status.json`, `team/verified_report.md` |
 | Worksheet and hook | Read the saved team output and check the assembled report. Reviewed worksheet inputs include dated prices and liquidity evidence where available. | `team/worksheet_input.json`, `worksheet/worksheet.md`, `final_report.md` |
 
+The worksheet is a pipeline step because the desk runs it after team verification, reads the saved verified team output, writes a separate worksheet result, then joins that result into the final report. The KR run stores the Seeker output, all team-stage evidence, and both worksheet files together: [skill output](../checkpoint_evidence/checkpoint4/kroger/skill/seeker_output.txt), [team run artifacts](../checkpoint_evidence/checkpoint4/kroger/team/), and [worksheet view](../checkpoint_evidence/checkpoint4/kroger/worksheet/worksheet.md). These saved outputs let a reviewer trace the diagram's stage transitions. KR ran from Shashank's patched clone, as described in the run record; it does not prove a fresh run on the current team snapshot.
+
 ## Spin-off screen sensitivity
 
 [Candidate-level ranking comparison and reproduction command](../checkpoint_evidence/checkpoint4/MARKET_CAP_SENSITIVITY.md).

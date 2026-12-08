@@ -1,0 +1,6 @@
+{
+  "step": 5,
+  "name": "Financial calculator",
+  "error": null,
+  "stdout": "  revenue_growth_pct: unavailable: required fact is missing\n  operating_margin_pct: unavailable: required fact is missing\n  return_on_average_equity_pct: unavailable: comparable prior-year equity is not beginning-of-quarter equity; no annualization\n  debt_to_equity: unavailable: required fact is missing\n  free_cash_flow_USD: unavailable: required fact is missing\n  price_to_earnings: unavailable: quarterly EPS is not annual or trailing-twelve-month EPS; no annualization\n"
+}

@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "analyst_claims_by_section": {
+    "Overview": 1,
+    "Market Positioning and Growth Outlook": 1,
+    "Valuation Insights": 2,
+    "Future Developments and Strategic Recommendations": 1
+  },
+  "number_count": 23,
+  "semantic_completed": true,
+  "semantic_batch_count": 2,
+  "unresolved_numbers": 0,
+  "errors": [],
+  "model_calls": {
+    "Research Analyst": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-9ae38dda39820371"
+      }
+    ],
+    "Financial Analyst": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-a0c0fcf466cd2908"
+      }
+    ],
+    "Investment Advisor": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-a55d5ed92df89672"
+      }
+    ],
+    "Strategy Manager": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-ba59c26e780d6c30"
+      }
+    ],
+    "Verifier": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-914ae40882038e7e"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-95735fca979d6235"
+      }
+    ]
+  },
+  "report": "/Users/shashankgopalakrishnan/Documents/Courses/Mastering AI for finance/WEEK_7/fresh-readme-check/runs/live/KR_2026-12-03_10-33-46_460344-0500_fa2c4db9f6/team/report.md",
+  "verified_report": "/Users/shashankgopalakrishnan/Documents/Courses/Mastering AI for finance/WEEK_7/fresh-readme-check/runs/live/KR_2026-12-03_10-33-46_460344-0500_fa2c4db9f6/team/verified_report.md"
+}

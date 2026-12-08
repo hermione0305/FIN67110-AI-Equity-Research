@@ -1,0 +1,54 @@
+{
+  "revenue": [
+    {
+      "line": 181,
+      "text": "SALES | | $ | 34,874 | | | 100.0 | % | | $ | 33,859 | | | 100.0 | % | | $ | 115,616 | | | 100.0 | % | | $ | 112,917 | | | 100.0 | %",
+      "score": 60,
+      "period_labels": [
+        "Based on our results through three quarters, we now expect identical",
+        "Kroger's third quarter 2026 ended on November",
+        "Note: Kroger's quarterly conference call with",
+        "3 rd Quarter 2026 Tables Include:",
+        "(in millions, except per share amounts)",
+        "| | THIRD QUARTER | | | YEAR-TO-DATE |"
+      ],
+      "context": [
+        "CONSOLIDATED STATEMENTS OF OPERATIONS",
+        "(in millions, except per share amounts)",
+        "(unaudited)",
+        "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+        "| | 2026 | | | 2025 | | | 2026 | | | 2025 |",
+        "SALES | | $ | 34,874 | | | 100.0 | % | | $ | 33,859 | | | 100.0 | % | | $ | 115,616 | | | 100.0 | % | | $ | 112,917 | | | 100.0 | %",
+        "| | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+        "OPERATING EXPENSES | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+        "MERCHANDISE COSTS, INCLUDING ADVERTISING, WAREHOUSING",
+        "AND TRANSPORTATION (a), AND LIFO CHARGE (b) | | | 26,846 | | | 77.0 | | | | 25,957 | | | 76.7 | | | | 89,101 | | | 77.1 | | | | 86,638 | | | 76.7 |"
+      ]
+    }
+  ],
+  "diluted_eps": [
+    {
+      "line": 217,
+      "text": "PER DILUTED COMMON SHARE | | $ | 1.11 | | | | | | $ | (2.02 | ) | | | | | $ | 3.62 | | | | | | $ | 0.23 | | | |",
+      "score": 50,
+      "period_labels": [
+        "Note: Kroger's quarterly conference call with",
+        "3 rd Quarter 2026 Tables Include:",
+        "(in millions, except per share amounts)",
+        "| | THIRD QUARTER | | | YEAR-TO-DATE |"
+      ],
+      "context": [
+        "PER BASIC COMMON SHARE | | $ | 1.12 | | | | | | $ | (2.02 | ) | | | | | $ | 3.63 | | | | | | $ | 0.23 | | | |",
+        "| | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+        "AVERAGE NUMBER OF COMMON SHARES USED IN BASIC CALCULATION | | | 589 | | | | | | | 655 | | | | | | | 604 | | | | | | | 659 | | | |",
+        "| | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+        "NET EARNINGS (LOSS) ATTRIBUTABLE TO THE KROGER CO.",
+        "PER DILUTED COMMON SHARE | | $ | 1.11 | | | | | | $ | (2.02 | ) | | | | | $ | 3.62 | | | | | | $ | 0.23 | | | |",
+        "| | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+        "AVERAGE NUMBER OF COMMON SHARES USED IN DILUTED CALCULATION | | | 591 | | | | | | | 655 | | | | | | | 606 | | | | | | | 662 | | | |",
+        "| | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+        "DIVIDENDS DECLARED PER COMMON SHARE | | $ | 0.39 | | | | | | $ | 0.35 | | | | | | $ | 1.13 | | | | | | $ | 1.02 | | | |"
+      ]
+    }
+  ]
+}

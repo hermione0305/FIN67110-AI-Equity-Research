@@ -1,0 +1,309 @@
+{
+  "mode": "quarterly",
+  "cik": "0000056873",
+  "entity_name": "KROGER CO",
+  "fiscal_year": null,
+  "selected_filing": {
+    "accessionNumber": "0001104659-26-108926",
+    "filingDate": "2026-09-18",
+    "reportDate": "2026-08-15",
+    "acceptanceDateTime": "2026-09-18T20:02:58.000Z",
+    "act": "34",
+    "form": "10-Q",
+    "fileNumber": "001-00303",
+    "filmNumber": "261390798",
+    "items": "",
+    "core_type": "XBRL",
+    "size": 7508175,
+    "isXBRL": 1,
+    "isInlineXBRL": 1,
+    "isXBRLNumeric": 1,
+    "primaryDocument": "kr-20260815x10q.htm",
+    "primaryDocDescription": "10-Q",
+    "index_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+    "primary_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/kr-20260815x10q.htm",
+    "accepted": "2026-09-18 16:02:58",
+    "release_url": null
+  },
+  "current_period": {
+    "start": null,
+    "end": "2026-08-15",
+    "cik": "0000056873"
+  },
+  "prior_period": null,
+  "ytd_current_period": {
+    "start": "2026-02-01",
+    "end": "2026-08-15",
+    "cik": "0000056873"
+  },
+  "ytd_prior_period": {
+    "start": "2025-02-02",
+    "end": "2025-08-16",
+    "cik": "0000056873"
+  },
+  "period_keys": [
+    "current",
+    "prior",
+    "ytd_current",
+    "ytd_prior"
+  ],
+  "concepts": {
+    "revenue": {
+      "selected_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "latest_available_end": null,
+      "current": null,
+      "prior": null,
+      "ytd_current": {
+        "start": "2026-02-01",
+        "end": "2026-08-15",
+        "val": 80742000000,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      },
+      "ytd_prior": {
+        "start": "2025-02-02",
+        "end": "2025-08-16",
+        "val": 79058000000,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      }
+    },
+    "operating_income": {
+      "selected_tag": "us-gaap:OperatingIncomeLoss",
+      "latest_available_end": null,
+      "current": null,
+      "prior": null,
+      "ytd_current": {
+        "start": "2026-02-01",
+        "end": "2026-08-15",
+        "val": 2378000000,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      },
+      "ytd_prior": {
+        "start": "2025-02-02",
+        "end": "2025-08-16",
+        "val": 2185000000,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      }
+    },
+    "net_income": {
+      "selected_tag": "us-gaap:NetIncomeLoss",
+      "latest_available_end": null,
+      "current": null,
+      "prior": null,
+      "ytd_current": {
+        "start": "2026-02-01",
+        "end": "2026-08-15",
+        "val": 1543000000,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "tag": "us-gaap:NetIncomeLoss",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      },
+      "ytd_prior": {
+        "start": "2025-02-02",
+        "end": "2025-08-16",
+        "val": 1475000000,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "tag": "us-gaap:NetIncomeLoss",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      }
+    },
+    "diluted_eps": {
+      "selected_tag": "us-gaap:EarningsPerShareDiluted",
+      "latest_available_end": null,
+      "current": null,
+      "prior": null,
+      "ytd_current": {
+        "start": "2026-02-01",
+        "end": "2026-08-15",
+        "val": 2.51,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "tag": "us-gaap:EarningsPerShareDiluted",
+        "unit": "USD/shares",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      },
+      "ytd_prior": {
+        "start": "2025-02-02",
+        "end": "2025-08-16",
+        "val": 2.2,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "tag": "us-gaap:EarningsPerShareDiluted",
+        "unit": "USD/shares",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      }
+    },
+    "equity": {
+      "selected_tag": "us-gaap:StockholdersEquity",
+      "latest_available_end": null,
+      "current": null,
+      "prior": null,
+      "ytd_current": {
+        "end": "2026-08-15",
+        "val": 5840000000,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "frame": "CY2026Q3I",
+        "tag": "us-gaap:StockholdersEquity",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      },
+      "ytd_prior": {
+        "end": "2025-08-16",
+        "val": 9277000000,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "tag": "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      }
+    },
+    "long_term_debt": {
+      "selected_tag": "us-gaap:LongTermDebtNoncurrent",
+      "latest_available_end": null,
+      "current": null,
+      "prior": null,
+      "ytd_current": {
+        "end": "2026-08-15",
+        "val": 13915000000,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "frame": "CY2026Q3I",
+        "tag": "us-gaap:LongTermDebtNoncurrent",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      },
+      "ytd_prior": null
+    },
+    "current_debt": {
+      "selected_tag": "us-gaap:LongTermDebtCurrent",
+      "latest_available_end": null,
+      "current": null,
+      "prior": null,
+      "ytd_current": {
+        "end": "2026-08-15",
+        "val": 1452000000,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "frame": "CY2026Q3I",
+        "tag": "us-gaap:LongTermDebtCurrent",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      },
+      "ytd_prior": null
+    },
+    "operating_cash_flow": {
+      "selected_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "latest_available_end": null,
+      "current": null,
+      "prior": null,
+      "ytd_current": {
+        "start": "2026-02-01",
+        "end": "2026-08-15",
+        "val": 3085000000,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      },
+      "ytd_prior": {
+        "start": "2025-02-02",
+        "end": "2025-08-16",
+        "val": 3688000000,
+        "accn": "0001104659-26-108926",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-09-18",
+        "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html",
+        "period_kind": "year-to-date"
+      }
+    },
+    "capex": {
+      "selected_tag": null,
+      "latest_available_end": null,
+      "current": null,
+      "prior": null,
+      "ytd_current": null,
+      "ytd_prior": null
+    }
+  },
+  "warnings": [
+    "Quarter boundaries unavailable or ambiguous in selected 10-Q contexts; no duration is inferred."
+  ],
+  "selection_policy": "Selected 10-Q accession only; exact non-dimensional filing context start/end and units. Quarter and YTD are separate; ambiguous/missing facts unavailable. No annualization or custom-tag inference."
+}

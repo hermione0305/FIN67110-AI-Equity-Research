@@ -18,6 +18,10 @@ unavailable. Hermione Jiang completed the [human audit](../../../WEEK_7/KR_HUMAN
 The team approved the [client recommendation](../../../WEEK_7/CLIENT_DECISION_LOG.md)
 to defer opening a new position.
 
+## Full stage artifacts
+
+The live-run package now includes the complete saved `skill/`, `team/`, and `worksheet/` directories. The Seeker output is at [`skill/seeker_output.txt`](skill/seeker_output.txt); team agent, Manager, Verifier, source, and node artifacts are under [`team/`](team/); and the worksheet inputs and rendered view are under [`worksheet/`](worksheet/). These show the pipeline inputs and outputs for this patched-clone KR run. The run passed configured automated numeric checks, while Hermione's hand audit separately found four missing Q3 disclosures; see the signed audit linked above.
+
 The artifacts above are copied from the [original report commit](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/bc0680d230e03282f5be2c1f3d556e8ce7452bd4/WEEK_7/runs/live/KR_2026-12-03_10-33-46_460344-0500_fa2c4db9f6/final_report.md).
 That run used a patched clone of the earlier team commit `aa200e5`.
 See [patch review notes](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/1466933f4fe44d1b8647e9f255976bc9900c0110/WEEK_7/TEAM_DESK_KROGER_PATCH_NOTES.md)
