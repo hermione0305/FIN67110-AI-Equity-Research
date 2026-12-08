@@ -8,7 +8,7 @@ Start the professor-assigned ticker, TOL, at 0:00. Keep the run open in the back
 | --- | --- | --- |
 | 0:00–1:00 | Hermione | A client needs a traceable decision. The desk links claims to filings, checks periods and calculations, and identifies what evidence the client still needs. |
 | 1:00–3:30 | Hermione | Trace Kroger's Q3 sales from Exhibit 99.1 line 181 to the two period columns, the Python calculation, and verifier marks N00001, N00002 and N00004. |
-| 3:30–5:00 | Hermione | Stay with the prepared Kroger case. Move the Decision threshold slider and show the price and valuation evidence the client still needs. |
+| 3:30–5:00 | Hermione | Stay with the prepared Kroger case. Enter illustrative base-case and downside values in the Decision threshold panel and show the evidence the client still needs. |
 | 5:00–6:30 | Joseph | Name Purdue `gpt-oss:120b` on vLLM. Explain the limits of the saved-packet model comparison and the earlier Windows replay evidence. |
 | 6:30–9:30 | Shashank | Return to the live TOL run. Show its filing and period, current run stage, Manager findings, Verifier status, and worksheet if available. Run the saved-output checks when the run finishes. |
 | 9:30–10:00 | Hermione | State one thing the filing supports, one missing decision input, and what would change the view. |
@@ -16,17 +16,16 @@ Start the professor-assigned ticker, TOL, at 0:00. Keep the run open in the back
 ## Innovation Quality · What would make this price actionable?
 
 Open **Prepared KR case**. The case shows Kroger's verified sales growth and the
-team's decision to defer opening a position. Then move the **Decision threshold**
-slider. At the saved user-entered price of **USD 66.94**, a scenario with a
-**20% margin of safety** requires a supported per-share value of at least
-**USD 83.68**. Change the margin to **21%** and show the threshold rise to
-**USD 84.74**. The calculator states what the evidence would have to support.
-It displays the missing dated close and per-share valuation underneath.
+team's decision to defer opening a position. In **Decision threshold**, enter an
+illustrative base-case value of **USD 90** and a downside value of **USD 65** per
+share. The required margin is **27.8%**. The saved user-entered price of
+**USD 66.94** is **25.6%** below the base-case value and **USD 1.94** above the
+maximum purchase price. The panel shows that the scenario misses the criterion
+and lists the missing dated close and per-share valuation.
 
-**Speaker line.** “At this reference price, a twenty-percent safety margin
-requires at least eighty-three dollars and sixty-eight cents of supported value
-per share. That gives the client a specific threshold to test once the evidence
-is available.”
+**Speaker line.** “In this example, we would pay up to the downside value of
+sixty-five dollars per share. The scenario price is higher. To use this rule
+for a client decision, we need a dated close and evidence for both valuations.”
 
 **TOL is the professor-assigned ticker.** Start it at 0:00, open the prepared KR
 case while it runs, and use **Return to live run** at the demo checkpoint. Show

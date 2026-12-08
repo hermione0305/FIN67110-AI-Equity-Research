@@ -118,7 +118,7 @@ class Runtime:
         state.outputs['Verifier'] = result
         state.call_counts = dict(self.calls.counts)
         review_path = Path(state.folder)/'review_final.json'
-        review = json.loads(review_path.read_text()) if review_path.exists() else {}
+        review = json.loads(review_path.read_bytes()) if review_path.exists() else {}
         counts = {part:sum(len(p.get('claims',[])) for p in self.coordinator.outputs[owner].get('parts',[])
                           if p.get('title')==part)
                   for part,owner in ((PARTS[0],RESEARCH),(PARTS[1],RESEARCH),(PARTS[2],FINANCIAL),(PARTS[3],RESEARCH))}
@@ -245,12 +245,12 @@ def copy_saved_run(source, parent=None, report=None, *, reuse_semantic=True):
         output=path.with_name(path.name.replace('_input.json','_output.json'))
         if not output.exists(): continue
         cache=destination/'semantic_cache';cache.mkdir(exist_ok=True)
-        cached_input=json.loads(path.read_text())
+        cached_input=json.loads(path.read_bytes())
         if 'instructions' not in cached_input:
             match=re.search(r'verification_batch_(\d+)_input',path.name)
             node=source/'nodes'/f'verifier_{int(match[1])}_input.json' if match else None
             if node is not None and node.exists():
-                cached_input['instructions']=json.loads(node.read_text()).get('instructions')
+                cached_input['instructions']=json.loads(node.read_bytes()).get('instructions')
         save_json(cache/f'cached_{index:03d}_input.json',cached_input)
         shutil.copyfile(output,cache/f'cached_{index:03d}_output.json')
     metadata={'mode':'verify-only','source_run':str(source),'run_time':stamp}

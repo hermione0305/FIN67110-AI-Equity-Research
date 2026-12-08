@@ -90,7 +90,7 @@ def import_team(root,source,shared,ticker):
  source=Path(source).resolve();status=json.loads((source/'run_status.json').read_text())
  if status['status']!='passed' or not status.get('semantic_completed'):raise ValueError('Saved team run is not a completed passing verification')
  folder=Path(root)/'team';folder.mkdir(exist_ok=True)
- for name in ['report.md','facts.json','verification_facts.json','quarterly_facts.json','companyfacts_raw.json','peers.json']+[p.name for p in source.glob('*.txt')]+[p.name for p in source.glob('peer_*_companyfacts_raw.json')]:
+ for name in ['report.md','facts.json','verification_facts.json','quarterly_facts.json','companyfacts_raw.json','peers.json','selected_filings.json','10-Q.html']+[p.name for p in source.glob('*.txt')]+[p.name for p in source.glob('peer_*_companyfacts_raw.json')]:
   if (source/name).is_file():shutil.copyfile(source/name,folder/name)
  # Resolve metadata only, not filings or models. Verify-only runs retain their
  # source_run pointer, so their originating ticker can be checked explicitly.
@@ -128,6 +128,8 @@ def team(root,shared,ticker,mode,price,key):
  if mode=='auto':
   selected_mode='annual' if any(row['form']=='10-K' for row in rows) else 'quarterly'
  selected=select_filings(client,cik,rows,selected_mode)
+ run_input=json.loads((Path(root)/'inputs/desk_input.json').read_text())
+ peers=run_input.get('peers',[])
  for filing in selected.values():
   client.get(filing['primary_url'])
  if selected_mode=='annual':
@@ -142,12 +144,34 @@ def team(root,shared,ticker,mode,price,key):
   desk=Desk(client,args);desk._folder=folder;desk._company=identity
   desk.stamp=json.loads((Path(root)/'inputs/desk_input.json').read_text())['started_at']
   desk.args.skill_output=Path(root)/'skill/seeker_output.txt'
-  put(folder/'company.json',identity);put(folder/'run.json',{'ticker':ticker,'mode':selected_mode,'run_time':desk.stamp,'price_USD':price,'peers':[]})
+  put(folder/'company.json',identity);put(folder/'run.json',{'ticker':ticker,'mode':selected_mode,'run_time':desk.stamp,'price_USD':price,'peers':peers})
   return desk
  flow=EquityTeamFlow(Runtime(key,client,desk_factory=factory))
- flow.kickoff(inputs={'ticker':ticker,'mode':selected_mode,'price':price,'peers':[]})
+ flow.kickoff(inputs={'ticker':ticker,'mode':selected_mode,'price':price,'peers':peers})
  status=flow.state.outputs['Run Status'];record_team_filings(shared,folder)
  complete_team_report(root,status)
+ if peers and selected_mode=='annual':
+  save_peer_closes(root,run_input['started_at'])
+
+def save_peer_closes(root,cutoff):
+  from closing_price import PriceDataError, read_close
+  folder=Path(root)/'team'
+  if not (folder/'peers.json').is_file():
+   return
+  receipts={}
+  for symbol, peer in json.loads((folder/'peers.json').read_text(encoding='utf-8')).items():
+   if 'facts' not in peer:
+    continue
+   try:
+    try:
+     receipts[symbol]=read_close(symbol,cutoff)
+    except PriceDataError as error:
+     if 'requires --calendar NASDAQ' not in str(error):
+      raise
+     receipts[symbol]=read_close(symbol,cutoff,calendar_name='NASDAQ')
+   except PriceDataError as error:
+    print(f'Comparable close unavailable for {symbol}: {error}',flush=True)
+  put(Path(root)/'inputs/peer_closes.json',receipts)
 
 def complete_team_report(root,status):
  folder=Path(root)/'team'

@@ -32,17 +32,18 @@ def compose(root):
  evidence_report=root/'team/evidence_report.md'
  if evidence_report.exists():
   from .evidence_report import render
-  if evidence_report.read_text()!=render(root):raise ValueError('Evidence report differs from the checked SEC facts')
-  return first+'\n\n'+evidence_report.read_text().rstrip()+'\n\n---\n\n'+(root/'worksheet/worksheet.md').read_text()
+  evidence=evidence_report.read_text(encoding='utf-8')
+  if evidence!=render(root):raise ValueError('Evidence report differs from the checked SEC facts')
+  return first+'\n\n'+evidence.rstrip()+'\n\n---\n\n'+(root/'worksheet/worksheet.md').read_text()
  if not (root/'team/verified_report.md').exists():return first+'\n\nSpinoff parts: not applicable\n\nNo ranked ticker was available. Agent team and worksheet: not applicable.\n'
- team=(root/'team/verified_report.md').read_text();_,_,body=team.partition('\n')
+ team=(root/'team/verified_report.md').read_text(encoding='utf-8');_,_,body=team.partition('\n')
  view=(root/'worksheet/worksheet.md').read_text()
  return first+'\n'+body.rstrip()+'\n\n---\n\n'+view
 
 def public_seed(source,destination):
  """Copy only explicit public data artifacts, never .env or credentials."""
  source=Path(source).resolve();destination=Path(destination);destination.mkdir(parents=True,exist_ok=True)
- names=['company.json','filings.json','companyfacts_raw.json','report.md','facts.json','peers.json','verification_facts.json','quarterly_facts.json','run_status.json','run.json','sec_cache_manifest.json']
+ names=['company.json','filings.json','companyfacts_raw.json','report.md','facts.json','peers.json','verification_facts.json','quarterly_facts.json','run_status.json','run.json','sec_cache_manifest.json','selected_filings.json','10-Q.html']
  names += [p.name for p in source.glob('*.txt')]+[p.name for p in source.glob('peer_*_companyfacts_raw.json')]
  manifest=source/'sec_cache_manifest.json'
  if manifest.exists():
@@ -116,7 +117,7 @@ class Desk:
   put(self.root/'manifest.json',{'format':1,'ticker':self.ticker,'artifacts':files,'final_sha256':digest(self.root/'final_report.md'),'status':status})
   self.hook.scan();print('Run status: '+status,flush=True);print('Run folder: '+str(self.root.resolve()),flush=True);print('Final report: '+str((self.root/'final_report.md').resolve()),flush=True)
   return self.root
- def execute(self,target,*,mode='auto',price=None,registry=None,team_run=None,reuse=None,start=None,discovery_start=date(1994,1,1),worksheet_source=None,reviewed_worksheet=None,archive_cache_from=(),price_cutoff=None,price_calendar="NYSE",live_sec=False):
+ def execute(self,target,*,mode='auto',price=None,registry=None,team_run=None,reuse=None,start=None,discovery_start=date(1994,1,1),worksheet_source=None,reviewed_worksheet=None,archive_cache_from=(),price_cutoff=None,price_calendar="NYSE",live_sec=False,peers=()):
   started=datetime.now().astimezone();stamp=started.strftime('%Y-%m-%d_%H-%M-%S_%f%z')+'_'+uuid4().hex[:10]
   screen=target.lower()=='screen';self.ticker=None if screen else target.upper()
   if not screen and not TICKER.fullmatch(self.ticker):raise ValueError('Invalid ticker')
@@ -132,7 +133,7 @@ class Desk:
      receipt=read_close(self.ticker,price_cutoff,calendar_name=price_calendar)
      put(self.root/'inputs/closing_price.json',receipt)
      price=float(receipt['close'])
-    desk_input={'target':target,'ticker':self.ticker,'started_at':started.isoformat(),'mode':mode,'price':price,
+    desk_input={'target':target,'ticker':self.ticker,'started_at':started.isoformat(),'mode':mode,'price':price,'peers':list(peers),
                 'include_checked_release':True,'include_revenue_period_comparison':True}
     put(self.root/'inputs/desk_input.json',desk_input)
     shutil.copyfile(PROJECT/'worksheet_rules.json',self.root/'inputs/worksheet_rules.json')
@@ -239,7 +240,8 @@ class Desk:
       from .evidence_report import render
       team=self.root/'team';team.mkdir()
       for filename in ('company.json','companyfacts_raw.json','facts.json','run_status.json','verification_facts.json',
-                       'selected_filings.json','verified_report.md','verifier_output.json'):
+                       'selected_filings.json','verified_report.md','verifier_output.json','peers.json','10-Q.html',
+                       'earnings_release_99_1.txt','quarterly_facts.json'):
        rel='team/'+filename
        if rel in manifest['artifacts']:shutil.copyfile(source/rel,team/filename)
       (team/'evidence_report.md').write_text(render(self.root),encoding='utf-8')

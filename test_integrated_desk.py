@@ -313,7 +313,9 @@ class IntegrationBoundaryTests(unittest.TestCase):
     for _ in range(50):
      if jobs.get(identifier)['status']!='running':break
      time.sleep(.01)
-   args=popen.call_args.args[0];self.assertTrue(args[3].endswith('/desk.py'));self.assertIn('TEST',args);self.assertFalse(popen.call_args.kwargs['shell'])
+   args=popen.call_args.args[0];self.assertIn('-X',args);self.assertIn('utf8',args)
+   self.assertTrue(any(arg.endswith('/desk.py') for arg in args))
+   self.assertIn('TEST',args);self.assertFalse(popen.call_args.kwargs['shell'])
  def test_page_shows_only_a_completed_sealed_saved_report(self):
   from lab05_page import Jobs
   from integrated_desk.storage import digest
