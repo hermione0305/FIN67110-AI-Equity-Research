@@ -18,7 +18,7 @@ def check(path,root,forbidden=()):
   if path.stat().st_size>8*1024*1024 and path.name=='registry.json':
    for _ in iter_names(path):pass
   else:
-   with path.open() as f:json.load(f,parse_constant=lambda s:(_ for _ in ()).throw(ValueError('Nonfinite JSON output')))
+   with path.open('rb') as f:json.load(f,parse_constant=lambda s:(_ for _ in ()).throw(ValueError('Nonfinite JSON output')))
  elif path.suffix=='.jsonl':
   with path.open() as f:
    for line in f:
@@ -63,8 +63,8 @@ class Hook:
    status=json.loads((self.root/'team/run_status.json').read_text())
    if status.get('status')=='passed':
     from desk_verifier import report_numbers,SavedEvidence
-    entries=report_numbers((self.root/'team/report.md').read_text());evidence=SavedEvidence(self.root/'team')
-    result=json.loads((self.root/'team/verifier_output.json').read_text())
+    entries=report_numbers((self.root/'team/report.md').read_text(encoding='utf-8'));evidence=SavedEvidence(self.root/'team')
+    result=json.loads((self.root/'team/verifier_output.json').read_bytes())
     if not result.get('semantic_completed') or not entries or {m['id'] for m in result['marks']}!={e['id'] for e in entries} or any(m['mark']!='correct' for m in result['marks']):raise ValueError('Team verification is incomplete or has unresolved marks')
     for entry in entries:
      if evidence.code_check(entry)[0]!='correct':raise ValueError('Team source no longer passes code verification: '+entry['id'])

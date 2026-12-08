@@ -1,0 +1,9 @@
+{
+  "label": "U.S. grocery-store sales, NAICS 4451, January–October",
+  "growth": "0.010",
+  "current_period": "2026-10-31",
+  "prior_period": "2025-10-31",
+  "current_sales_USD_millions": 762037,
+  "published": "2026-11-17",
+  "source_url": "https://www.census.gov/retail/marts/www/marts_current.pdf?release=20261117#page=4"
+}
