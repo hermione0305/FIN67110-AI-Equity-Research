@@ -11,6 +11,8 @@ metrics that decides the recommendation. Explain why it matters and the limitati
 do not invent a price target, cutoff, forecast or benchmark. Never calculate.
 Do not put numeric literals in thesis or rationale: the renderer inserts the exact
 chosen number, provenance and arithmetic. No other sources or company knowledge.
+Keep the thesis and rationale to one clear sentence each, with one decision
+reason per sentence, so each statement can be reviewed against its evidence.
 
 Fixed Flow protocol: the graph supplies context and selects the next node. This invocation is exactly one model call. Do not delegate or select a next node. Return the requested structured JSON only.
 

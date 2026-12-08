@@ -535,6 +535,7 @@ class Verifier:
                                                        'instructions':instructions})
             batch_error=None
             cached_from=None
+            attempts=0
             try:
                 if not self.offline and not budget['fits']: raise ValueError('One claim and its evidence exceed context budget; not truncated.')
                 signature=json.dumps(packet,sort_keys=True)
@@ -546,16 +547,53 @@ class Verifier:
                     raise RuntimeError('Previously failed packet must be split, not repeated.')
                 else:
                     if self.offline:raise ValueError('Offline verification requires an identical completed saved semantic packet; no model calls are allowed.')
+                    attempts+=1
                     answer=self.calls.call('Verifier',packet,SEMANTIC_SCHEMA)
                 expected=[row['id'] for row in rows]
                 returned=[check['id'] for check in answer.get('checks',[])]
                 if sorted(returned)!=sorted(expected):
                     batch_error='Semantic response omitted, duplicated or added claim IDs.'
-                # Never use another batch's IDs or duplicate responses as proof.
-                if not batch_error: result['checks'].extend(answer['checks'])
             except Exception as exc:
                 answer={'checks':[]}
                 batch_error=f'Semantic batch unavailable ({type(exc).__name__}).'
+            # Retry only a single-claim online packet, at most once. Never retry
+            # evidence/budget, authentication, authorization, or quota failures.
+            if batch_error and len(rows)==1 and not self.offline and cached_from is None:
+                diagnostic = None
+                outcomes = getattr(self.calls, 'outcomes', {}).get('Verifier', [])
+                if outcomes and outcomes[-1].get('status')=='failed':
+                    diagnostic = outcomes[-1].get('diagnostic', {})
+                stage = diagnostic.get('stage') if diagnostic else None
+                status = diagnostic.get('http_status') if diagnostic else None
+                code = (diagnostic.get('api_code') or diagnostic.get('api_type') or '').lower() if diagnostic else ''
+                api_message = str(diagnostic.get('api_message', '')).lower() if diagnostic else ''
+                restricted = (status in {401, 403} or
+                              any(token in code + ' ' + api_message for token in
+                                  ('quota', 'billing', 'invalid_api_key', 'unauthorized', 'permission_denied', 'forbidden')))
+                recoverable = batch_error.startswith('Semantic response omitted')
+                recoverable = recoverable or (
+                    stage in {'json_parse', 'schema_validation'} or
+                    (stage in {'api_request', 'response_status'} and
+                     (status in {408, 425, 429} or isinstance(status, int) and 500 <= status <= 599) and
+                     not restricted))
+                if recoverable:
+                    attempts += 1
+                    retry_error = None
+                    try:
+                        answer = self.calls.call('Verifier', packet, SEMANTIC_SCHEMA)
+                        returned = [check['id'] for check in answer.get('checks', [])]
+                        if sorted(returned) != sorted([row['id'] for row in rows]):
+                            retry_error = 'Semantic response omitted, duplicated or added claim IDs after one bounded retry.'
+                        else:
+                            batch_error = None
+                    except Exception as exc:
+                        answer = {'checks': []}
+                        retry_error = f'Semantic batch unavailable after one bounded retry ({type(exc).__name__}).'
+                    if retry_error:
+                        batch_error = retry_error
+            # Never use another batch's IDs or duplicate responses as proof.
+            if not batch_error:
+                result['checks'].extend(answer['checks'])
             split=bool(batch_error and len(rows)>1)
             if split:
                 middle=len(rows)//2
@@ -564,7 +602,8 @@ class Verifier:
                 errors.append(f'Batch {index}: '+batch_error)
             item={'batch':index,'number_ids':[row['id'] for row in rows],
                   'completed':batch_error is None,'error':batch_error,'split_into_smaller_batches':split,
-                  'cached_from':cached_from}
+                  'cached_from':cached_from,'attempts':attempts,
+                  'bounded_single_claim_retry_used':attempts>1}
             batch_results.append(item)
             save_json(self.folder/(prefix+'_output.json'),{**item,'response':answer})
         error=' '.join(errors) or None

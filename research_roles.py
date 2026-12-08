@@ -168,6 +168,8 @@ class SourceBundle:
         bundle.entities = {}
         bundle.required_metrics = []
         bundle.required_quarter_metrics = []
+        bundle.release_period = {'status': 'unavailable',
+            'reason': 'No latest earnings-release quarter is available in the saved evidence. Do not infer a period or substitute annual facts.'}
         bundle.additional_documents = []
         return bundle
 
@@ -177,6 +179,9 @@ class SourceBundle:
         self.groups = {key: [] for key in CATALOGUE[RESEARCH] + CATALOGUE[FINANCIAL]}
         self.entities = {'subject': desk.facts()}
         self.required_metrics = []
+        self.required_quarter_metrics = []
+        self.release_period = {'status': 'unavailable',
+            'reason': 'The selected earnings release did not establish a comparable current/prior quarter pair and GAAP diluted EPS. Do not infer a period or substitute annual facts.'}
         self.additional_documents = []
         folder = desk.folder()
         selections = desk.selections()
@@ -229,6 +234,25 @@ class SourceBundle:
             self.add('quarter',record)
             self.required_metrics.append(record['source_id'])
         save_json(folder/'quarterly_facts.json',quarter)
+        current_revenue = quarter.get(QUARTER_IDS[0], {})
+        prior_revenue = quarter.get(QUARTER_IDS[1], {})
+        current_eps = quarter.get(QUARTER_IDS[2], {})
+        if all(row.get('value') is not None for row in (current_revenue, prior_revenue, current_eps)):
+            self.release_period = {
+                'status': 'resolved',
+                'basis': 'Latest-quarter period extracted from the selected 8-K Exhibit 99.1; annual 10-K facts remain historical context.',
+                'form': '8-K Exhibit 99.1',
+                'accession': selections['8-K']['accessionNumber'],
+                'accepted_at': selections['8-K'].get('acceptanceDateTime'),
+                'report_date': selections['8-K'].get('reportDate'),
+                'period_end': current_revenue.get('period_end'),
+                'duration': current_revenue.get('duration'),
+                'current_revenue_id': QUARTER_IDS[0],
+                'prior_comparable_revenue_id': QUARTER_IDS[1],
+                'quarter_growth_id': QUARTER_IDS[3],
+                'gaap_diluted_eps_id': QUARTER_IDS[2],
+            }
+        save_json(folder/'release_period.json', self.release_period)
         self.add_facts('subject', desk.facts(), 'facts')
         price = desk.args.price
         self.add('price', {'source_id': 'input:price', 'kind': 'price', 'value': price,
@@ -348,8 +372,13 @@ def check_claim(claim, sources, allowed, role):
     issues = []
     if not claim.get('text', '').strip() or not claim.get('evidence'):
         issues.append('Every claim needs text and a source quote.')
-    if role == FINANCIAL and re.search(r'\d', claim.get('text', '')):
-        issues.append('Put numbers in cited source records/metrics, not model-authored prose.')
+    if role in (RESEARCH, FINANCIAL) and re.search(r'\d', claim.get('text', '')):
+        issues.append('Put numbers in cited source records/metrics, not model-authored claim prose.')
+    if role in (RESEARCH, FINANCIAL):
+        text = re.sub(r'\b(?:U\.S|e\.g|i\.e|etc|Inc|Co|Mr|Mrs|Dr|vs)\.', '', claim.get('text', '').strip())
+        sentence_ends = re.findall(r'[.!?][\"\']?(?:\s+|$)', text)
+        if len(sentence_ends) > 1:
+            issues.append('Split distinct propositions into separate claim records, each with its own evidence.')
     if role == FINANCIAL and not peer_pe_supported(claim,sources):
         issues.append('Peer P/E comparison lacks cited Python P/E results with saved prices and annual diluted EPS for subject and peers.')
     for citation in claim.get('evidence', []):
@@ -427,6 +456,10 @@ class StrategyManager:
         expected = {'instructions': assignment['expected_output'],
                     'parts': titles or [part for part in PARTS if OWNERS[part] == role],
                     'required_metric_ids': self.bundle.required_metrics if role == FINANCIAL else []}
+        if role in (RESEARCH, FINANCIAL):
+            expected['latest_earnings_release_period'] = deepcopy(self.bundle.release_period)
+            expected['period_priority'] = (
+                'If status is resolved, lead with the latest earnings-release quarter identified above. The annual 10-K is historical context only; label its fiscal period and never present it as current results. Cite release period-specific IDs where available. If status is unavailable, state that limitation and do not guess or substitute annual values.')
         if role==RESEARCH and getattr(self.bundle,'skill_file',None):expected['skill_files']=[deepcopy(self.bundle.skill_file)]
         if getattr(self.desk.args,'mode','annual')=='quarterly':
             expected['reporting_mode']='quarterly'
@@ -434,6 +467,8 @@ class StrategyManager:
         if role in (RESEARCH, FINANCIAL):
             expected['format_rules'] = [
                 'Return every requested part exactly once with nonempty supported claims. Never resolve an issue by emptying a section.',
+                'Write one short sentence with one proposition per claim. Put related but distinct facts in separate claims, each with its own exact source evidence.',
+                'Keep claim.text free of numeric literals. Python renders numerical values with their source, unit, period and calculation; numeric source details belong in exact evidence quotes or metric IDs.',
                 'Copy the shortest contiguous excerpt of the assigned record.quote that supports the claim. Keep each fact’s description, period and units. For qualitative claims select excerpts without unrelated financial values, product versions or statutory identifiers.',
                 'A source ID is not a quotation. Each evidence object needs both source_id and the literal quote.',
                 'Direct quotes must be exact contiguous source excerpts, with no inserted ellipses. Quote the full source sentence when values are paired by year; retain all paired years and values and the governing unit evidence.',

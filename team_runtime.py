@@ -319,6 +319,9 @@ class Coordinator(StrategyManager):
                 findings[part].append('Include a cited Insight: claim that explains a business implication.')
         if not re.match(r'^Insight:\s*\S', self.outputs[ADVISOR].get('rationale', '').strip()):
             findings[PARTS[4]].append('Begin the rationale with an Insight: and include a condition for reassessment.')
+        for field in ('thesis', 'rationale'):
+            if re.search(r'\d', self.outputs[ADVISOR].get(field, '')):
+                findings[PARTS[4]].append('Keep advisor '+field+' free of numeric literals; select one approved metric ID and let the worksheet render its value and provenance.')
         if getattr(self.desk.args,'check_draft_numbers',False):
             compiler = ReportCompiler(self)
             evidence = SavedEvidence(self.desk.folder(),bind_fiscal_changes=True)
@@ -600,5 +603,31 @@ class ReportCompiler:
         lines.append(PERIOD_LABELS)
         path = c.desk.folder()/'report.md'
         with path.open('x',encoding='utf-8') as stream: stream.write('\n'.join(lines)+'\n')
+        ledger = []
+        for role in (RESEARCH, FINANCIAL):
+            for part in c.outputs[role].get('parts', []):
+                for ordinal, claim in enumerate(part.get('claims', []), 1):
+                    evidence_rows = []
+                    for citation in claim.get('evidence', []):
+                        record = self.bundle.sources.get(citation.get('source_id'), {})
+                        evidence_rows.append({
+                            'source_id': citation.get('source_id'),
+                            'quote': citation.get('quote'),
+                            'kind': record.get('kind'),
+                            'filing': record.get('filing'),
+                            'line': record.get('line'),
+                            'tag': record.get('tag'),
+                            'period_start': record.get('period_start'),
+                            'period_end': record.get('period_end'),
+                            'duration': record.get('duration'),
+                            'unit': record.get('unit'),
+                        })
+                    ledger.append({'claim_id': f'{role.lower().replace(" ", "_")}:{part.get("title")}:{ordinal}',
+                                   'role': role, 'part': part.get('title'), 'text': claim.get('text'),
+                                   'evidence': evidence_rows,
+                                   'calculation_ids': claim.get('calculation_ids', [])})
+        save_json(c.desk.folder()/'claim_ledger.json', {
+            'purpose': 'Audit index for atomic narrative claims; the independent verifier must check report.md against the saved filings and must not treat this ledger as authority.',
+            'claims': ledger})
         print(f'Report: {path}',flush=True)
         return str(path)
