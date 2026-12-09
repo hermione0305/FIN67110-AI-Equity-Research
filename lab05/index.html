@@ -16,6 +16,7 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
 .threshold .field{margin-top:15px}.result{margin-top:18px;padding:16px;background:#e7f4ed;border-radius:9px}.result span{display:block;font-size:12px;color:#315749}.result strong{display:block;color:#134837;font-size:33px;letter-spacing:-.045em;line-height:1.16;font-variant-numeric:tabular-nums}.result p{margin:7px 0 0}.blockers{margin:9px 0 0;padding-left:19px;color:#495b61}.blockers li+li{margin-top:5px}.threshold hr{margin:18px 0;border:0;border-top:1px solid var(--line)}
 .runner{grid-template-columns:1fr 1fr 1fr 1.2fr auto}.valuation-tabs{display:grid;grid-template-columns:auto 1fr;gap:4px;padding:4px;background:var(--wash);border-radius:8px}.valuation-tabs button{padding:7px 8px;font-size:12px;color:var(--green);white-space:normal}.valuation-tabs [aria-selected="true"]{background:white;border-color:#c9ddd5}.valuation-tabs [aria-selected="false"]{background:transparent}.valuation-evidence{margin-top:10px}.valuation-evidence summary{cursor:pointer}.valuation-evidence ul{padding-left:18px}.valuation-evidence li+li{margin-top:6px}.restore-valuation{margin-top:10px}
 #report{font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.decision-alignment{margin:8px 0 0;padding:11px 12px;border-left:3px solid #a66a00;background:#fff8e8;border-radius:4px;color:#513c13}
 #report h1,#report h2,#report h3,#report h4,#report h5,#report h6{line-height:1.25;margin:1.5em 0 .6em}
 #report h1{font-size:clamp(26px,3vw,34px)}
 #report h2{font-size:23px;border-top:1px solid #dce6e3;padding-top:18px}
@@ -67,7 +68,7 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
       </section>
       <details class="card card-inner activity" id="activity"><summary>Run activity</summary><p class="progress small" id="progress" role="status">Ready for a run.</p><pre id="log" hidden></pre></details>
       <section class="card card-inner">
-        <div class="panel-title"><h2>Research report</h2><a class="small" id="download" hidden download>Download Markdown</a></div>
+        <div class="panel-title"><h2>Research report</h2><div class="top-actions"><a class="small" id="download" hidden download>Download Markdown</a><button class="secondary small" id="pdf-export" type="button" hidden>Print / Save as PDF</button></div></div>
         <p id="report-context" class="progress small" hidden></p>
         <article id="report"><p class="muted">A saved or completed report appears here.</p></article>
       </section>
@@ -99,7 +100,7 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
         <p class="small">Required margin of safety <b id="required-margin">—</b></p>
         <p class="small">Discount at reference price <b id="price-discount">—</b></p>
         <p class="small" id="scenario-status">Enter your base-case and downside values.</p>
-        <p class="small" id="rating-context" hidden></p>
+        <p class="decision-alignment small" id="rating-context" role="status">Recommendation alignment appears when a report is open.</p>
       </div>
       </div>
       <p class="muted small" id="price-source">Scenario input. A dated price receipt and supported valuation are required for a client view.</p>
@@ -126,6 +127,11 @@ let activeMethod = methods[0];
 let valuations = {};
 let manualValues = {};
 let advisorRating;
+let savedReferenceClose;
+let savedRunStatus = '';
+let savedDecisionBlockers = [];
+let scenarioPriceEdited = false;
+let scenarioValuationEdited = false;
 
 function thresholdRunStatus(message = '') {
   const status = el('threshold-run-status');
@@ -282,8 +288,6 @@ function scenario() {
   el('price-discount').textContent = Number.isFinite(discount) ? percent.format(discount) : '—';
   const status = el('scenario-status');
   const ratingContext = el('rating-context');
-  ratingContext.hidden = !advisorRating;
-  ratingContext.textContent = advisorRating ? 'Advisor rating: ' + advisorRating + '.' : '';
   if (downsideExceedsBase) {
     status.textContent = '';
   } else if (!validValuations) {
@@ -294,16 +298,37 @@ function scenario() {
     status.textContent = price <= downside
       ? 'The scenario price meets the margin-of-safety criterion.'
       : 'The scenario price exceeds the maximum purchase price.';
-    if (advisorRating && /\bBuy$/.test(advisorRating) && price > downside) {
-      ratingContext.textContent += ' The Buy rating conflicts with this scenario’s purchase threshold.';
-    }
+  }
+  const rating = (advisorRating || '').replace(/^Provisional\s+/, '');
+  const datedPriceAvailable = Boolean(savedReferenceClose?.trading_date && !scenarioPriceEdited &&
+    Number(savedReferenceClose.close) === price);
+  if (!validValuations || !validPrice) {
+    ratingContext.textContent = 'Client action withheld: a supported valuation and positive reference price are required.';
+  } else if (!datedPriceAvailable) {
+    ratingContext.textContent = 'Scenario only. A dated closing-price receipt is required before any client action.';
+  } else if (scenarioValuationEdited) {
+    ratingContext.textContent = 'Scenario only. Edited valuation assumptions cannot establish client eligibility.';
+  } else if ((advisorRating || '').startsWith('Provisional ') || savedRunStatus !== 'completed' || savedDecisionBlockers.length) {
+    ratingContext.textContent = 'Client action withheld: the saved report has limitations or decision blockers.';
+  } else if (rating === 'Buy' && price <= downside) {
+    ratingContext.textContent = 'Buy aligns with this threshold and is eligible for human client review. No trade is placed automatically.';
+  } else if (rating === 'Buy') {
+    ratingContext.textContent = 'Conflict: Buy exceeds the maximum purchase price. Client action is withheld.';
+  } else if (rating === 'Hold') {
+    ratingContext.textContent = 'Hold remains Hold. Meeting the price threshold does not upgrade the recommendation. No client action.';
+  } else if (rating === 'Sell') {
+    ratingContext.textContent = 'Sell remains Sell. The price threshold does not override the recommendation. No client action.';
+  } else {
+    ratingContext.textContent = 'Client action withheld: no supported Buy, Hold, or Sell recommendation is available.';
   }
 }
 el('scenario-price').addEventListener('input', () => {
+  scenarioPriceEdited = true;
   el('price-source').textContent = 'Edited scenario price. A dated receipt is required for a market comparison.';
   scenario();
 });
 function editValuation() {
+  scenarioValuationEdited = true;
   manualValues[activeMethod] = {base:el('base-value').value, downside:el('downside-value').value};
   showValuationSource();
   scenario();
@@ -318,14 +343,20 @@ el('margin-slider').addEventListener('input', event => {
 });
 el('restore-valuation').addEventListener('click', () => {
   delete manualValues[activeMethod];
+  scenarioValuationEdited = Object.keys(manualValues).length > 0;
   selectMethod(activeMethod);
 });
 
-function resetScenario(price = '', savedValuations = {}, rating) {
+function resetScenario(price = '', savedValuations = {}, rating, referenceClose = {}, runStatus = '', decisionBlockers = []) {
   el('scenario-price').value = price ?? '';
   valuations = savedValuations;
   manualValues = {};
   advisorRating = rating;
+  savedReferenceClose = referenceClose || {};
+  savedRunStatus = runStatus;
+  savedDecisionBlockers = decisionBlockers;
+  scenarioPriceEdited = false;
+  scenarioValuationEdited = false;
   selectMethod(activeMethod);
 }
 
@@ -435,14 +466,67 @@ function showReport(text, name) {
   el('download').href = reportUrl;
   el('download').download = name;
   el('download').hidden = false;
+  el('pdf-export').hidden = false;
 }
+function printReportAsPdf() {
+  const printWindow = window.open('', '_blank');
+  if (!printWindow) {
+    thresholdRunStatus('Allow pop-ups for this page, then choose Print / Save as PDF again.');
+    return;
+  }
+  const title = el('case-title').textContent || 'Equity Research Report';
+  const runLabel = el('run-label').textContent || 'Report status unavailable';
+  const rating = advisorRating || 'Unavailable';
+  const closeDate = scenarioPriceEdited ? 'Not applicable to edited scenario price'
+    : savedReferenceClose?.trading_date || 'Unavailable';
+  const priceLabel = scenarioPriceEdited ? 'Edited scenario price'
+    : savedReferenceClose?.trading_date ? 'Dated reference close' : 'User-supplied scenario price';
+  const closeSource = scenarioPriceEdited ? 'User-edited scenario input; not a dated close.'
+    : savedReferenceClose?.source || 'No dated receipt saved.';
+  const valuationBasis = scenarioValuationEdited ? 'User-edited scenario values.' : 'Saved worksheet valuation values.';
+  const assumptions = [...el('valuation-assumptions').querySelectorAll('li')]
+    .map(item => '<li>' + esc(item.textContent) + '</li>').join('');
+  const blockers = [...el('blockers').querySelectorAll('li')]
+    .map(item => '<li>' + esc(item.textContent) + '</li>').join('');
+  const reportHtml = el('report').innerHTML;
+  const css = `
+    @page{size:A4;margin:16mm}*{box-sizing:border-box}body{font:10.5pt/1.5 Arial,sans-serif;color:#17262a;margin:0}
+    header{border-bottom:2px solid #095b46;padding-bottom:10px;margin-bottom:16px}h1{font-size:23pt;margin:0 0 4px}
+    h2{font-size:16pt;margin:22px 0 8px;border-bottom:1px solid #dce6e3;padding-bottom:5px}
+    h3{font-size:13pt;margin:18px 0 6px}p,ul,ol,blockquote{margin:0 0 9px}a{color:#095b46;text-decoration:underline;overflow-wrap:anywhere}
+    .summary{padding:12px;background:#edf3f1;border:1px solid #dce6e3;border-radius:6px;margin-bottom:14px}
+    .summary p{margin:2px 0}.warning{font-weight:bold;color:#842c15}table{width:100%;border-collapse:collapse;font-size:9pt;table-layout:fixed;overflow-wrap:anywhere}
+    th,td{border:1px solid #cbd6d2;padding:5px;text-align:left;vertical-align:top}th{background:#edf3f1}
+    blockquote{border-left:3px solid #bbd8ca;padding:7px 10px;background:#f4f8f6}
+    tr{break-inside:avoid}h2,h3{break-after:avoid}footer{margin-top:22px;border-top:1px solid #dce6e3;padding-top:7px;font-size:8pt;color:#54666d}
+    `;
+  printWindow.document.open();
+  printWindow.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + ' — Research</title><style>' + css + '</style></head><body>' +
+    '<header><h1>' + esc(title) + '</h1><div>Equity Research Desk · ' + esc(runLabel) + '</div></header>' +
+    '<section class="summary"><h2>Decision snapshot</h2><p><b>Advisor rating:</b> ' + esc(rating) + '</p>' +
+    '<p><b>Threshold alignment:</b> ' + esc(el('rating-context').textContent) + '</p>' +
+    '<p><b>Maximum purchase price:</b> ' + esc(el('maximum-price').textContent) + ' · <b>Required margin:</b> ' + esc(el('required-margin').textContent) + '</p>' +
+    '<p><b>Valuation basis:</b> ' + esc(valuationBasis) + '</p>' +
+    '<p><b>' + esc(priceLabel) + ':</b> ' + esc(el('scenario-price').value || 'Unavailable') + ' USD/share · <b>Trading date:</b> ' + esc(closeDate) + ' · <b>Source:</b> ' + esc(closeSource) + '</p>' +
+    '<p><b>Scenario status:</b> ' + esc(el('scenario-status').textContent) + '</p>' +
+    (assumptions ? '<h3>Valuation assumptions and sources</h3><ul>' + assumptions + '</ul>' : '') +
+    '<h3>Decision blockers and limitations</h3><ul>' + (blockers || '<li>None listed in the saved status; human review is still required.</li>') + '</ul></section>' +
+    '<main>' + reportHtml + '</main><footer>Generated from the currently open saved desk report. Scenario controls are illustrative and do not change the saved advisor recommendation or place a trade. Verify citations and report status before client use.</footer>' +
+    '</body></html>');
+  printWindow.document.close();
+  printWindow.focus();
+  setTimeout(() => printWindow.print(), 250);
+}
+el('pdf-export').addEventListener('click', printReportAsPdf);
 function showSummary(summary, report) {
   thresholdRunStatus();
   el('report-context').hidden = true;
   el('stats').hidden = true;
   const provisional = report.match(/^\*\*Provisional rating: (Buy|Hold|Sell)\*\*\s*$/m);
   const approved = report.match(/^## Investment Recommendation\r?\n\s*\*\*(Buy|Hold|Sell)\*\*/m);
-  resetScenario(summary.price, summary.valuations, provisional ? 'Provisional ' + provisional[1] : approved?.[1]);
+  const saved = Object.values(summary.decision_blockers || {});
+  resetScenario(summary.price, summary.valuations, provisional ? 'Provisional ' + provisional[1] : approved?.[1],
+    summary.reference_close, summary.status, saved);
   el('price-source').textContent = summary.reference_close?.trading_date
     ? 'Saved regular close on ' + summary.reference_close.trading_date + ' · ' + summary.reference_close.source
     : summary.price ? 'Saved user-entered price. A dated closing-price receipt is unavailable.'
@@ -451,8 +535,7 @@ function showSummary(summary, report) {
   const limited = summary.status === 'completed_with_limitations';
   el('run-label').textContent = limited ? 'Completed with limitations' : summary.status === 'empty_screen' ? 'Empty screen' : 'Completed report';
   el('case-description').textContent = limited ? 'See the report for the advisor assessment, review findings, and unavailable inputs.' : 'Saved research report and worksheet.';
-  const saved = Object.values(summary.decision_blockers || {});
-  blocks(saved.length ? saved : ['Review the saved worksheet for dated price and valuation evidence.']);
+  blocks(saved.length ? saved : ['No saved decision blockers; human client review is still required.']);
 }
 async function openSaved(job, version) {
   const state = await jsonRequest('/api/status/' + job.id);
