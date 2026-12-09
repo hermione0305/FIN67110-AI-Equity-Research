@@ -225,6 +225,13 @@ research. Use `--output runs/practice` to inspect practice runs. No keys are
 sent to the browser. This is a local page; no existing hosted Lab 05 source was
 available in the repository or connected Sites account.
 
+From an open report, choose **Print / Save as PDF** for a print-ready decision
+snapshot and report. In the browser print dialog, select **Save as PDF**. The
+export includes the report status, recommendation, threshold scenario, saved
+price receipt (when available), valuation assumptions, and decision blockers.
+Edited prices and valuations are labeled as scenarios; they cannot establish a
+client action or change the saved recommendation.
+
 Run the integrated offline tests:
 
 ```bash
