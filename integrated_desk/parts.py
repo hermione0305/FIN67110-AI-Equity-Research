@@ -185,7 +185,7 @@ def complete_team_report(root,status):
   except (ValueError, OSError, KeyError) as error:
    raise ValueError(f'{message}. Evidence summary unavailable: {error}') from error
   (folder/'evidence_report.md').write_text(report,encoding='utf-8')
-  print('Research draft requires review. Continuing with checked SEC facts only.',flush=True)
+  print('Research draft requires review. Writing the report with review findings.',flush=True)
 
 def saved_seeker(root,source,start,asof,rules):
  """Re-score saved evidence only; spool large non-ranked groups on disk."""

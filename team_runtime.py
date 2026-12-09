@@ -570,11 +570,14 @@ class ReportCompiler:
             role = OWNERS[title]
             output = c.outputs[role]
             if role==ADVISOR:
-                if any(findings.values()) or c.errors or not analyst_claims:
-                    lines += ['Recommendation withheld because the draft has unresolved review findings.','']
+                rating, thesis = output.get('recommendation'), output.get('thesis')
+                if rating not in ('Buy', 'Hold', 'Sell') or not isinstance(thesis, str) or not thesis.strip():
+                    lines += ['Advisor thesis or rating unavailable. See the saved advisor output and run status.','']
                     continue
-                lines += ['**'+output.get('recommendation','Hold')+'**','', '<!-- advisor-thesis:start -->',
-                          output.get('thesis','No supported thesis available.').replace('<!--','&lt;!--').replace('-->','--&gt;'),
+                if any(findings.values()) or c.errors or not analyst_claims:
+                    lines += ['Provisional advisor assessment. Review findings remain.','']
+                lines += ['**'+rating+'**','', '<!-- advisor-thesis:start -->',
+                          thesis.replace('<!--','&lt;!--').replace('-->','--&gt;'),
                           '<!-- advisor-thesis:end -->','']
                 metric = c.outputs[FINANCIAL].get('metrics',{}).get(output.get('deciding_metric_id'))
                 if metric and metric.get('value') is not None:

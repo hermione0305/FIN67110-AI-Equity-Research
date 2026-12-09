@@ -8,6 +8,7 @@
     "pro_forma_years": 5,
     "market_comparable_years": 2,
     "growth_method": "annual_ytd_industry",
+    "observed_downside": true,
     "use_kr_adjusted_guidance": true
   },
   "minimum_discount": "0.20",

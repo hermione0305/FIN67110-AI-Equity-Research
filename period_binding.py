@@ -13,6 +13,7 @@ DATE=re.compile(r'\b(?:[A-Z][a-z]+\.?\s+\d{1,2}\s*,\s+\d{4}|\d{4}-\d{2}-\d{2})\b
 YEAR=re.compile(r'\b(?:19|20)\d{2}\b')
 WORDS={'three':3,'six':6,'nine':9,'twelve':12,'thirteen':13,'fourteen':14,'sixteen':16,'seventeen':17}
 DURATION=re.compile(r'\b(\d+|'+ '|'.join(WORDS)+r')[\s-]+(weeks?|months?)(?:\s+ended)?\b',re.I)
+NON_QUARTER = re.compile(r'\b(?:full[- ]year|year[- ]to[- ]date|previous quarter|last quarter)\b', re.I)
 MONEY_COUNT = r'(?P<{side}_amount>\$\d[\d,]*(?:\.\d+)?)\s+(?:million|billion)\s+\((?P<{side}_count>\d[\d,]*)\s+[a-z]+\)'
 FISCAL_CHANGE = re.compile(
     r'\bfiscal(?: year)? (?P<later>(?:19|20)\d{2}) compared (?:to|with) fiscal(?: year)? (?P<earlier>(?:19|20)\d{2}),\s+from '
@@ -156,6 +157,9 @@ class PeriodResolver:
                     unresolved('Claim has no unique numerical occurrence.','text'))
         except ValueError:result=unresolved('Claim contains an invalid period date.','text')
         if evidence_line is not None:
+            if NON_QUARTER.search(scoped) and self.bind(document,evidence_line,value,span=source_span).get('method') == 'earnings release business highlights':
+                return {**unresolved('Claim names a different reporting period from the release quarter.', 'text'),
+                        'explicit_period':True}
             labels=re.findall(r'\b(first|second|third|fourth) quarter of fiscal year ((?:19|20)\d{2})\b',text,re.I)
             if labels:
                 explicit=True
@@ -535,6 +539,36 @@ class PeriodResolver:
                 'number_span': list(token.span()),
                 'evidence': sorted({line, index + 1, date_line, covers[0][1]})}
 
+    def release_business_highlight(self, document, line, token):
+        if document != 'earnings_release_99_1':
+            return None
+        text = self.line(document, line)
+        if not re.search(r'\brevenue\b', text, re.I) or re.search(
+            r'\b(?:guidance|outlook|forecast|expects?|projected|will|full[- ]year|year[- ]to[- ]date|'
+            r'prior[- ]year|previous quarter|last quarter|next quarter|compared (?:to|with)|fiscal year)\b', text, re.I
+        ):
+            return None
+        if token[0].endswith('%'):
+            unit = 'percent'
+        elif token[0].startswith('$') and (scale := re.match(r'\s+(million|billion)\b', text[token.end():], re.I)):
+            unit = 'USD ' + scale[1].lower()
+        else:
+            return None
+        lines = self.lines[document]
+        starts = [i for i, row in enumerate(lines, 1) if row.strip().rstrip(':').lower() == 'business highlights']
+        stops = [i for i, row in enumerate(lines, 1) if row.strip().rstrip(':').lower() == 'business outlook']
+        if len(starts) != 1 or not stops or not starts[0] < line < stops[0]:
+            return None
+        lead = re.compile(r'\bannounced the following results for the quarter ended (' + DATE.pattern +
+                          r'),? as compared to the corresponding period of last fiscal year\b', re.I)
+        covers = [(i, date_value(match[1])) for i, row in enumerate(lines[:starts[0] - 1], 1)
+                  for match in lead.finditer(row)]
+        if len({end for _, end in covers}) != 1:
+            return None
+        cover, end = covers[0]
+        return {'status':'resolved', 'method':'earnings release business highlights', **period(end),
+                'unit':unit, 'number_span':list(token.span()), 'evidence':[cover, starts[0], line]}
+
     def text_period(self,document,line,token,text=None):
         original_text=text is None
         text=self.line(document,line) if text is None else text
@@ -638,6 +672,8 @@ class PeriodResolver:
                 if quarter_heading is not None:return quarter_heading
                 comparison=self.quarter_comparison_heading(document,line,token)
                 if comparison is not None:return comparison
+                highlights=self.release_business_highlight(document,line,token)
+                if highlights is not None:return highlights
             if len(years)!=1:return unresolved('Applicable prose does not establish one explicit period.','text')
             entry=self.calendars[document].get(next(iter(years)))
             if not entry:return unresolved('Explicit prose year lacks a fiscal-end mapping.','text')

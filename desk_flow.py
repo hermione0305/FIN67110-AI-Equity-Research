@@ -131,8 +131,10 @@ class Runtime:
                   'needs_review' if not manager_clear or not verifier_clear else 'passed')
         advisor = self.coordinator.outputs[ADVISOR]
         advisor_checks = review.get(PARTS[4], [])
-        advisor_status = {'generated': advisor.get('recommendation') in ('Buy', 'Hold', 'Sell'),
-                          'release_status': 'approved_for_research_report' if status == 'passed' else 'withheld',
+        generated = advisor.get('recommendation') in ('Buy', 'Hold', 'Sell') and bool((advisor.get('thesis') or '').strip())
+        advisor_status = {'generated': generated,
+                          'release_status': ('approved_for_research_report' if status == 'passed' else 'provisional')
+                          if generated else 'unavailable',
                           'advisor_findings': advisor_checks,
                           'manager_clear': manager_clear, 'verifier_clear': verifier_clear}
         summary = {'status':status,'advisor':advisor_status,

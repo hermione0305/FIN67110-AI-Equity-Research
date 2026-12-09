@@ -12,6 +12,21 @@ class SavedAnnualQuarterTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):cls.data=json.loads((Path(__file__).parent/'test_fixtures/adi_q4_release_saved.json').read_text())
  def parse(self,text=None,matches=None):return quarter_records(text or self.data['release'],matches or self.data['matches'],self.data['accession'])
+ def test_kroger_reviewed_quarter_requires_identical_exhibit_and_accession(self):
+  folder=Path(__file__).parent/'checkpoint_evidence/checkpoint4/kroger'
+  text=(folder/'team/earnings_release_99_1.txt').read_text(encoding='utf-8')
+  accession='0001104659-26-134087'
+  records=quarter_records(text,{},accession)
+  self.assertEqual([records[key]['value'] for key in QUARTER_IDS[:3]],['34874','33859','1.11'])
+  self.assertEqual(records[QUARTER_IDS[0]]['period_end'],'2026-11-07')
+  self.assertIsNone(quarter_records(text.replace('34,874','34,875'),{},accession)[QUARTER_IDS[0]]['value'])
+  self.assertIsNone(quarter_records(text,{},'0001104659-26-134088')[QUARTER_IDS[0]]['value'])
+  evidence=SavedEvidence(folder/'team')
+  for key in QUARTER_IDS[:3]:
+   row=records[key]
+   source=dict(row,kind='line')
+   self.assertEqual(evidence.check_source(row['value'],source)[0],'correct')
+   self.assertEqual(evidence.check_source(row['value'],dict(source,period_end='2026-01-31'))[0],'wrong')
  def test_exact_q4_table_values_units_periods_and_growth(self):
   rows=self.parse();a,b,eps,growth=[rows[k] for k in QUARTER_IDS]
   self.assertEqual([a['value'],b['value'],eps['value']],['4373420','3076117','3.4'])

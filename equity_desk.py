@@ -35,7 +35,7 @@ CONCEPTS = {
     'current_debt': ('USD', False, ['LongTermDebtCurrent',
                                   'ShortTermBorrowings']),
     'operating_cash_flow': ('USD', True, ['NetCashProvidedByUsedInOperatingActivities']),
-    'capex': ('USD', True, ['PaymentsToAcquirePropertyPlantAndEquipment']),
+    'capex': ('USD', True, ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets']),
 }
 
 

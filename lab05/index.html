@@ -83,8 +83,11 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
       <div id="valuation-panel" role="tabpanel" aria-labelledby="pro_forma-tab" tabindex="0">
       <p class="muted small" id="valuation-source"></p>
       <label class="field">Base-case value per share (USD)<input id="base-value" type="number" min="0" step="any"></label>
-      <label class="field">Downside value per share (USD)<input id="downside-value" type="number" min="0" step="any" aria-describedby="downside-error"></label>
+      <label class="field">Scenario downside value per share (USD)<input id="downside-value" type="number" min="0" step="any" aria-describedby="downside-error"></label>
       <p class="small" id="downside-error" role="alert" style="color:#a12622" hidden>Downside value cannot exceed the base-case value.</p>
+      <label class="field" for="margin-slider">Required margin of safety</label>
+      <input id="margin-slider" type="range" min="0" max="100" step="0.01" value="0" disabled aria-describedby="margin-help" style="width:100%;accent-color:#134837">
+      <p class="muted small" id="margin-help">Adjust the margin to update the scenario downside and maximum purchase price.</p>
       <button class="secondary small restore-valuation" id="restore-valuation" type="button" hidden>Restore desk values</button>
       <details class="valuation-evidence small" id="valuation-evidence" hidden>
         <summary>Desk assumptions and sources</summary>
@@ -96,6 +99,7 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
         <p class="small">Required margin of safety <b id="required-margin">—</b></p>
         <p class="small">Discount at reference price <b id="price-discount">—</b></p>
         <p class="small" id="scenario-status">Enter your base-case and downside values.</p>
+        <p class="small" id="rating-context" hidden></p>
       </div>
       </div>
       <p class="muted small" id="price-source">Scenario input. A dated price receipt and supported valuation are required for a client view.</p>
@@ -121,6 +125,7 @@ const methods = ['pro_forma', 'market_comparables'];
 let activeMethod = methods[0];
 let valuations = {};
 let manualValues = {};
+let advisorRating;
 
 function thresholdRunStatus(message = '') {
   const status = el('threshold-run-status');
@@ -204,13 +209,16 @@ function selectMethod(method) {
     }
     const forecast = assumptions.growth_forecast;
     if (forecast) {
+      const trendLabel = forecast.history.some(row => row.weight !== undefined)
+        ? 'Recency-weighted company growth' : 'Company median';
       for (const row of forecast.history) {
-        line(row.label + ' through ' + row.current_period + ' · ' + percent.format(row.growth) + ' revenue growth year over year');
+        const weight = row.weight === undefined ? '' : ' · weight ' + row.weight;
+        line(row.label + ' through ' + row.current_period + ' · ' + percent.format(row.growth) + ' revenue growth year over year' + weight);
       }
-      line('Company median · ' + percent.format(forecast.company_trend));
+      line(trendLabel + ' · ' + percent.format(forecast.company_trend));
       if (forecast.industry) {
         line(forecast.industry.label + ' · ' + percent.format(forecast.industry.growth));
-        line('The base forecast gives equal weight to the company median and the industry benchmark.');
+        line('The base forecast gives equal weight to the company estimate and the industry benchmark.');
         if (forecast.industry.source_url) {
           const item = document.createElement('li');
           const link = document.createElement('a');
@@ -264,10 +272,18 @@ function scenario() {
   downsideInput.setCustomValidity(downsideExceedsBase ? downsideError.textContent : '');
   const validValuations = validBase && validDownside && !downsideExceedsBase;
   const discount = validValuations && validPrice ? 1 - price / base : NaN;
+  const margin = validValuations ? 1 - downside / base : NaN;
+  const slider = el('margin-slider');
+  slider.disabled = !validValuations;
+  slider.value = validValuations ? (margin * 100).toFixed(2) : '0';
+  slider.setAttribute('aria-valuetext', validValuations ? percent.format(margin) : 'Unavailable');
   el('maximum-price').textContent = validValuations ? currency.format(downside) : '—';
-  el('required-margin').textContent = validValuations ? percent.format(1 - downside / base) : '—';
+  el('required-margin').textContent = validValuations ? percent.format(margin) : '—';
   el('price-discount').textContent = Number.isFinite(discount) ? percent.format(discount) : '—';
   const status = el('scenario-status');
+  const ratingContext = el('rating-context');
+  ratingContext.hidden = !advisorRating;
+  ratingContext.textContent = advisorRating ? 'Advisor rating: ' + advisorRating + '.' : '';
   if (downsideExceedsBase) {
     status.textContent = '';
   } else if (!validValuations) {
@@ -278,6 +294,9 @@ function scenario() {
     status.textContent = price <= downside
       ? 'The scenario price meets the margin-of-safety criterion.'
       : 'The scenario price exceeds the maximum purchase price.';
+    if (advisorRating && /\bBuy$/.test(advisorRating) && price > downside) {
+      ratingContext.textContent += ' The Buy rating conflicts with this scenario’s purchase threshold.';
+    }
   }
 }
 el('scenario-price').addEventListener('input', () => {
@@ -291,15 +310,22 @@ function editValuation() {
 }
 el('base-value').addEventListener('input', editValuation);
 el('downside-value').addEventListener('input', editValuation);
+el('margin-slider').addEventListener('input', event => {
+  const base = el('base-value').valueAsNumber;
+  const margin = event.currentTarget.valueAsNumber / 100;
+  el('downside-value').value = String(Number((base * (1 - margin)).toPrecision(15)));
+  editValuation();
+});
 el('restore-valuation').addEventListener('click', () => {
   delete manualValues[activeMethod];
   selectMethod(activeMethod);
 });
 
-function resetScenario(price = '', savedValuations = {}) {
+function resetScenario(price = '', savedValuations = {}, rating) {
   el('scenario-price').value = price ?? '';
   valuations = savedValuations;
   manualValues = {};
+  advisorRating = rating;
   selectMethod(activeMethod);
 }
 
@@ -319,11 +345,30 @@ function markdown(text) {
   const out = [];
   let table = false;
   let list = null;
+  let claimNoticeShown = false;
+  let quarterNoticeShown = false;
+  const checkedQuarter = ['Revenue', 'Diluted eps'].every(metric =>
+    text.includes(`| ${metric} | Current (quarterly) |`) &&
+    text.includes(`| ${metric} | Prior-year comparison (quarterly) |`));
   function closeList() {
     if (list) out.push('</' + list + '>');
     list = null;
   }
-  for (const row of text.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
+  for (let row of text.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
+    if (row.trim() === '[Claim withheld because it did not pass source or format checks. See the saved role and review files.]') {
+      if (claimNoticeShown) continue;
+      claimNoticeShown = true;
+      row = 'Some draft claims failed source or format checks. See the saved role and review files for details.';
+    }
+    const quarterMissing = /^(?:-\s*)?Quarter evidence unavailable[:.]/i.test(row.trim());
+    const quarterRestatement = /^Quarterly (?:total revenue|prior-year total revenue|GAAP diluted earnings per share|revenue growth percentage) is unavailable\.$/i.test(row.trim());
+    if (quarterMissing || (checkedQuarter && quarterRestatement)) {
+      if (quarterNoticeShown) continue;
+      quarterNoticeShown = true;
+      row = checkedQuarter
+        ? 'The analyst draft could not extract these quarterly figures from the earnings release. See the checked 10-Q figures and quarterly revenue growth in the SEC summary above.'
+        : row.trim().replace(/^-\s*/, '');
+    }
     if (row.startsWith('|')) {
       closeList();
       const first = !table;
@@ -391,19 +436,21 @@ function showReport(text, name) {
   el('download').download = name;
   el('download').hidden = false;
 }
-function showSummary(summary, fallbackTicker) {
+function showSummary(summary, report) {
   thresholdRunStatus();
   el('report-context').hidden = true;
   el('stats').hidden = true;
-  resetScenario(summary.price, summary.valuations);
+  const provisional = report.match(/^\*\*Provisional rating: (Buy|Hold|Sell)\*\*\s*$/m);
+  const approved = report.match(/^## Investment Recommendation\r?\n\s*\*\*(Buy|Hold|Sell)\*\*/m);
+  resetScenario(summary.price, summary.valuations, provisional ? 'Provisional ' + provisional[1] : approved?.[1]);
   el('price-source').textContent = summary.reference_close?.trading_date
     ? 'Saved regular close on ' + summary.reference_close.trading_date + ' · ' + summary.reference_close.source
     : summary.price ? 'Saved user-entered price. A dated closing-price receipt is unavailable.'
     : 'Scenario input. Enter a price to explore a decision threshold.';
-  el('case-title').textContent = summary.ticker || fallbackTicker || 'Research report';
+  el('case-title').textContent = summary.ticker || 'Research report';
   const limited = summary.status === 'completed_with_limitations';
   el('run-label').textContent = limited ? 'Completed with limitations' : summary.status === 'empty_screen' ? 'Empty screen' : 'Completed report';
-  el('case-description').textContent = limited ? 'Checked SEC evidence is available. The research rating was withheld.' : 'Saved research report and worksheet.';
+  el('case-description').textContent = limited ? 'See the report for the advisor assessment, review findings, and unavailable inputs.' : 'Saved research report and worksheet.';
   const saved = Object.values(summary.decision_blockers || {});
   blocks(saved.length ? saved : ['Review the saved worksheet for dated price and valuation evidence.']);
 }
@@ -414,7 +461,7 @@ async function openSaved(job, version) {
   if (!response.ok) throw new Error('The report could not be opened.');
   const text = await response.text();
   if (version !== requestVersion) return;
-  showSummary(state.summary);
+  showSummary(state.summary, text);
   showReport(text, (state.summary.ticker || 'desk') + '-report.md');
   announce(state.summary.status === 'completed_with_limitations' ? 'Report ready with limitations. See decision evidence.' : 'Report ready.', state.lines);
 }
@@ -432,7 +479,7 @@ el('prepared').addEventListener('click', async () => {
     el('checks').textContent = data.verified_count + ' / ' + data.number_count;
     el('stats').hidden = false;
     thresholdRunStatus();
-    resetScenario(data.price, data.valuations);
+    resetScenario(data.price, data.valuations, rating ? 'Provisional ' + rating[1] : undefined);
     el('price-source').textContent = 'Saved user-entered price. A dated closing-price receipt is unavailable.';
     blocks(['Obtain a dated closing-price receipt.', 'Review the adjustments in Kroger’s EPS guidance before relying on these estimates.']);
     const quarter = data.release_quarter_end;

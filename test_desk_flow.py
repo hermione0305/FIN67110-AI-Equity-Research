@@ -155,7 +155,7 @@ class FlowTests(unittest.TestCase):
         status = flow.state.outputs['Run Status']
         self.assertEqual(status['status'], 'needs_review')
         self.assertTrue(status['advisor']['generated'])
-        self.assertEqual(status['advisor']['release_status'], 'withheld')
+        self.assertEqual(status['advisor']['release_status'], 'provisional')
         self.assertFalse(status['advisor']['verifier_clear'])
 
     def test_saved_inputs_outputs_report_header_and_every_tool(self):
@@ -195,8 +195,8 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(flow.state.call_counts[MANAGER],2)
         self.assertEqual(flow.state.call_counts['Verifier'],flow.state.outputs['Verifier']['batch_count'])
         report = (self.folder / 'report.md').read_text()
-        self.assertIn('Recommendation withheld', report)
-        self.assertNotIn('**Hold**', report)
+        self.assertIn('Provisional advisor assessment', report)
+        self.assertIn('**Hold**', report)
 
     def test_unmatched_citation_is_withheld_from_report_and_preserved_in_audit(self):
         class BadCitationProvider(Provider):

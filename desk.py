@@ -7,6 +7,7 @@ from integrated_desk.pipeline import Desk,PartFailure,PROJECT
 def main(argv=None):
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('target',nargs='?',help='Ticker or screen')
  p.add_argument('--replay',type=Path,help='Replay a sealed desk run with no network or model calls')
+ p.add_argument('--revalue',action='store_true',help='With --replay, apply current decision valuation rules to saved evidence')
  p.add_argument('--verify-only',type=Path,help='Run a fresh Verifier review of a saved draft using its original evidence')
  p.add_argument('--report',type=Path,help='With --verify-only, review this revised draft against the saved evidence')
  p.add_argument('--mode',choices=['auto','annual','quarterly'],default='auto')
@@ -28,6 +29,7 @@ def main(argv=None):
  if sum(value is not None for value in (a.target,a.replay,a.verify_only))!=1:
   p.error('Supply one ticker/screen, --replay SAVED_DESK_RUN, or --verify-only SAVED_DESK_RUN')
  if a.report and not a.verify_only:p.error('--report requires --verify-only')
+ if a.revalue and not a.replay:p.error('--revalue requires --replay')
  from integrated_desk.pipeline import TICKER
  peers=list(dict.fromkeys(symbol.upper() for item in a.peers for symbol in item.replace(',',' ').split()))
  if peers and (not a.target or a.target.lower()=='screen' or a.team_run
@@ -78,7 +80,7 @@ def main(argv=None):
   # run folder. They never trigger another provider or a missing-data fallback.
  desk=Desk(a.output or PROJECT/('runs/replay' if a.replay else 'runs/live'),key=key,ua=ua,forbidden=[value for value in (key,ua) if value])
  try:
-  if a.replay:folder=desk.replay(a.replay)
+  if a.replay:folder=desk.replay(a.replay,revalue=a.revalue)
   else:folder=desk.execute(a.target,mode=a.mode,price=a.price,registry=a.registry,team_run=a.team_run,reuse=a.reuse_sec_inputs,start=a.start_date,discovery_start=a.discovery_start,worksheet_source=a.worksheet_source,reviewed_worksheet=a.reviewed_worksheet,archive_cache_from=a.archive_cache_from,price_cutoff=a.price_cutoff,price_calendar=a.price_calendar,live_sec=a.live_sec,peers=peers)
   return 0
  except PartFailure as e:

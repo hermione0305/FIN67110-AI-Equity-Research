@@ -37,15 +37,23 @@ def growth_observation(label, current, prior, **source):
             'current_sales': str(current), 'prior_sales': str(prior), **source}
 
 
-def growth_forecast(history, industry):
-    """Blend the median company trend with an independent industry observation."""
+def growth_forecast(history, industry, *, observed_downside=False):
+    """Give newer company observations more weight before blending with industry."""
+    ordered = sorted(history, key=lambda row: row['current_period'])
+    history = [dict(row, weight=weight) for weight, row in enumerate(ordered, 1)]
     rates = [Decimal(row['growth']) for row in history]
-    trend = median(rates)
+    trend = sum(rate * row['weight'] for rate, row in zip(rates, history)) / sum(
+        row['weight'] for row in history
+    )
     benchmark = Decimal(industry['growth']) if industry else None
     base = (trend + benchmark) / 2 if benchmark is not None else trend
-    downside = min([base, Decimal(0), *rates] + ([benchmark] if benchmark is not None else []))
+    downside = min(rates + ([benchmark] if benchmark is not None else []))
+    if not observed_downside:
+        downside = min(base, downside, Decimal(0))
+    elif downside >= base:
+        downside = base - Decimal('0.01')
     return {'base': str(base), 'downside': str(downside), 'company_trend': str(trend),
-            'history': history, 'industry': industry}
+            'history': history, 'industry': industry, **({'observed_downside': True} if observed_downside else {})}
 
 
 def annual_sales_growth(facts, label):
@@ -217,7 +225,7 @@ def compute(facts, rules, peers, closes, *, ytd=None, earlier=(), guidance=None)
                     'growth': str(median(Decimal(row['growth']) for row in peer_growth)),
                     'peers': peer_growth} if len(peer_growth) >= 2 else None
         if history:
-            forecast = growth_forecast(history, industry)
+            forecast = growth_forecast(history, industry, observed_downside=rules.get('observed_downside', False))
             growth, downside_growth = (Decimal(forecast[key]) for key in ('base', 'downside'))
     downside_margin = max(Decimal(0), min(margin, previous_net / previous_revenue))
     # Scale diluted EPS with projected net income, holding the implied
@@ -294,9 +302,14 @@ def render(methods):
         lines[2] = 'The scenarios compound their respective annual growth rates and hold the implied diluted share count constant.'
         lines[3] = ('The base uses the latest annual sales growth and net margin. The downside caps growth at zero '
                     'and uses the lower of the two annual net margins, with a floor of zero.')
-    if any(row.get('assumptions', {}).get('growth_forecast') for row in methods.values()):
-        lines[3] = ('The base gives equal weight to the median company growth rate and the industry benchmark '
-                    'when a benchmark is available. The downside uses the lowest of zero and the observed rates. '
+    forecast = next((forecast for row in methods.values()
+                     if (forecast := row.get('assumptions', {}).get('growth_forecast'))), None)
+    if forecast:
+        downside_method = ('The downside uses the lowest observed company or benchmark growth rate. '
+                           'If it equals the base, the downside uses one percentage point less. '
+                           if forecast.get('observed_downside') else 'The downside uses the lowest of zero and the observed rates. ')
+        lines[3] = ('The base gives equal weight to the recency-weighted company growth rate and the industry benchmark '
+                    'when a benchmark is available. ' + downside_method +
                     'The projection keeps the latest annual net margin in the base and uses the lower of the last '
                     'two margins, floored at zero, in the downside.')
     for key, name in (('pro_forma', 'Pro Forma'), ('market_comparables', 'Market Comparables')):
@@ -324,9 +337,10 @@ def render(methods):
         forecast = a.get('growth_forecast')
         if forecast:
             for observation in forecast['history']:
+                weight = f", weight {observation['weight']}" if 'weight' in observation else ''
                 lines.append(f"- {observation['label']} revenue growth: {Decimal(observation['growth']):.2%}, "
                              f"{observation['prior_period']} to {observation['current_period']} "
-                             f"(SEC accession {observation['accession']}).")
+                             f"(SEC accession {observation['accession']}{weight}).")
             if forecast['industry']:
                 industry = forecast['industry']
                 lines.append(f"- {industry['label']}: {Decimal(industry['growth']):.2%}.")

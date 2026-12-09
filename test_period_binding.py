@@ -18,6 +18,27 @@ ROW='SG&A expenses as a percentage of net sales | 9.15 | % | | 9.25 | % | | 9.14
 
 
 class PeriodBindingTests(unittest.TestCase):
+    def test_release_business_highlights_inherit_only_the_stated_quarter(self):
+        doc = 'earnings_release_99_1'
+        lead = ('Microsoft announced the following results for the quarter ended September 30, 2026, '
+                'as compared to the corresponding period of last fiscal year:')
+        result = 'Microsoft Cloud revenue was $63.9 billion and increased 30% (up 31% in constant currency)'
+        text = '\n'.join([lead, 'Business Highlights', result,
+                          'Full-year revenue guidance increased 10%', 'Business Outlook', result])
+        resolver = PeriodResolver({doc:text})
+        for value, unit in [('63.9', 'USD billion'), ('30', 'percent'), ('31', 'percent')]:
+            binding = resolver.bind(doc, 3, value)
+            self.assertEqual((binding['status'], binding['period_end'], binding['unit']),
+                             ('resolved', '2026-09-30', unit))
+            self.assertEqual(binding['evidence'], [1, 2, 3])
+        self.assertEqual(resolver.bind(doc, 4, '10')['status'], 'unresolved')
+        self.assertEqual(resolver.bind(doc, 6, '30')['status'], 'unresolved')
+        claim = resolver.claim_period(doc, 'Full-year Microsoft Cloud revenue increased 30%', '30', evidence_line=3)
+        self.assertTrue(claim['explicit_period'])
+        self.assertEqual(claim['status'], 'unresolved')
+        conflict = PeriodResolver({doc:lead.replace('September 30', 'June 30') + '\n' + text})
+        self.assertEqual(conflict.bind(doc, 4, '63.9')['status'], 'unresolved')
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.folder=Path(self.temp.name)
     def tearDown(self):self.temp.cleanup()

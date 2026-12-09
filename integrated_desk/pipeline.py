@@ -134,7 +134,8 @@ class Desk:
      put(self.root/'inputs/closing_price.json',receipt)
      price=float(receipt['close'])
     desk_input={'target':target,'ticker':self.ticker,'started_at':started.isoformat(),'mode':mode,'price':price,'peers':list(peers),
-                'include_checked_release':True,'include_revenue_period_comparison':True}
+                'include_checked_release':True,'include_revenue_period_comparison':True,'show_provisional_report':True,
+                'omit_unresolved_placeholders':True,'include_dated_release_highlights':True}
     put(self.root/'inputs/desk_input.json',desk_input)
     shutil.copyfile(PROJECT/'worksheet_rules.json',self.root/'inputs/worksheet_rules.json')
     shutil.copyfile(PROJECT/'spinoff_seeker/factors.json',self.root/'inputs/factors.json')
@@ -214,7 +215,7 @@ class Desk:
    except Exception:pass
    raise failure
 
- def replay(self,source):
+ def replay(self,source,*,revalue=False):
   """No SEC, model or tokenizer fetches. Rebuild the view from sealed inputs."""
   from unittest.mock import patch
   source=Path(source).resolve();manifest=json.loads((source/'manifest.json').read_text())
@@ -231,6 +232,17 @@ class Desk:
      for name in manifest['artifacts']:
       if name.startswith(('team/','worksheet/','logs/')) or name in ('status.json','timings.json','final_report.md'):continue
       target=self.root/name;target.parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(source/name,target)
+     if revalue and manifest['status']!='empty_screen':
+      desk_path=self.root/'inputs/desk_input.json'
+      desk_input=json.loads(desk_path.read_text(encoding='utf-8'))
+      desk_input['show_provisional_report']=True
+      desk_input['omit_unresolved_placeholders']=True
+      desk_input['include_dated_release_highlights']=True
+      put(desk_path,desk_input)
+      rules_path=self.root/'inputs/worksheet_rules.json'
+      rules=json.loads(rules_path.read_text(encoding='utf-8'))
+      rules['decision_valuation']=json.loads((PROJECT/'worksheet_rules.json').read_text(encoding='utf-8'))['decision_valuation']
+      put(rules_path,rules)
      self.shared=SharedSEC(self.root,offline=True)
     self.phase('Inputs',ingest)
     if manifest['status']=='completed':
@@ -241,7 +253,7 @@ class Desk:
       team=self.root/'team';team.mkdir()
       for filename in ('company.json','companyfacts_raw.json','facts.json','run_status.json','verification_facts.json',
                        'selected_filings.json','verified_report.md','verifier_output.json','peers.json','10-Q.html',
-                       'earnings_release_99_1.txt','quarterly_facts.json'):
+                       'earnings_release_99_1.txt','quarterly_facts.json','investment_advisor.json'):
        rel='team/'+filename
        if rel in manifest['artifacts']:shutil.copyfile(source/rel,team/filename)
       (team/'evidence_report.md').write_text(render(self.root),encoding='utf-8')
@@ -249,7 +261,7 @@ class Desk:
     if manifest['status']!='empty_screen':
      self.phase('Worksheet',lambda:worksheet.run(joined))
     self.phase('Final',lambda:(self.root/'final_report.md').write_text(compose(self.root)))
-    if digest(self.root/'final_report.md')!=manifest['final_sha256']:raise ValueError('Offline replay final report differs from the saved report')
+    if not revalue and digest(self.root/'final_report.md')!=manifest['final_sha256']:raise ValueError('Offline replay final report differs from the saved report')
     return self.finish(manifest['status'])
   except Exception as exc:
    failure=exc if isinstance(exc,PartFailure) else PartFailure('Replay',self.redact(exc),self.root)

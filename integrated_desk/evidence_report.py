@@ -5,6 +5,7 @@ import re
 from types import SimpleNamespace
 
 from equity_desk import DATA, calculate, document_text, extract_facts, filing_urls, index_details, release_lines
+from period_binding import PeriodResolver, TOKEN
 from quarterly_evidence import QUARTER_IDS, quarter_records
 from quarterly_mode import extract_quarterly_facts
 from .storage import canonical, digest
@@ -63,6 +64,8 @@ def render(root):
                 currency = (primary['concepts']['revenue'].get('current') or {}).get('unit')
                 release_records = quarter_records(release, release_lines(release), earnings['accessionNumber'], currency)
                 release_lines_for_report = release_summary(release_records, release_url)
+                if inputs.get('include_dated_release_highlights'):
+                    release_lines_for_report.extend(dated_business_highlights(release, release_url))
     source_description = ('The figures below were checked against the saved SEC exhibit and XBRL response.'
                           if release_lines_for_report else
                           'The figures below were checked against the saved SEC XBRL response.')
@@ -98,10 +101,67 @@ def render(root):
     if inputs.get('include_revenue_period_comparison'):
         lines.extend(revenue_period_comparison(release_records, earnings.get('release_url'), quarterly))
 
-    lines += ['', '## Review still required', '',
-              'Investment thesis and rating withheld. Missing metrics remain unavailable. '
-              'See `team/verified_report.md` and `team/run_status.json` for the original review.', '']
+    if inputs.get('show_provisional_report'):
+        lines.extend(provisional_section(team, status, release_records,
+                                         omit_unresolved=inputs.get('omit_unresolved_placeholders', False)))
+    else:
+        lines += ['', '## Review still required', '',
+                  'Investment thesis and rating withheld. Missing metrics remain unavailable. '
+                  'See `team/verified_report.md` and `team/run_status.json` for the original review.', '']
     return '\n'.join(lines)
+
+
+def dated_business_highlights(release, release_url):
+    document = 'earnings_release_99_1'
+    resolver = PeriodResolver({document:release})
+    entries = []
+    for line, text in enumerate(resolver.lines[document], 1):
+        tokens = [token for token in TOKEN.finditer(text)
+                  if token[0].startswith('$') or token[0].endswith('%')]
+        bindings = [resolver.release_business_highlight(document, line, token) for token in tokens]
+        if bindings and all(bindings):
+            end = bindings[0]['period_end']
+            entries.append(f'- {text.strip().lstrip("• ")} [Exhibit line {line}, quarter ended {end}]({release_url})')
+    return ['', '## Earnings release business highlights', '', *entries, ''] if entries else []
+
+
+def provisional_section(team, status, release_records, *, omit_unresolved=False):
+    advisor_file = team / 'investment_advisor.json'
+    advisor = json.loads(advisor_file.read_text(encoding='utf-8')) if advisor_file.exists() else {}
+    rating, thesis = advisor.get('recommendation'), advisor.get('thesis')
+    lines = ['', '## Provisional investment assessment', '',
+             'The advisor assessment still has open review findings. Use the checked SEC figures above for filing facts.', '']
+    if rating in ('Buy', 'Hold', 'Sell') and isinstance(thesis, str) and thesis.strip():
+        lines.extend([f'**Provisional rating: {rating}**', '', thesis.strip().replace('<!--', '&lt;!--'), ''])
+    else:
+        lines.extend(['Advisor thesis or rating unavailable. The advisor did not produce a complete assessment.', ''])
+    report_path = team / 'verified_report.md'
+    if report_path.exists():
+        report = report_path.read_text(encoding='utf-8')
+        _, heading, body = report.partition('\n# Equity Research Report\n')
+        if heading:
+            draft = body.partition('\n## Investment Recommendation\n')[0].strip()
+            lines.extend(['## Analyst report draft', ''])
+            if omit_unresolved:
+                paragraphs = re.split(r'\n[ \t]*\n', draft)
+                readable = [paragraph for paragraph in paragraphs
+                            if '[unsupported: no provable correction]' not in paragraph]
+                draft = '\n\n'.join(readable)
+                if len(readable) != len(paragraphs):
+                    lines.extend(['Draft passages with unresolved figures are listed in `team/verified_report.md`.', ''])
+            lines.extend([draft, ''])
+    unresolved = status.get('unresolved_numbers')
+    if unresolved is not None:
+        lines.append(f'- Numeric review: {unresolved} of {status.get("number_count", 0)} claims unresolved.')
+    if status.get('advisor', {}).get('manager_clear') is False:
+        lines.append('- Manager review: findings remain open.')
+    missing = [label for key, label in zip(QUARTER_IDS, (
+        'quarterly revenue', 'prior-year quarterly revenue', 'quarterly diluted EPS', 'quarterly revenue growth'
+    )) if release_records.get(key, {}).get('value') is None]
+    if missing:
+        lines.append('- Unavailable from the checked earnings exhibit: ' + ', '.join(missing) + '.')
+    lines.extend(['- The worksheet below lists unavailable valuation and research inputs.', ''])
+    return lines
 
 
 def release_summary(records, release_url):

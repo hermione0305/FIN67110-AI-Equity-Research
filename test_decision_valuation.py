@@ -64,10 +64,16 @@ class DecisionValuationTests(unittest.TestCase):
         ytd = {'label': 'Comparable year to date', 'growth': '.04', 'current_period': '2026-03-31'}
         methods = compute(self.facts, self.rules, self.peers, self.closes, ytd=ytd)
         forecast = methods['pro_forma']['assumptions']['growth_forecast']
-        self.assertEqual(Decimal(forecast['company_trend']), Decimal('.07'))
+        self.assertEqual([row['weight'] for row in forecast['history']], [1, 2])
+        self.assertEqual(forecast, methods['market_comparables']['assumptions']['growth_forecast'])
+        self.assertEqual(Decimal(forecast['company_trend']), Decimal('.06'))
         self.assertEqual(Decimal(forecast['industry']['growth']), Decimal('.10'))
-        self.assertEqual(Decimal(forecast['base']), Decimal('.085'))
+        self.assertEqual(Decimal(forecast['base']), Decimal('.08'))
         self.assertEqual(Decimal(forecast['downside']), Decimal('0'))
+        self.rules['observed_downside'] = True
+        revised = compute(self.facts, self.rules, self.peers, self.closes, ytd=ytd)
+        for row in revised.values():
+            self.assertEqual(Decimal(row['assumptions']['growth_forecast']['downside']), Decimal('.04'))
         methods = compute(self.facts, self.rules, {}, {}, ytd=ytd)
         self.assertIsNone(methods['pro_forma']['assumptions']['growth_forecast']['industry'])
 
@@ -78,7 +84,7 @@ class DecisionValuationTests(unittest.TestCase):
         self.assertEqual(forecast['history'][-1]['current_sales'], '115616000000')
         self.assertEqual(Decimal(forecast['industry']['growth']), Decimal('.01'))
         self.assertEqual(row['assumptions']['forecast_years'], 5)
-        self.assertEqual(Decimal(row['base']).quantize(Decimal('.01')), Decimal('54.74'))
+        self.assertEqual(Decimal(row['base']).quantize(Decimal('.01')), Decimal('54.75'))
         self.assertEqual(Decimal(row['downside']).quantize(Decimal('.01')), Decimal('40.05'))
 
     def test_five_year_pro_forma_and_two_year_peer_valuation(self):

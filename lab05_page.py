@@ -56,7 +56,7 @@ class Jobs:
   status = self.summary(Path(job['folder']))
   if status is None:raise ValueError('Final report did not pass the saved report integrity check')
   try:return path.read_text(encoding='utf-8')
-  except UnicodeDecodeError:return path.read_text()
+  except UnicodeDecodeError:return path.read_text(encoding='cp1252')
  def summary(self,folder):
   manifest=folder/'manifest.json';report=folder/'final_report.md'
   try:
@@ -114,7 +114,7 @@ def prepared_case():
   annual=extract_facts(raw,str(raw['cik']).zfill(10))
   history=[annual_sales_growth(annual,'Latest fiscal year'),*earlier_annual_sales_growth(annual,raw),ytd]
   benchmark=json.loads((folder/'evidence/industry_growth.json').read_text(encoding='utf-8'))
-  forecast=growth_forecast([row for row in history if row],benchmark)
+  forecast=growth_forecast([row for row in history if row],benchmark,observed_downside=rules.get('observed_downside',False))
   pro_forma=guidance_pro_forma(low,high,rules,guide_source,forecast)
  valuations={'pro_forma':pro_forma,
              'market_comparables':{'reason':'The prepared case has no saved peer prices. Run annual research with at least two comparable tickers.'}}
