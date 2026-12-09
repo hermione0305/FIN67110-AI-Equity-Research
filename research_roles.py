@@ -10,8 +10,8 @@ from decimal import Decimal
 from datetime import date
 import json
 import re
-from quote_matching import quote_matches, direct_quote_matches
-from period_binding import quote_token_span
+from quote_matching import quote_matches, direct_quote_matches, has_ellipsis
+from period_binding import quote_token_span, expand_ellipsis_quote, snap_quote_to_sentences
 from quarterly_evidence import quarter_records, QUARTER_IDS
 from repair_context import compact_repair_packet
 
@@ -57,6 +57,13 @@ def analyst_schema(titles):
 
 ADVISOR_SCHEMA = obj({'thesis': STRING, 'recommendation': {'type': 'string', 'enum': ['Buy', 'Hold', 'Sell']},
                       'deciding_metric_id': STRING, 'rationale': STRING})
+MANAGER_REVIEW_RULES = [
+    'Judge each part by the role limits below. Never ask a role for something its limits forbid.',
+    'Research Analyst and Financial Analyst claim text contains no digits. Numbers appear only in cited source records and saved metrics. Never ask for a quantitative impact, a figure or a percentage inside claim prose.',
+    'The Investment Advisor rationale carries no citations and no digits; Python renders the deciding metric and its evidence. Pass the rationale when it begins with Insight:, relates to the chosen deciding metric, and states in words a condition that would change the view. Do not fail it for a missing source, forecast, outlook or analyst projection, and do not ask for one.',
+    'Only filing-supported evidence in the saved sources can ground a claim. Fail a claim that asserts a forecast or cause the sources do not show. Do not ask any role to add outside information.',
+]
+
 REVIEW_SCHEMA = obj({'checks': arr(obj({'part': {'type': 'string', 'enum': PARTS},
                                       'passed': {'type': 'boolean'}, 'issues': arr(STRING)}))})
 CATALOGUE = {RESEARCH: ['business', 'mda', 'release'],
@@ -368,12 +375,26 @@ def part_claims(output, title):
             for claim in part.get('claims', [])]
 
 
+def quote_issue(key, quote):
+    """Repair feedback for a quote that is not a literal piece of its source line."""
+    message = 'A quote is absent from the assigned source line or source record: ' + str(key)
+    if has_ellipsis(quote):
+        return message + '. The quote contains an ellipsis. Quote one contiguous excerpt of record.quote, with no "..." or "\u2026" and no skipped words. One whole sentence is safe.'
+    if str(quote).strip():
+        return message + '. The quote is not an exact contiguous excerpt of record.quote. Do not drop, add or reorder words, even inside a list. Copy one whole sentence of record.quote.'
+    return message
+
+
 def check_claim(claim, sources, allowed, role):
     issues = []
     if not claim.get('text', '').strip() or not claim.get('evidence'):
         issues.append('Every claim needs text and a source quote.')
     if role in (RESEARCH, FINANCIAL) and re.search(r'\d', claim.get('text', '')):
-        issues.append('Put numbers in cited source records/metrics, not model-authored claim prose.')
+        found=list(dict.fromkeys(token.strip('.,;:()"\'') for token in re.findall(r'\S*\d\S*', claim.get('text', ''))))
+        issues.append('Put numbers in cited source records/metrics, not model-authored claim prose. '
+                      'Remove every digit from claim.text; found: '+', '.join(found)+'. '
+                      'Write SEC form names in words: "annual report" for 10-K, '
+                      '"quarterly report" for 10-Q, "earnings release" for 8-K.')
     if role in (RESEARCH, FINANCIAL):
         text = re.sub(r'\b(?:U\.S|e\.g|i\.e|etc|Inc|Co|Mr|Mrs|Dr|vs)\.', '', claim.get('text', '').strip())
         sentence_ends = re.findall(r'[.!?][\"\']?(?:\s+|$)', text)
@@ -387,7 +408,7 @@ def check_claim(claim, sources, allowed, role):
         if (key not in allowed or not source or not quote.strip()
                 or not direct_quote_matches(quote, source.get('quote', ''))
                 or len(quote.strip()) < min(12, len(source.get('quote', '').strip()))):
-            issues.append('A quote is absent from the assigned source line or source record: ' + str(key))
+            issues.append(quote_issue(key, quote))
         elif role == RESEARCH and source['kind'] != 'line':
             issues.append('Research claims must quote a document line.')
         elif source.get('source_class')=='skill-output' and re.search(r'\d',claim.get('text','')) and not direct_quote_matches(claim['text'],source['quote']):
@@ -451,6 +472,18 @@ class StrategyManager:
                                               if key != 'statement_metrics'}}
         else:
             context = self.bundle.context(assignment['context'])
+        if role in (RESEARCH, FINANCIAL) and getattr(self.desk.args, 'check_draft_numbers', False):
+            # Numeric analysis uses the structured, period-bound records.
+            # Keep original evidence unchanged and filter only the model's input.
+            context = {
+                group: [
+                    record for record in records
+                    if record.get('kind') != 'line'
+                    or record.get('source_class') == 'skill-output'
+                    or not any(character.isdecimal() for character in record.get('quote', ''))
+                ]
+                for group, records in context.items()
+            }
         task = assignment['task']
         if feedback:
             task += '\nRevise only these failing parts once. Issues: ' + json.dumps(feedback)
@@ -476,12 +509,44 @@ class StrategyManager:
             expected['format_rules'] = [
                 'Return every requested part exactly once with nonempty supported claims. Never resolve an issue by emptying a section.',
                 'Write one short sentence with one proposition per claim. Put related but distinct facts in separate claims, each with its own exact source evidence.',
-                'Keep claim.text free of numeric literals. Python renders numerical values with their source, unit, period and calculation; numeric source details belong in exact evidence quotes or metric IDs.',
+                'Keep claim.text free of numeric literals. Python renders numerical values with their source, unit, period and calculation; numeric source details belong in exact evidence quotes or metric IDs. This includes SEC form names: write "annual report", "quarterly report" or "earnings release", not 10-K, 10-Q or 8-K.',
                 'Copy the shortest contiguous excerpt of the assigned record.quote that supports the claim. Keep each fact’s description, period and units. For qualitative claims select excerpts without unrelated financial values, product versions or statutory identifiers.',
-                'A source ID is not a quotation. Each evidence object needs both source_id and the literal quote.',
+                'Pair each source_id with the literal quote from that same record. Use distinct evidence objects for separate records.',
+                'State a quarter or other time window only when the cited excerpt or its saved period evidence establishes that window. A filing date alone does not establish the period of prose in a filing.',
                 'Direct quotes must be exact contiguous source excerpts, with no inserted ellipses. Quote the full source sentence when values are paired by year; retain all paired years and values and the governing unit evidence.',
+                'Never write "..." or "\u2026" in a quote. Never skip or change words, even without an ellipsis. To use two parts of a line, quote the whole contiguous text between them, or make two claims with one excerpt each.',
                 'Preserve valid claims and fix only the identified defects; do not discard the analysis.']
+            if role == RESEARCH:
+                expected['format_rules'].append(
+                    'In every assigned section, include a separate claim beginning with Insight: '
+                    'and cite the evidence for it. Connect a specific filing-supported driver '
+                    'to an observable business consequence. State which reported metric would '
+                    'show that consequence, without inventing a value or a period. Use the '
+                    'exact source_id and a contiguous excerpt from the same record. If a '
+                    'requested claim lacks a matching quote, replace it with a supported claim. '
+                    'Return empty metric_ids and calculation_ids. Use a short literal '
+                    'excerpt from the assigned evidence record. For qualitative claims, '
+                    'choose an excerpt without unrelated KPI amounts or footnote markers.'
+                )
             if role == FINANCIAL:
+                expected['format_rules'].append(
+                    'In Valuation Insights, include a cited claim beginning with Insight: '
+                    'that names a filing-supported driver, connects it to an observed '
+                    'result or a clearly labeled possible consequence, and names a '
+                    'specific future filing metric and direction that would change '
+                    'the view. Cite the exact source for the driver and the saved '
+                    'metric for any observed result. Do not infer causation from '
+                    'growth alone. Keep claim text free of digits. '
+                    'Name the reported metric (for example revenue growth, operating '
+                    'margin, or research and development expense relative to revenue) '
+                    'and a direction (rises, falls, speeds up, slows down). A phrase '
+                    'such as "continued investment" or "future quarters" is not a '
+                    'metric. Describe the expected effect in words; the Desk renders '
+                    'any value. Use this shape: "Insight: <driver from the cited text> '
+                    'may <effect on a cited saved metric>; if <named reported metric> '
+                    '<direction> in the next filing, the view would <strengthen or '
+                    'weaken>."'
+                )
                 expected['format_rules'].extend([
                     'claim.text must contain NO digits, including dates, years, amounts, percentages, or numbered labels. Put them only in evidence.quote and selected metric_ids.',
                     ('Explain quarter and separately labeled year-to-date performance, peers and definitions in words; no annualization. Python renders all numerical metrics and arithmetic.' if getattr(self.desk.args,'mode','annual')=='quarterly' else 'Explain annual performance, quarter, peers and definitions in words; Python renders all numerical metrics and arithmetic.'),
@@ -505,6 +570,10 @@ class StrategyManager:
     def analyst(self, role, titles=None, feedback=None):
         titles = titles or [part for part in PARTS if OWNERS[part] == role]
         schema = ADVISOR_SCHEMA if role == ADVISOR else analyst_schema(titles)
+        if role == RESEARCH:
+            schema['properties']['metric_ids']['maxItems'] = 0
+            claim = schema['properties']['parts']['items']['properties']['claims']['items']
+            claim['properties']['calculation_ids']['maxItems'] = 0
         output = self.calls.call(role, self.packet(role, titles, feedback), schema,
                                  calculator=self.bundle.calculator if role == FINANCIAL else None)
         if role in (RESEARCH, FINANCIAL):
@@ -519,10 +588,24 @@ class StrategyManager:
                         if key not in allowed or not quote.strip() or not original or direct_quote_matches(quote, original):
                             continue
                         span = quote_token_span(original, quote, 0, len(quote))
-                        literal = original[slice(*span)] if span else quote
+                        reason = None
+                        if span:
+                            literal = original[slice(*span)]
+                        else:
+                            # An ellipsis, or a few dropped words, can still be traced to saved text.
+                            # Python rebuilds literal text, and refuses it if it would add a number.
+                            literal = expand_ellipsis_quote(original, quote)
+                            reason = 'ellipsis_expanded_to_contiguous_source_text'
+                            if not literal:
+                                literal = snap_quote_to_sentences(original, quote)
+                                reason = 'quote_snapped_to_source_sentences'
+                            literal = literal or quote
                         if direct_quote_matches(literal, original):
                             citation['quote'] = literal
-                            restorations.append({'source_id': key, 'submitted_quote': quote, 'saved_literal': literal})
+                            restoration = {'source_id': key, 'submitted_quote': quote, 'saved_literal': literal}
+                            if reason and literal != quote:
+                                restoration['reason'] = reason
+                            restorations.append(restoration)
                         elif record.get('kind') == 'line' and len(quote.strip()) >= 24:
                             matches = [
                                 candidate for candidate, row in self.bundle.sources.items()
@@ -627,7 +710,8 @@ class StrategyManager:
         response = self.calls.call(MANAGER, {'task': 'Final review after one revision pass.' if final else
                      'Check all five parts; return each failing part to its owning role once.',
                      'context': {'role_outputs': self.outputs, 'code_validation': code_issues, 'part_owners': OWNERS},
-                     'expected_output': {'checks': PARTS, 'requirement': 'One check per part; do not override code errors.'}}, REVIEW_SCHEMA)
+                     'expected_output': {'checks': PARTS, 'requirement': 'One check per part; do not override code errors.',
+                                         'review_rules': MANAGER_REVIEW_RULES}}, REVIEW_SCHEMA)
         checks = response.get('checks', [])
         findings = {part: list(messages) for part, messages in code_issues.items()}
         for part in PARTS:

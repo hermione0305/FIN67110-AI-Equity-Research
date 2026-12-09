@@ -40,7 +40,7 @@ def date_value(text):
     raise ValueError('Unrecognized explicit quarter date.')
 
 
-def quarter_records(text, matches, accession, currency='USD'):
+def quarter_records(text, matches, accession, currency='USD', *, consolidated_rows=True):
     records={key:{'source_id':key,'kind':'missing','value':None,
                   'quote':'Quarter evidence unavailable.'} for key in QUARTER_IDS}
     lines=text.splitlines()
@@ -110,7 +110,7 @@ def quarter_records(text, matches, accession, currency='USD'):
             rows=[values(lines[i]) for i in components[1:]]
             if any(len(row)!=len(dates) for row in rows) or [sum(col) for col in zip(*rows)]!=amounts:
                 raise ValueError('Unlabeled revenue subtotal does not equal its labeled components.')
-        elif not any(values(lines[i])==amounts or values(lines[i])[:2]==amounts[first:first+2] for i in anchors):
+        elif not (consolidated_rows and re.match(r'^\s*Revenues?\s*\|', lines[revenue_line], re.I)) and not any(values(lines[i])==amounts or values(lines[i])[:2]==amounts[first:first+2] for i in anchors):
             raise ValueError('Consolidated quarter revenue does not reconcile to saved Step 6 total-revenue evidence.')
         headers=[location(i) for i in (statement,unit_line,duration_line,date_line)]
         def record(key,value,index,period,measurement):
@@ -135,11 +135,28 @@ def quarter_records(text, matches, accession, currency='USD'):
                 'arithmetic':calculation,'inputs':[deepcopy(a),deepcopy(b)],'period_end':current.isoformat()}
         else: records[QUARTER_IDS[3]]['quote']='Quarter growth unavailable: prior-quarter revenue must be positive.'
         eps_anchors=[original_anchor(e) for e in matches.get('diluted_eps',[])]
-        if not eps_anchors: raise ValueError('No saved Step 6 diluted-EPS evidence.')
+        if not eps_anchors and not consolidated_rows: raise ValueError('No saved Step 6 diluted-EPS evidence.')
         eps_candidates=[]
         per_share_rows={}
         for i in range(revenue_line+1,stop):
-            if re.match(r'^\s*Diluted earnings\s*\|',lines[i],re.I) and i>=statement+2:
+            if consolidated_rows and re.match(
+                r'^\s*Net (?:income|loss) per share attributable to .+?'
+                r'(?:—|–|-|:)\s*basic and diluted\s*\|', lines[i], re.I
+            ):
+                eps_candidates.append(i)
+                per_share_rows[i]=[i]
+            elif consolidated_rows and re.match(
+                r'^\s*Net (?:income|loss|earnings) per (?:common )?share\s*(?:—|–|-|:)\s*diluted\s*\|', lines[i], re.I
+            ) and len(values(lines[i]))==len(dates):
+                # Labeled GAAP row of the consolidated statement itself. A
+                # non-GAAP row ("... after non-GAAP tax adjustments - diluted")
+                # has other words between "share" and "diluted" and is not matched.
+                basic=[j for j in range(max(statement,i-3),i) if re.match(
+                    r'^\s*Net (?:income|loss|earnings) per (?:common )?share\s*(?:—|–|-|:)\s*basic\s*\|',lines[j],re.I)
+                    and len(values(lines[j]))==len(dates)]
+                eps_candidates.append(i)
+                per_share_rows[i]=[*basic,i]
+            elif re.match(r'^\s*Diluted earnings\s*\|',lines[i],re.I) and i>=statement+2:
                 if re.fullmatch(r'Per share\s*:\s*[|\s]*',lines[i-2],re.I) and re.match(r'^Basic earnings\s*\|',lines[i-1],re.I) and len(values(lines[i-1]))==len(dates):
                     eps_candidates.append(i)
                     per_share_rows[i]=[i-2,i-1]
