@@ -1,0 +1,16 @@
+{
+  "status": "completed_with_limitations",
+  "order": [
+    "Inputs",
+    "Registry",
+    "Skill",
+    "Team",
+    "Worksheet",
+    "Final"
+  ],
+  "ticker": "KR",
+  "client_view": "withheld",
+  "decision_blockers": {
+    "depreciation": "No allowlisted depreciation fact with the same accession and exact annual period."
+  }
+}
