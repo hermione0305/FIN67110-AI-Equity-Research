@@ -1,0 +1,111 @@
+{
+  "batch": 2,
+  "number_ids": [
+    "N00013",
+    "N00014",
+    "N00015",
+    "N00016",
+    "N00017",
+    "N00018",
+    "N00019",
+    "N00020",
+    "N00021",
+    "N00022",
+    "N00023",
+    "N00024"
+  ],
+  "completed": true,
+  "error": null,
+  "split_into_smaller_batches": false,
+  "cached_from": null,
+  "attempts": 1,
+  "bounded_single_claim_retry_used": false,
+  "response": {
+    "checks": [
+      {
+        "id": "N00013",
+        "status": "correct",
+        "reason": "Operating income YTD prior matches XBRL fact 6,445,000,000 USD and filing line L147 (6,445) million.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00014",
+        "status": "correct",
+        "reason": "Net income current quarter matches XBRL fact 1,827,000,000 USD and filing line L155 (1,827) million.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00015",
+        "status": "correct",
+        "reason": "Net income prior‑year quarter matches XBRL fact 1,772,000,000 USD and filing line L155 (1,772) million.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00016",
+        "status": "correct",
+        "reason": "Net income YTD current matches XBRL fact 5,428,000,000 USD and filing line L155 (5,428) million.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00017",
+        "status": "correct",
+        "reason": "Net income YTD prior matches XBRL fact 5,274,000,000 USD and filing line L155 (5,274) million.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00018",
+        "status": "correct",
+        "reason": "Diluted EPS current quarter matches XBRL fact 4.62 USD/shares and filing line L158 (4.62).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00019",
+        "status": "correct",
+        "reason": "Diluted EPS prior‑year quarter matches XBRL fact 4.18 USD/shares and filing line L158 (4.18).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00020",
+        "status": "correct",
+        "reason": "Diluted EPS YTD current matches XBRL fact 13.47 USD/shares and filing line L158 (13.47).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00021",
+        "status": "correct",
+        "reason": "Diluted EPS YTD prior matches XBRL fact 12.26 USD/shares and filing line L158 (12.26).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00022",
+        "status": "correct",
+        "reason": "Equity as of 2026‑08‑28 matches XBRL fact 11,764,000,000 USD and filing line L204 (11,764) million.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00023",
+        "status": "correct",
+        "reason": "Equity as of 2025‑08‑29 matches XBRL fact 11,770,000,000 USD and filing line L217 (11,770) million.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00024",
+        "status": "correct",
+        "reason": "Equity as of 2026‑08‑28 duplicate of N00022; matches same XBRL fact and filing line.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  }
+}

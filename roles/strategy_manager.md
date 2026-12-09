@@ -24,3 +24,7 @@ Insight connects a filing-supported driver to a consequence and makes clear
 what evidence would change the view. For the Advisor, trace the insight through
 the approved metric and both analysts' evidence. Verify period, units, and
 causal wording. A missing quantified effect stays unavailable.
+
+Write repair feedback as an evidence request. Refer to the missing source,
+period or approved metric. Do not suggest an example numeric threshold or
+an example financial conclusion for the analyst to copy.

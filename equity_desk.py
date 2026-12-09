@@ -35,7 +35,7 @@ CONCEPTS = {
     'current_debt': ('USD', False, ['LongTermDebtCurrent',
                                   'ShortTermBorrowings']),
     'operating_cash_flow': ('USD', True, ['NetCashProvidedByUsedInOperatingActivities']),
-    'capex': ('USD', True, ['PaymentsToAcquirePropertyPlantAndEquipment']),
+    'capex': ('USD', True, ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets']),
 }
 
 
@@ -166,7 +166,8 @@ def has_item_202(text):
 def select_filings(client, cik, rows, mode='annual'):
     selected = {}
     # Primary annual and quarterly reports, not amendments.
-    for form in (('10-Q',) if mode=='quarterly' else ('10-K', '10-Q', '8-K')):
+    forms = ('10-Q', '8-K') if mode == 'quarterly' else ('10-K', '10-Q', '8-K')
+    for form in forms:
         for row in rows:
             if row['form'] != form:
                 continue
@@ -186,7 +187,7 @@ def select_filings(client, cik, rows, mode='annual'):
             selected[form] = {**row, 'index_url': index_url, 'primary_url': primary_url,
                               'accepted': accepted, 'release_url': release}
             break
-        if form not in selected:
+        if form not in selected and not (mode == 'quarterly' and form == '8-K'):
             raise ValueError(f'No {form}' + (' reporting Item 2.02' if form == '8-K' else '') + ' was found.')
     return selected
 
@@ -354,6 +355,8 @@ def release_lines(text):
     for i, line in enumerate(lines):
         before = ' '.join(lines[max(0, i-20):i])
         nearby = ' '.join(lines[max(0, i-3):i+5])
+        in_income_statement=any(re.search(r'consolidated\s+statements?\s+of\s+(?:income|operations|earnings)',prior,re.I)
+                                for prior in lines[max(0,i-100):i])
         revenue = re.search(r'\b(total\s+(net\s+)?(revenue|sales)|net\s+(revenue|sales)|revenues?)\b', line, re.I)
         eps = re.search(r'dilut', line, re.I) and re.search(r'(earnings|income|loss|EPS|per.share)', nearby, re.I)
         for key, matched in [('revenue', revenue), ('diluted_eps', eps)]:
@@ -364,7 +367,11 @@ def release_lines(text):
                 score += 10
             if re.search(r'\b(total|consolidated)\b', line, re.I):
                 score += 20
+            if in_income_statement:
+                score += 80
             if key == 'diluted_eps':
+                if in_income_statement and re.search(r'diluted\s+(?:net\s+)?(?:income|earnings)\s+per\s+share',line,re.I):
+                    score += 60
                 # A consolidated EPS table may put "TOTAL" below "Assuming dilution".
                 if re.search(r'\bTOTAL\b', ' '.join(lines[i:i+5]), re.I):
                     score += 25
@@ -458,6 +465,11 @@ class Desk:
     def release(self):
         if self._release is None:
             if getattr(self.args,'mode','annual')=='quarterly':
+                earnings=self.selections().get('8-K', {})
+                if earnings.get('release_url'):
+                    path=self.folder()/'earnings_release_99_1.txt'
+                    self._release=path.read_text() if path.exists() else self.download('earnings_release_99_1',earnings['release_url'])
+                    return self._release
                 path=self.folder()/'10-Q.txt'
                 self._release=path.read_text() if path.exists() else self.download('10-Q',self.selections()['10-Q']['primary_url'])
                 return self._release
@@ -498,12 +510,16 @@ class Desk:
 
     def step6(self):
         matches = release_lines(self.release())
-        print(('Selected 10-Q' if getattr(self.args,'mode','annual')=='quarterly' else 'Quarter')+' revenue and diluted-EPS source lines, selected by rules, with adjacent context.')
+        quarterly_release=(getattr(self.args,'mode','annual')=='quarterly'
+                           and bool(self.selections().get('8-K',{}).get('release_url')))
+        label='Latest earnings release' if quarterly_release else 'Selected 10-Q' if getattr(self.args,'mode','annual')=='quarterly' else 'Quarter'
+        print(label+' revenue and diluted-EPS source lines, selected by rules, with adjacent context.')
         print('Check the displayed period columns and GAAP/non-GAAP labels; no values are inferred.')
         for key, entries in matches.items():
             print(f'{key}:')
             if not entries:
-                print('  No matching line found. Review '+('10-Q.txt' if getattr(self.args,'mode','annual')=='quarterly' else 'earnings_release_99_1.txt')+'; no value was inferred.')
+                source_name='earnings_release_99_1.txt' if quarterly_release or getattr(self.args,'mode','annual')!='quarterly' else '10-Q.txt'
+                print('  No matching line found. Review '+source_name+'; no value was inferred.')
             for entry in entries:
                 for label in entry['period_labels']:
                     print(f'    Period label: {label}')
@@ -542,7 +558,7 @@ class Desk:
 
 STEPS = ['Resolve ticker to CIK', 'List and select filings; read Accepted times',
          'Download documents and convert to plain text', 'Annual company facts with prior year',
-         'Financial calculator', 'Quarter revenue and diluted EPS from release',
+         'Financial calculator', 'Latest reported-quarter revenue and diluted EPS',
          'Peer facts and operating margins']
 
 

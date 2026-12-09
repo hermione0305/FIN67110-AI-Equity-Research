@@ -1,0 +1,47 @@
+{
+  "id": "chatcmpl-a12e241c70da6e01",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"checks\": [\n    {\n      \"issues\": [],\n      \"part\": \"Overview\",\n      \"passed\": true\n    },\n    {\n      \"issues\": [],\n      \"part\": \"Market Positioning and Growth Outlook\",\n      \"passed\": true\n    },\n    {\n      \"issues\": [],\n      \"part\": \"Valuation Insights\",\n      \"passed\": true\n    },\n    {\n      \"issues\": [],\n      \"part\": \"Future Developments and Strategic Recommendations\",\n      \"passed\": true\n    },\n    {\n      \"issues\": [],\n      \"part\": \"Investment Recommendation\",\n      \"passed\": true\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "reasoning_content": "We need to output JSON with checks for each required part (5 parts). For each, indicate presence, consistency, grounded, etc. Also assign failures to owning role with repair instructions as evidence requests. Must not override code validation issues (code_validation empty). So just evaluate.\n\nParts:\n\nOverview (Research Analyst): Has Insight present: Yes, Insight line. Need check if grounded: It cites source L834 about AI expansion. Insight says AI expansion intended to boost, impact testable through ARR growth; decline would challenge. That's appropriate, driver = AI expansion, consequence = revenue, evidence supports AI focus. Accept.\n\nCheck for missing digit in claim text? Claim text without digits is okay. Insight contains no digits, okay.\n\nThus pass.\n\nMarket Positioning and Growth Outlook (Research Analyst): Contains Insight about AI-enhanced features impact on ARR trends. Cites L849. Grounded, okay. Pass.\n\nFuture Developments and Strategic Recommendations (Research Analyst): Contains Insight about R&D spending effect on subscription growth, citing L984. Grounded, okay. Pass.\n\nValuation Insights (Financial Analyst): Must have grounded Insight. There's Insight claim: \"Revenue growth may lift operating margin; if operating margin rises in the next filing, the view would strengthen.\" It cites ratio:quarter_revenue_growth_pct and operating_margin_pct. The Insight uses driver revenue growth and consequence operating margin. Both supported. Digits not in claim text (none). Good. Pass.\n\nInvestment Recommendation (Advisor): Rationale starts with \"Insight: if operating margin were to fall below its current robust level, indicating weaker subscription growth or AI rollout issues, the recommendation would shift.\" It references operating margin (deciding metric). Uses driver (AI rollout issues) from Research Analyst? Yes Research has AI expansion insight. It's consistent. No digits. Pass.\n\nThus all checks pass, no failures.\n\nWe need JSON with checks list and maybe status per part. Expected_output schema: checks array of strings? The example expects list of part names? It says \"checks\":[\"Overview\",\"Market Positioning and Growth Outlook\",\"Valuation Insights\",\"Future Developments and Strategic Recommendations\",\"Investment Recommendation\"] and requirement.\n\nWe must include results? Probably each check entry could be object with part and status. But spec: \"Return one presence/consistency check for each required part.\" Might be simple list of part names indicating passed? Could include \"pass\". Safer to output object with each part and result.\n\nLet's output:\n\n{\n \"checks\": [\n   {\"part\":\"Overview\",\"status\":\"pass\"},\n   {\"part\":\"Market Positioning and Growth Outlook\",\"status\":\"pass\"},\n   {\"part\":\"Valuation Insights\",\"status\":\"pass\"},\n   {\"part\":\"Future Developments and Strategic Recommendations\",\"status\":\"pass\"},\n   {\"part\":\"Investment Recommendation\",\"status\":\"pass\"}\n ]\n}\n\nNo failures, so no repair instructions. Ensure JSON only.",
+        "provider_specific_fields": {
+          "refusal": null,
+          "reasoning": "We need to output JSON with checks for each required part (5 parts). For each, indicate presence, consistency, grounded, etc. Also assign failures to owning role with repair instructions as evidence requests. Must not override code validation issues (code_validation empty). So just evaluate.\n\nParts:\n\nOverview (Research Analyst): Has Insight present: Yes, Insight line. Need check if grounded: It cites source L834 about AI expansion. Insight says AI expansion intended to boost, impact testable through ARR growth; decline would challenge. That's appropriate, driver = AI expansion, consequence = revenue, evidence supports AI focus. Accept.\n\nCheck for missing digit in claim text? Claim text without digits is okay. Insight contains no digits, okay.\n\nThus pass.\n\nMarket Positioning and Growth Outlook (Research Analyst): Contains Insight about AI-enhanced features impact on ARR trends. Cites L849. Grounded, okay. Pass.\n\nFuture Developments and Strategic Recommendations (Research Analyst): Contains Insight about R&D spending effect on subscription growth, citing L984. Grounded, okay. Pass.\n\nValuation Insights (Financial Analyst): Must have grounded Insight. There's Insight claim: \"Revenue growth may lift operating margin; if operating margin rises in the next filing, the view would strengthen.\" It cites ratio:quarter_revenue_growth_pct and operating_margin_pct. The Insight uses driver revenue growth and consequence operating margin. Both supported. Digits not in claim text (none). Good. Pass.\n\nInvestment Recommendation (Advisor): Rationale starts with \"Insight: if operating margin were to fall below its current robust level, indicating weaker subscription growth or AI rollout issues, the recommendation would shift.\" It references operating margin (deciding metric). Uses driver (AI rollout issues) from Research Analyst? Yes Research has AI expansion insight. It's consistent. No digits. Pass.\n\nThus all checks pass, no failures.\n\nWe need JSON with checks list and maybe status per part. Expected_output schema: checks array of strings? The example expects list of part names? It says \"checks\":[\"Overview\",\"Market Positioning and Growth Outlook\",\"Valuation Insights\",\"Future Developments and Strategic Recommendations\",\"Investment Recommendation\"] and requirement.\n\nWe must include results? Probably each check entry could be object with part and status. But spec: \"Return one presence/consistency check for each required part.\" Might be simple list of part names indicating passed? Could include \"pass\". Safer to output object with each part and result.\n\nLet's output:\n\n{\n \"checks\": [\n   {\"part\":\"Overview\",\"status\":\"pass\"},\n   {\"part\":\"Market Positioning and Growth Outlook\",\"status\":\"pass\"},\n   {\"part\":\"Valuation Insights\",\"status\":\"pass\"},\n   {\"part\":\"Future Developments and Strategic Recommendations\",\"status\":\"pass\"},\n   {\"part\":\"Investment Recommendation\",\"status\":\"pass\"}\n ]\n}\n\nNo failures, so no repair instructions. Ensure JSON only."
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "stop_reason": null,
+        "routed_experts": null
+      }
+    }
+  ],
+  "created": 1796854792,
+  "model": "gpt-oss:120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.30.0-d47cbb96",
+  "usage": {
+    "completion_tokens": 725,
+    "prompt_tokens": 19461,
+    "total_tokens": 20186,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": null
+  }
+}

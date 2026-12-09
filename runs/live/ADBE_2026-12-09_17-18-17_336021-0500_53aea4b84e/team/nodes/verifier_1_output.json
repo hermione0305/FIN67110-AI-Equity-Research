@@ -1,0 +1,91 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00001",
+        "status": "correct",
+        "reason": "Source earnings_release_99_1:L103 reports Total revenue 6,866 (USD millions) for period ending 2026‑11‑27, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00002",
+        "status": "correct",
+        "reason": "Source earnings_release_99_1:L103 reports prior‑year quarter Total revenue 6,194 (USD millions) for period ending 2025‑11‑28, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00003",
+        "status": "correct",
+        "reason": "Source earnings_release_99_1:L134 shows Diluted net income per share $4.80 for period ending 2026‑11‑27, matching the claim of 4.8 USD/share.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00004",
+        "status": "correct",
+        "reason": "Ratio uses inputs a=6,866 (2026‑11‑27) and b=6,194 (2025‑11‑28) as documented; calculation (a/b‑1)*100 yields 10.849209 %, matching the displayed value and definition of quarter revenue growth.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00005",
+        "status": "correct",
+        "reason": "Operating income 2,354,000,000 and revenue 6,760,000,000 for the same quarter (2026‑05‑30 to 2026‑08‑28) are given in the facts; the ratio equals 34.822485 %, which aligns with the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00006",
+        "status": "correct",
+        "reason": "Fact current period revenue = 6,760,000,000 USD (us‑gaap:Revenues) for 2026‑05‑30 to 2026‑08‑28, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00007",
+        "status": "correct",
+        "reason": "Fact prior period revenue = 5,988,000,000 USD (us‑gaap:Revenues) for 2025‑05‑31 to 2025‑08‑29, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00008",
+        "status": "correct",
+        "reason": "Fact year‑to‑date current revenue = 19,776,000,000 USD covering 2025‑11‑29 to 2026‑08‑28, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00009",
+        "status": "correct",
+        "reason": "Fact year‑to‑date prior revenue = 17,575,000,000 USD covering 2024‑11‑30 to 2025‑08‑29, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00010",
+        "status": "correct",
+        "reason": "Fact current quarter operating income = 2,354,000,000 USD (us‑gaap:OperatingIncomeLoss) for 2026‑05‑30 to 2026‑08‑28, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00011",
+        "status": "correct",
+        "reason": "Fact prior quarter operating income = 2,173,000,000 USD for 2025‑05‑31 to 2025‑08‑29, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00012",
+        "status": "correct",
+        "reason": "Fact year‑to‑date current operating income = 7,010,000,000 USD for 2025‑11‑29 to 2026‑08‑28, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-aecc1a8ce84ac363"
+}

@@ -95,10 +95,20 @@ checksums in the run's `sec_cache/`. The team reviews its draft before the
 worksheet starts. `Run status: completed` means the full report and worksheet
 are in `final_report.md`. When the team draft still needs review but the SEC
 facts can be reproduced, `completed_with_limitations` writes a financial
-summary and worksheet to `final_report.md`. That summary withholds the
-investment thesis and rating. The original draft and all verification marks
-remain in `team/`. Use `--mode quarterly` to analyze the latest original `10-Q`.
+summary and worksheet to `final_report.md`. It labels any generated view as
+provisional and states that the client recommendation is withheld. The original
+draft and all verification marks remain in `team/`. `status.json` separates
+`research_report_status` from `client_recommendation_status`, lists worksheet
+blockers, and keeps `client_view: withheld` until a person reviews and signs off.
+Use `--mode quarterly` to use the latest original `10-Q` for XBRL
+facts. If a newer Item 2.02 `8-K` earnings release exists, the desk also reads
+its Exhibit 99.1 in a separate reported-quarter lane. It keeps release figures
+separate from the 10-Q XBRL facts and does not substitute older 10-Q values for
+the latest release when the release cannot be parsed.
 Pass `--env-file PATH` to use an existing private configuration file.
+
+For class, use the [presentation rehearsal and pass gate](WEEK_7/FINAL_PRESENTATION.md).
+Run `python -B demo_review.py RUN_FOLDER` to inspect the saved report checks and valuation blockers before presenting a client view.
 
 ### Local SEC inputs
 
@@ -218,6 +228,13 @@ an argument array, and displays the final report when the command completes.
 research. Use `--output runs/practice` to inspect practice runs. No keys are
 sent to the browser. This is a local page; no existing hosted Lab 05 source was
 available in the repository or connected Sites account.
+
+From an open report, choose **Print / Save as PDF** for a print-ready decision
+snapshot and report. In the browser print dialog, select **Save as PDF**. The
+export includes the report status, recommendation, threshold scenario, saved
+price receipt (when available), valuation assumptions, and decision blockers.
+Edited prices and valuations are labeled as scenarios; they cannot establish a
+client action or change the saved recommendation.
 
 Run the integrated offline tests:
 

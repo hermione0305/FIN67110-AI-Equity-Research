@@ -33,7 +33,12 @@ def extract_quarterly_facts(raw,cik,filing,html):
     # A 60–120-day duration is classified as a quarter only when the actual
     # filing explicitly labels a three-month or 12–14-week reporting column.
     text=BeautifulSoup(html,'html.parser').get_text(' ',strip=True)
-    explicit=bool(re.search(r'\b(?:three\s+months|(?:twelve|thirteen|fourteen|12|13|14)\s+weeks)\s+ended\b',text,re.I))
+    explicit = bool(re.search(
+        r'\b(?:three\s+months|(?:twelve|thirteen|fourteen|12|13|14)\s+weeks)\s+ended\b'
+        r'|\b(?:twelve|thirteen|fourteen|12|13|14)\s+and\s+'
+        r'(?:2[4-9]|3[0-9]|4[01])[-\s]+week\s+periods\s+(?:then\s+)?ended\b',
+        text, re.I,
+    ))
     def days(pair):return (date.fromisoformat(pair[1])-date.fromisoformat(pair[0])).days+1
     # Revenue/EPS/operating/net-income contexts establish periods, not every
     # historical contract date in the XBRL header. No unknown tags are guessed.
@@ -101,15 +106,15 @@ def quarter_sections(text):
 
 
 def populate_bundle(bundle,desk):
-    """Use the real 10-Q lines and strict quarter/YTD fact records as role inputs."""
+    """Keep selected 10-Q facts and the newest earnings release in separate lanes."""
     import json
-    from equity_desk import CONCEPTS,save_json
+    from equity_desk import CONCEPTS,save_json,release_lines
     from research_roles import line_record,fact_record,ratio_record,RATIO_INPUTS
     from quarterly_evidence import QUARTER_IDS
     folder=desk.folder();facts=desk.facts();filing=desk.selections()['10-Q'];acc=filing['accessionNumber']
     text=(folder/'10-Q.txt').read_text();lines=text.splitlines();business,mda=quarter_sections(text)
     bundle.add('facts',{'source_id':'identity:subject','kind':'identity','quote':'Subject: '+desk.company()['title']+'; ticker='+desk.args.ticker+'; mode=quarterly; selected filing='+acc})
-    for group,indexes in [('business',business),('mda',mda),('release',business)]:
+    for group,indexes in [('business',business),('mda',mda)]:
         for i in indexes:bundle.add(group,line_record('10-Q',lines,i,acc,filing['reportDate']))
         if not indexes:
             bundle.add(group,{'source_id':'missing:'+group,'kind':'missing','value':None,'quote':'Required '+group+' section is not identifiable in the selected 10-Q; unavailable.'})
@@ -123,12 +128,49 @@ def populate_bundle(bundle,desk):
         if result['value'] is None:record['quote']=name+': '+result['arithmetic']
         bundle.add('ratios',record);bundle.required_metrics.append(record['source_id'])
     quarter={}
-    for key,name,period in [(QUARTER_IDS[0],'revenue','current'),(QUARTER_IDS[1],'revenue','prior'),(QUARTER_IDS[2],'diluted_eps','current')]:
-        record=fact_record('subject',name,period,facts['concepts'][name][period]);record['source_id']=key
-        bundle.add('quarter',record);bundle.required_metrics.append(key);quarter[key]=record
-    growth=ratio_record('subject','quarter_revenue_growth_pct',calculations['revenue_growth_pct'],bundle.sources,
-                        [QUARTER_IDS[0],QUARTER_IDS[1]],facts['current_period']['end'])
-    bundle.add('quarter',growth);bundle.required_metrics.append(growth['source_id']);quarter[growth['source_id']]=growth
+    earnings=desk.selections().get('8-K',{})
+    if earnings.get('release_url'):
+        release=desk.release();release_rows=release.splitlines()
+        matches=release_lines(release)
+        release_indices=set()
+        for entries in matches.values():
+            for entry in entries:
+                release_indices.add(int(entry['line'])-1)
+                for label in entry.get('period_labels',[]):
+                    release_indices.update(i for i,line in enumerate(release_rows) if line==label)
+        for i in sorted(release_indices):
+            bundle.add('release',line_record('earnings_release_99_1',release_rows,i,
+                                             earnings['accessionNumber'],earnings.get('reportDate')))
+        from quarterly_evidence import quarter_records
+        currency=(facts['concepts']['revenue'].get('current') or {}).get('unit')
+        quarter=quarter_records(release,matches,earnings['accessionNumber'],currency)
+        for record in quarter.values():
+            bundle.add('quarter',record)
+        latest=quarter.get(QUARTER_IDS[0],{})
+        prior=quarter.get(QUARTER_IDS[1],{})
+        eps=quarter.get(QUARTER_IDS[2],{})
+        if all(row.get('value') is not None for row in (latest,prior,eps)):
+            bundle.release_period={'status':'resolved','basis':'Latest-quarter period parsed from the SEC-filed Item 2.02 Exhibit 99.1; 10-Q XBRL remains a separate earlier-period lane.',
+                'form':'8-K Exhibit 99.1','accession':earnings['accessionNumber'],
+                'accepted_at':earnings.get('accepted'),'report_date':earnings.get('reportDate'),
+                'period_end':latest.get('period_end'),'duration':latest.get('duration'),
+                'current_revenue_id':QUARTER_IDS[0],'prior_comparable_revenue_id':QUARTER_IDS[1],
+                'quarter_growth_id':QUARTER_IDS[3],'gaap_diluted_eps_id':QUARTER_IDS[2]}
+        else:
+            bundle.release_period={'status':'unavailable','reason':'The selected latest earnings release did not establish comparable quarterly revenue and GAAP diluted EPS; no 10-Q substitution is allowed.'}
+    else:
+        for key,name,period in [(QUARTER_IDS[0],'revenue','current'),(QUARTER_IDS[1],'revenue','prior'),(QUARTER_IDS[2],'diluted_eps','current')]:
+            record=fact_record('subject',name,period,facts['concepts'][name][period]);record['source_id']=key
+            bundle.add('quarter',record);quarter[key]=record
+        growth=ratio_record('subject','quarter_revenue_growth_pct',calculations['revenue_growth_pct'],bundle.sources,
+                            [QUARTER_IDS[0],QUARTER_IDS[1]],facts['current_period']['end'])
+        bundle.add('quarter',growth);quarter[growth['source_id']]=growth
+        bundle.add('release',{'source_id':'missing:release','kind':'missing','value':None,
+            'quote':'No selected latest Item 2.02 earnings release was available; the 10-Q data remain labeled by their own period.'})
+    bundle.required_quarter_metrics=list(QUARTER_IDS)
+    bundle.required_metrics.extend(key for key in QUARTER_IDS if key in quarter)
+    bundle.required_metrics.append(QUARTER_IDS[3])
+    save_json(folder/'quarterly_facts.json',quarter)
     bundle.required_quarter_metrics=list(QUARTER_IDS);save_json(folder/'quarterly_facts.json',quarter)
     bundle.additional_documents=[]
     peers_path=folder/'peers.json'

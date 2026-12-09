@@ -1,0 +1,6 @@
+{
+  "step": 5,
+  "name": "Financial calculator",
+  "error": null,
+  "stdout": "  revenue_growth_pct: (6,760,000,000 / 5,988,000,000 - 1) * 100 = 12.892452\n  operating_margin_pct: 2,354,000,000 / 6,760,000,000 * 100 = 34.822485\n  return_on_average_equity_pct: unavailable: comparable prior-year equity is not beginning-of-quarter equity; no annualization\n  debt_to_equity: 4,766,000,000 / 11,764,000,000 (current maturities already included) = 0.405134\n  free_cash_flow_USD: unavailable: required fact is missing\n  price_to_earnings: unavailable: quarterly EPS is not annual or trailing-twelve-month EPS; no annualization\n"
+}

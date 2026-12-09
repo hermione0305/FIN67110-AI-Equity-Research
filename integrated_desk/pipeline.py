@@ -32,17 +32,37 @@ def compose(root):
  evidence_report=root/'team/evidence_report.md'
  if evidence_report.exists():
   from .evidence_report import render
-  if evidence_report.read_text()!=render(root):raise ValueError('Evidence report differs from the checked SEC facts')
-  return first+'\n\n'+evidence_report.read_text().rstrip()+'\n\n---\n\n'+(root/'worksheet/worksheet.md').read_text()
+  evidence=evidence_report.read_text(encoding='utf-8')
+  if evidence!=render(root):raise ValueError('Evidence report differs from the checked SEC facts')
+  banner=('## Client decision status\n\nDraft: manager or verifier findings remain. Any displayed rating is provisional; '
+          'the desk has not approved a client recommendation.\n\n')
+  return first+'\n\n'+banner+evidence.rstrip()+'\n\n---\n\n'+(root/'worksheet/worksheet.md').read_text()
  if not (root/'team/verified_report.md').exists():return first+'\n\nSpinoff parts: not applicable\n\nNo ranked ticker was available. Agent team and worksheet: not applicable.\n'
- team=(root/'team/verified_report.md').read_text();_,_,body=team.partition('\n')
+ team_status=json.loads((root/'team/run_status.json').read_text(encoding='utf-8')) if (root/'team/run_status.json').exists() else {}
+ research_clear=(team_status.get('status')=='passed'
+                 and team_status.get('advisor',{}).get('manager_clear') is True
+                 and team_status.get('advisor',{}).get('verifier_clear') is True)
+ worksheet_path=root/'worksheet/worksheet.json'
+ blockers=worksheet.decision_blockers(json.loads(worksheet_path.read_text())) if worksheet_path.exists() else {'worksheet':'No worksheet was saved.'}
+ if not (root/'inputs/closing_price.json').is_file():blockers['reference_close']='A dated close receipt was not saved by this run.'
+ banner=['## Client decision status','']
+ if research_clear:
+  banner.append('Automated research checks passed. Human review is still required before client release.')
+ else:
+  banner.append('The research draft has unresolved review findings. The client recommendation is withheld.')
+ if blockers:
+  banner+=['','The worksheet also has unresolved decision inputs:']
+  banner += [f'- {name.replace("_", " ")}: {reason}' for name,reason in blockers.items()]
+ else:
+  banner+=['','The worksheet has no recorded valuation blockers. Human sign-off is still required before client release.']
+ team=(root/'team/verified_report.md').read_text(encoding='utf-8');_,_,body=team.partition('\n')
  view=(root/'worksheet/worksheet.md').read_text()
- return first+'\n'+body.rstrip()+'\n\n---\n\n'+view
+ return first+'\n\n'+'\n'.join(banner)+'\n\n---\n\n'+body.rstrip()+'\n\n---\n\n'+view
 
 def public_seed(source,destination):
  """Copy only explicit public data artifacts, never .env or credentials."""
  source=Path(source).resolve();destination=Path(destination);destination.mkdir(parents=True,exist_ok=True)
- names=['company.json','filings.json','companyfacts_raw.json','report.md','facts.json','peers.json','verification_facts.json','quarterly_facts.json','run_status.json','run.json','sec_cache_manifest.json']
+ names=['company.json','filings.json','companyfacts_raw.json','report.md','facts.json','peers.json','verification_facts.json','quarterly_facts.json','run_status.json','run.json','sec_cache_manifest.json','selected_filings.json','10-Q.html']
  names += [p.name for p in source.glob('*.txt')]+[p.name for p in source.glob('peer_*_companyfacts_raw.json')]
  manifest=source/'sec_cache_manifest.json'
  if manifest.exists():
@@ -102,13 +122,38 @@ class Desk:
       'spinoff':json.loads((self.root/'inputs/spinoff.json').read_text())})
   return self.root/'team/worksheet_input.json'
  def finish(self,status):
-  put(self.root/'status.json',{'status':status,'order':self.order,'ticker':self.ticker})
+  run_status = {'status': status, 'order': self.order, 'ticker': self.ticker,
+                'client_view': 'withheld',
+                'client_view_reason': 'The desk records automated checks only. Human review and sign-off are required before client release.',
+                'client_recommendation_status':'withheld',
+                'client_recommendation_reason':'Research checks or worksheet decision inputs remain unresolved.'}
+  team_status_path=self.root/'team/run_status.json'
+  team_status=json.loads(team_status_path.read_text()) if team_status_path.is_file() else {}
+  research_clear=(status=='completed' and team_status.get('status')=='passed'
+                  and team_status.get('advisor',{}).get('manager_clear') is True
+                  and team_status.get('advisor',{}).get('verifier_clear') is True)
+  run_status['research_report_status']='passed_automated_checks_pending_human_review' if research_clear else 'needs_review'
+  worksheet_path = self.root / 'worksheet/worksheet.json'
+  if worksheet_path.is_file():
+   blockers = worksheet.decision_blockers(json.loads(worksheet_path.read_text()))
+   if not (self.root / 'inputs/closing_price.json').is_file():
+    blockers['reference_close'] = 'A dated close receipt was not saved by this run.'
+   run_status['decision_blockers'] = blockers
+   run_status['client_recommendation_status']=(
+    'eligible_for_human_review' if research_clear and not blockers else 'withheld')
+   if not research_clear:
+    run_status['client_recommendation_reason']='Manager or Verifier checks are not clear; see team/review_final.json and team/run_status.json.'
+   elif blockers:
+    run_status['client_recommendation_reason']='The worksheet has unresolved valuation or reference-price inputs; see decision_blockers.'
+   else:
+    run_status['client_recommendation_reason']='All automated gates are clear; independent human sign-off is still required.'
+  put(self.root/'status.json',run_status)
   self.hook.scan()
   files={p.relative_to(self.root).as_posix():digest(p) for p in self.root.rglob('*') if p.is_file() and '.desk_audit' not in p.relative_to(self.root).parts and p.name!='manifest.json'}
   put(self.root/'manifest.json',{'format':1,'ticker':self.ticker,'artifacts':files,'final_sha256':digest(self.root/'final_report.md'),'status':status})
   self.hook.scan();print('Run status: '+status,flush=True);print('Run folder: '+str(self.root.resolve()),flush=True);print('Final report: '+str((self.root/'final_report.md').resolve()),flush=True)
   return self.root
- def execute(self,target,*,mode='auto',price=None,registry=None,team_run=None,reuse=None,start=None,discovery_start=date(1994,1,1),worksheet_source=None,reviewed_worksheet=None,archive_cache_from=(),price_cutoff=None,price_calendar="NYSE",live_sec=False):
+ def execute(self,target,*,mode='auto',price=None,registry=None,team_run=None,reuse=None,start=None,discovery_start=date(1994,1,1),worksheet_source=None,reviewed_worksheet=None,archive_cache_from=(),price_cutoff=None,price_calendar="NYSE",live_sec=False,peers=()):
   started=datetime.now().astimezone();stamp=started.strftime('%Y-%m-%d_%H-%M-%S_%f%z')+'_'+uuid4().hex[:10]
   screen=target.lower()=='screen';self.ticker=None if screen else target.upper()
   if not screen and not TICKER.fullmatch(self.ticker):raise ValueError('Invalid ticker')
@@ -124,8 +169,9 @@ class Desk:
      receipt=read_close(self.ticker,price_cutoff,calendar_name=price_calendar)
      put(self.root/'inputs/closing_price.json',receipt)
      price=float(receipt['close'])
-    desk_input={'target':target,'ticker':self.ticker,'started_at':started.isoformat(),'mode':mode,'price':price,
-                'include_checked_release':True}
+    desk_input={'target':target,'ticker':self.ticker,'started_at':started.isoformat(),'mode':mode,'price':price,'peers':list(peers),
+                'include_checked_release':True,'include_revenue_period_comparison':True,'show_provisional_report':True,
+                'omit_unresolved_placeholders':True,'include_dated_release_highlights':True}
     put(self.root/'inputs/desk_input.json',desk_input)
     shutil.copyfile(PROJECT/'worksheet_rules.json',self.root/'inputs/worksheet_rules.json')
     shutil.copyfile(PROJECT/'spinoff_seeker/factors.json',self.root/'inputs/factors.json')
@@ -200,12 +246,12 @@ class Desk:
    return self.finish('completed_with_limitations' if (self.root/'team/evidence_report.md').exists() else 'completed')
   except Exception as exc:
    failure=exc if isinstance(exc,PartFailure) else PartFailure('Desk',self.redact(exc),self.root)
-   put(self.root/'status.json',{'status':'failed','part':failure.part,'error':failure.error,'order':self.order})
+   put(self.root/'status.json',{'status':'failed','part':failure.part,'error':failure.error,'client_view':'withheld','order':self.order})
    try:self.hook.scan()
    except Exception:pass
    raise failure
 
- def replay(self,source):
+ def replay(self,source,*,revalue=False):
   """No SEC, model or tokenizer fetches. Rebuild the view from sealed inputs."""
   from unittest.mock import patch
   source=Path(source).resolve();manifest=json.loads((source/'manifest.json').read_text())
@@ -222,6 +268,17 @@ class Desk:
      for name in manifest['artifacts']:
       if name.startswith(('team/','worksheet/','logs/')) or name in ('status.json','timings.json','final_report.md'):continue
       target=self.root/name;target.parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(source/name,target)
+     if revalue and manifest['status']!='empty_screen':
+      desk_path=self.root/'inputs/desk_input.json'
+      desk_input=json.loads(desk_path.read_text(encoding='utf-8'))
+      desk_input['show_provisional_report']=True
+      desk_input['omit_unresolved_placeholders']=True
+      desk_input['include_dated_release_highlights']=True
+      put(desk_path,desk_input)
+      rules_path=self.root/'inputs/worksheet_rules.json'
+      rules=json.loads(rules_path.read_text(encoding='utf-8'))
+      rules['decision_valuation']=json.loads((PROJECT/'worksheet_rules.json').read_text(encoding='utf-8'))['decision_valuation']
+      put(rules_path,rules)
      self.shared=SharedSEC(self.root,offline=True)
     self.phase('Inputs',ingest)
     if manifest['status']=='completed':
@@ -231,7 +288,8 @@ class Desk:
       from .evidence_report import render
       team=self.root/'team';team.mkdir()
       for filename in ('company.json','companyfacts_raw.json','facts.json','run_status.json','verification_facts.json',
-                       'selected_filings.json','verified_report.md','verifier_output.json'):
+                       'selected_filings.json','verified_report.md','verifier_output.json','peers.json','10-Q.html',
+                       'earnings_release_99_1.txt','quarterly_facts.json','investment_advisor.json'):
        rel='team/'+filename
        if rel in manifest['artifacts']:shutil.copyfile(source/rel,team/filename)
       (team/'evidence_report.md').write_text(render(self.root),encoding='utf-8')
@@ -239,8 +297,8 @@ class Desk:
     if manifest['status']!='empty_screen':
      self.phase('Worksheet',lambda:worksheet.run(joined))
     self.phase('Final',lambda:(self.root/'final_report.md').write_text(compose(self.root)))
-    if digest(self.root/'final_report.md')!=manifest['final_sha256']:raise ValueError('Offline replay final report differs from the saved report')
+    if not revalue and digest(self.root/'final_report.md')!=manifest['final_sha256']:raise ValueError('Offline replay final report differs from the saved report')
     return self.finish(manifest['status'])
   except Exception as exc:
    failure=exc if isinstance(exc,PartFailure) else PartFailure('Replay',self.redact(exc),self.root)
-   put(self.root/'status.json',{'status':'failed','part':failure.part,'error':failure.error});self.hook.scan();raise failure
+   put(self.root/'status.json',{'status':'failed','part':failure.part,'error':failure.error,'client_view':'withheld'});self.hook.scan();raise failure

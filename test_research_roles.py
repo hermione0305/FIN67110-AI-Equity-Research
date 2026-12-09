@@ -98,7 +98,7 @@ class FakeCalls:
             extra = calculator({'ratio': 'net_margin_pct', 'entity': 'subject', 'period': 'current'})
             return {'parts': [{'title': PARTS[2], 'claims': [{'text': 'Operating profitability is supported by the cited measure.',
                     'evidence': [{'source_id': source['source_id'], 'quote': source['quote']}],
-                    'calculation_ids': [source['source_id']]},quarter_claim(packet)]}],
+                    'calculation_ids': [source['source_id']]},*quarter_claims(packet)]}],
                     'metric_ids': packet['expected_output']['required_metric_ids'] + [extra['source_id']]}
         assert role == ADVISOR
         assert set(packet['context']) == {'research_analyst', 'financial_analyst'}
@@ -107,12 +107,19 @@ class FakeCalls:
                 'rationale': 'The cited operating margin is the deciding measure; the evidence does not establish a price target.'}
 
 
-def quarter_claim(packet):
-    sources={r['source_id']:r for rows in packet['context'].values() for r in rows}
-    ids=packet['expected_output']['required_quarter_metric_ids']
-    return {'text':'The latest quarter and comparable prior-year quarter use the quoted durations and units. Revenue growth is calculated in Python; diluted EPS is GAAP as reported.',
-            'evidence':[{'source_id':key,'quote':sources[key]['quote']} for key in ids],
-            'calculation_ids':[key for key in ids if sources[key]['kind']=='ratio']}
+def quarter_claims(packet):
+    sources = {record['source_id']: record for rows in packet['context'].values() for record in rows}
+    sources.update(packet['expected_output'].get('required_quarter_sources', {}))
+    claims = []
+    for key in packet['expected_output']['required_quarter_metric_ids']:
+        source = sources[key]
+        is_ratio = source['kind'] == 'ratio'
+        claims.append({
+            'text': 'The cited record establishes the reporting basis for this metric.',
+            'evidence': [{'source_id': key, 'quote': source['quote']}],
+            'calculation_ids': [key] if is_ratio and source['value'] is not None else [],
+        })
+    return claims
 
 
 class RoleTests(unittest.TestCase):
@@ -208,6 +215,34 @@ class RoleTests(unittest.TestCase):
                  'quote': source['quote']}], 'calculation_ids': []}
         self.assertTrue(check_claim(claim, bundle.sources, set(bundle.sources), FINANCIAL))
 
+    def test_exact_quote_with_wrong_line_id_is_corrected_only_if_unique(self):
+        class IncorrectLineCalls(FakeCalls):
+            def call(self, role, packet, schema, calculator=None):
+                output = super().call(role, packet, schema, calculator)
+                for part in output['parts']:
+                    part['claims'][0]['evidence'][0]['source_id'] = '10-K:L900'
+                return output
+
+        bundle = SourceBundle(self.desk)
+        original = next(row for row in bundle.context(['business'])['business']
+                        if 'subscription' in row['quote'])
+        wrong = dict(original, source_id='10-K:L900', line=900, quote='Operating activities.')
+        bundle.add('business', wrong)
+        manager = StrategyManager(self.desk, '', '', calls=IncorrectLineCalls())
+        manager.bundle = bundle
+        manager.plan = {
+            RESEARCH: {'context': CATALOGUE[RESEARCH], 'task': 'Research', 'expected_output': 'Claims'},
+        }
+        manager.analyst(RESEARCH)
+        claim = manager.outputs[RESEARCH]['parts'][0]['claims'][0]
+        self.assertEqual(claim['evidence'][0]['source_id'], original['source_id'])
+
+        duplicate = dict(original, source_id='10-K:L901', line=901)
+        bundle.add('business', duplicate)
+        manager.analyst(RESEARCH)
+        claim = manager.outputs[RESEARCH]['parts'][0]['claims'][0]
+        self.assertEqual(claim['evidence'][0]['source_id'], '10-K:L900')
+
     def test_complete_run_isolated_roles_and_report_header(self):
         calls = FakeCalls()
         manager = StrategyManager(self.desk, 'not-a-secret', 'fixture-model', calls=calls)
@@ -231,6 +266,19 @@ class RoleTests(unittest.TestCase):
         self.assertNotIn('facts', advisor['context'])
         self.assertIn('metrics', advisor['context']['financial_analyst'])
 
+    def test_manager_review_states_the_limits_of_each_role(self):
+        calls = FakeCalls()
+        with contextlib.redirect_stdout(io.StringIO()):
+            StrategyManager(self.desk, 'not-a-secret', 'fixture-model', calls=calls).run()
+        reviews = [p for r, p in calls.requests if r == MANAGER and 'checks' in p['expected_output']]
+        self.assertTrue(reviews)
+        for packet in reviews:
+            rules = ' '.join(packet['expected_output']['review_rules'])
+            self.assertIn('Investment Advisor rationale carries no citations', rules)
+            self.assertIn('do not ask for one', rules)
+            self.assertIn('Never ask for a quantitative impact', rules)
+            self.assertEqual(packet['expected_output']['requirement'], 'One check per part; do not override code errors.')
+
     def test_failing_parts_return_to_owner_once_and_advisor_refreshes(self):
         calls = FakeCalls(repair=True)
         with contextlib.redirect_stdout(io.StringIO()):
@@ -247,6 +295,11 @@ class RoleTests(unittest.TestCase):
         self.assertTrue(any('literal' in rule for rule in repair['format_rules']))
         financial = [p for r,p in calls.requests if r == FINANCIAL][-1]
         self.assertTrue(any('NO digits' in rule for rule in financial['expected_output']['format_rules']))
+        insight=[rule for rule in financial['expected_output']['format_rules'] if 'beginning with Insight:' in rule]
+        self.assertEqual(len(insight),1)
+        self.assertIn('is not a metric',insight[0])
+        self.assertIn('in the next filing',insight[0])
+        self.assertFalse(any(character.isdigit() for character in insight[0]),'the rule itself must not show digits as an example')
 
     def test_code_failures_cannot_be_overridden_and_invalid_claims_withheld(self):
         calls = FakeCalls(invalid=True)

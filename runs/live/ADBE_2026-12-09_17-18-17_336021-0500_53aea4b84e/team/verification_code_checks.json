@@ -1,0 +1,437 @@
+{
+  "N00001": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "6866"
+  ],
+  "N00002": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "6194"
+  ],
+  "N00003": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "4.8"
+  ],
+  "N00004": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "10.849209",
+      "display": "(6866 / 6194 - 1) * 100 = 10.849209",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "6866",
+          "source": {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 103,
+            "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+            "filing": "0000796343-26-000177",
+            "period_end": "2026-11-27",
+            "filing_period_end": "2026-11-27",
+            "definition": "",
+            "period_start": null,
+            "duration": "3 months",
+            "start_basis": "Start date not stated; retain the explicit duration and end date.",
+            "unit": "USD millions",
+            "column": 0,
+            "period_evidence": [
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 94,
+                "quote": "Condensed Consolidated Statements of Income",
+                "filing": "0000796343-26-000177"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 95,
+                "quote": "(In millions, except per share data; unaudited)",
+                "filing": "0000796343-26-000177"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 97,
+                "quote": "| Three Months Ended | | Twelve Months Ended",
+                "filing": "0000796343-26-000177"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 98,
+                "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+                "filing": "0000796343-26-000177"
+              }
+            ],
+            "basis": "GAAP as reported; not adjusted. Unaudited."
+          }
+        },
+        {
+          "name": "b",
+          "value": "6194",
+          "source": {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 103,
+            "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+            "filing": "0000796343-26-000177",
+            "period_end": "2025-11-28",
+            "filing_period_end": "2025-11-28",
+            "definition": "",
+            "period_start": null,
+            "duration": "3 months",
+            "start_basis": "Start date not stated; retain the explicit duration and end date.",
+            "unit": "USD millions",
+            "column": 1,
+            "period_evidence": [
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 94,
+                "quote": "Condensed Consolidated Statements of Income",
+                "filing": "0000796343-26-000177"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 95,
+                "quote": "(In millions, except per share data; unaudited)",
+                "filing": "0000796343-26-000177"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 97,
+                "quote": "| Three Months Ended | | Twelve Months Ended",
+                "filing": "0000796343-26-000177"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 98,
+                "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+                "filing": "0000796343-26-000177"
+              }
+            ],
+            "basis": "GAAP as reported; not adjusted. Unaudited."
+          }
+        }
+      ]
+    }
+  ],
+  "N00005": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "34.822485",
+      "display": "2354000000 / 6760000000 * 100 = 34.822485",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "2354000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "6760000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:Revenues",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00006": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "6760000000"
+  ],
+  "N00007": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "5988000000"
+  ],
+  "N00008": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "19776000000"
+  ],
+  "N00009": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "17575000000"
+  ],
+  "N00010": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "2354000000"
+  ],
+  "N00011": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "2173000000"
+  ],
+  "N00012": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "7010000000"
+  ],
+  "N00013": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "6445000000"
+  ],
+  "N00014": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1827000000"
+  ],
+  "N00015": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1772000000"
+  ],
+  "N00016": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "5428000000"
+  ],
+  "N00017": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "5274000000"
+  ],
+  "N00018": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "4.62"
+  ],
+  "N00019": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "4.18"
+  ],
+  "N00020": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "13.47"
+  ],
+  "N00021": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "12.26"
+  ],
+  "N00022": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "11764000000"
+  ],
+  "N00023": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "11770000000"
+  ],
+  "N00024": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "11764000000"
+  ],
+  "N00025": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "11770000000"
+  ],
+  "N00026": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "4766000000"
+  ],
+  "N00027": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "4766000000"
+  ],
+  "N00028": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "7646000000"
+  ],
+  "N00029": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "6871000000"
+  ],
+  "N00030": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "180000000"
+  ],
+  "N00031": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "145000000"
+  ],
+  "N00032": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "12.892452",
+      "display": "(6760000000 / 5988000000 - 1) * 100 = 12.892452",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "6760000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:Revenues",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "5988000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:Revenues",
+            "period_start": "2025-05-31",
+            "period_end": "2025-08-29",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00033": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "34.822485",
+      "display": "2354000000 / 6760000000 * 100 = 34.822485",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "2354000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "6760000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:Revenues",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00034": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "0.405134",
+      "display": "4766000000 / 11764000000 = 0.405134",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "4766000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:LongTermDebt",
+            "period_start": null,
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "11764000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:StockholdersEquity",
+            "period_start": null,
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00035": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "34.822485",
+      "display": "2354000000 / 6760000000 * 100 = 34.822485",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "2354000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "6760000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:Revenues",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ]
+}

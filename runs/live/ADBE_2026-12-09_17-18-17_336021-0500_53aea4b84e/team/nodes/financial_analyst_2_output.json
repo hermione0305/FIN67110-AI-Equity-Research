@@ -1,0 +1,114 @@
+{
+  "output": {
+    "parts": [
+      {
+        "title": "Valuation Insights",
+        "claims": [
+          {
+            "evidence": [
+              {
+                "source_id": "quarter:subject:revenue:current",
+                "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |"
+              },
+              {
+                "source_id": "quarter:subject:revenue:prior",
+                "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |"
+              }
+            ],
+            "calculation_ids": [],
+            "text": "Revenue rose year over year."
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "quarter:subject:diluted_eps:current",
+                "quote": "Diluted net income per share | $ | 4.80 | | | $ | 4.45 | | | $ | 18.27 | | | $ | 16.70 |"
+              }
+            ],
+            "calculation_ids": [],
+            "text": "Diluted earnings per share was reported."
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "ratio:subject:quarter_revenue_growth_pct",
+                "quote": "Comparable prior-year quarter revenue growth: (6866 / 6194 - 1) * 100 = 10.849209"
+              }
+            ],
+            "calculation_ids": [
+              "ratio:subject:quarter_revenue_growth_pct"
+            ],
+            "text": "Revenue grew by double‑digit percent year over year."
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "ratio:subject:quarter_revenue_growth_pct",
+                "quote": "Comparable prior-year quarter revenue growth: (6866 / 6194 - 1) * 100 = 10.849209"
+              },
+              {
+                "source_id": "ratio:subject:operating_margin_pct",
+                "quote": "operating_margin_pct: 2,354,000,000 / 6,760,000,000 * 100 = 34.822485"
+              }
+            ],
+            "calculation_ids": [
+              "ratio:subject:quarter_revenue_growth_pct",
+              "ratio:subject:operating_margin_pct"
+            ],
+            "text": "Insight: Revenue growth may lift operating margin; if operating margin rises in the next filing, the view would strengthen."
+          }
+        ]
+      }
+    ],
+    "metric_ids": [
+      "fact:subject:revenue:current",
+      "fact:subject:revenue:prior",
+      "fact:subject:revenue:ytd_current",
+      "fact:subject:revenue:ytd_prior",
+      "fact:subject:operating_income:current",
+      "fact:subject:operating_income:prior",
+      "fact:subject:operating_income:ytd_current",
+      "fact:subject:operating_income:ytd_prior",
+      "fact:subject:net_income:current",
+      "fact:subject:net_income:prior",
+      "fact:subject:net_income:ytd_current",
+      "fact:subject:net_income:ytd_prior",
+      "fact:subject:diluted_eps:current",
+      "fact:subject:diluted_eps:prior",
+      "fact:subject:diluted_eps:ytd_current",
+      "fact:subject:diluted_eps:ytd_prior",
+      "fact:subject:equity:current",
+      "fact:subject:equity:prior",
+      "fact:subject:equity:ytd_current",
+      "fact:subject:equity:ytd_prior",
+      "fact:subject:long_term_debt:current",
+      "fact:subject:long_term_debt:prior",
+      "fact:subject:long_term_debt:ytd_current",
+      "fact:subject:long_term_debt:ytd_prior",
+      "fact:subject:current_debt:current",
+      "fact:subject:current_debt:prior",
+      "fact:subject:current_debt:ytd_current",
+      "fact:subject:current_debt:ytd_prior",
+      "fact:subject:operating_cash_flow:current",
+      "fact:subject:operating_cash_flow:prior",
+      "fact:subject:operating_cash_flow:ytd_current",
+      "fact:subject:operating_cash_flow:ytd_prior",
+      "fact:subject:capex:current",
+      "fact:subject:capex:prior",
+      "fact:subject:capex:ytd_current",
+      "fact:subject:capex:ytd_prior",
+      "ratio:subject:revenue_growth_pct",
+      "ratio:subject:operating_margin_pct",
+      "ratio:subject:return_on_average_equity_pct",
+      "ratio:subject:debt_to_equity",
+      "ratio:subject:free_cash_flow_USD",
+      "ratio:subject:price_to_earnings",
+      "quarter:subject:revenue:current",
+      "quarter:subject:revenue:prior",
+      "quarter:subject:diluted_eps:current",
+      "ratio:subject:quarter_revenue_growth_pct",
+      "ratio:subject:quarter_revenue_growth_pct"
+    ]
+  },
+  "response_id": "chatcmpl-8f9d594092649cec"
+}

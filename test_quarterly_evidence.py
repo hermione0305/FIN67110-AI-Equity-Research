@@ -51,6 +51,66 @@ class QuarterParserTests(unittest.TestCase):
         self.assertIn(25,[s['line'] for s in eps['period_evidence']])
         self.assertEqual([i['value'] for i in growth['inputs']],['95723','86156'])
 
+    def test_plain_consolidated_revenue_and_combined_gaap_loss_per_share(self):
+        text = '\n'.join([
+            'Product revenue guidance was $200 million.',
+            'Condensed Consolidated Statements of Operations',
+            '(in thousands, except per share data)',
+            '| Three Months Ended October 31, | Nine Months Ended October 31,',
+            '| 2026 | 2025 | 2026 | 2025',
+            'Revenue | 1735375 | 1212909 | 4673119 | 3399952',
+            'Net loss per share attributable to Issuer common stockholders—basic and diluted | (0.65) | (0.87) | (2.05) | (3.04)',
+            'Weighted-average shares used in computing net loss per share—basic and diluted | 353467 | 339648 | 349415 | 335875',
+        ])
+        rows = self.parse(text, {'revenue': [{'line': 1, 'text': text.splitlines()[0]}]})
+        self.assertEqual([rows[key]['value'] for key in QUARTER_IDS],
+                         ['1735375', '1212909', '-0.65', '43.075449'])
+        self.assertEqual(rows[QUARTER_IDS[0]]['period_end'], '2026-10-31')
+
+    DILUTED_ROW_RELEASE=[
+        'Datadog announced results for its third quarter ended September 30, 2026.',
+        'Condensed Consolidated Statements of Operations',
+        '(In thousands, except per share data; unaudited)',
+        '',
+        '| | Three Months Ended September 30, | | Nine Months Ended September 30,',
+        '| | 2026 | | 2025 | | 2026 | | 2025',
+        'Revenue | | $ | 1,197,090 | | | $ | 885,651 | | | $ | 3,324,970 | | | $ | 2,473,964 |',
+        'Net income | | $ | 118,316 | | | $ | 33,885 | | | $ | 215,448 | | | $ | 61,174 |',
+        'Net income per share - basic | | $ | 0.33 | | | $ | 0.10 | | | $ | 0.61 | | | $ | 0.18 |',
+        '| | | | | | | |',
+        'Net income per share - diluted | | $ | 0.32 | | | $ | 0.10 | | | $ | 0.59 | | | $ | 0.18 |',
+        'Weighted average shares used in calculating net income per share: | | | | | | | |',
+        'Basic | | 358,617 | | | 348,645 | | | 356,067 | | | 346,012 |',
+        'Diluted | | 375,014 | | | 362,001 | | | 371,363 | | | 361,905 |',
+    ]
+
+    def test_net_income_per_share_diluted_row_gives_quarter_eps_not_share_count(self):
+        rows=self.parse('\n'.join(self.DILUTED_ROW_RELEASE),{'revenue':[]})
+        eps=rows[QUARTER_IDS[2]]
+        self.assertEqual(eps['kind'],'quarter_fact')
+        self.assertEqual(eps['value'],'0.32')
+        self.assertEqual(eps['unit'],'USD/share')
+        self.assertEqual(eps['line'],11)
+        self.assertEqual(eps['period_end'],'2026-09-30')
+        self.assertIn(9,[s['line'] for s in eps['period_evidence']])
+        self.assertEqual(rows[QUARTER_IDS[0]]['value'],'1197090')
+
+    def test_non_gaap_or_duplicate_diluted_rows_leave_eps_unavailable(self):
+        lines=list(self.DILUTED_ROW_RELEASE)
+        non_gaap=[l for l in lines]
+        non_gaap[10]='Net income per share after non-GAAP tax adjustments - diluted | | $ | 0.81 | | | $ | 0.55 | | | $ | 2.05 | | | $ | 1.46 |'
+        rows=self.parse('\n'.join(non_gaap),{'revenue':[]})
+        self.assertEqual(rows[QUARTER_IDS[2]]['kind'],'missing')
+        duplicate=lines[:11]+[lines[10]]+lines[11:]
+        rows=self.parse('\n'.join(duplicate),{'revenue':[]})
+        self.assertEqual(rows[QUARTER_IDS[2]]['kind'],'missing')
+
+    def test_diluted_row_with_wrong_column_count_is_not_used(self):
+        lines=list(self.DILUTED_ROW_RELEASE)
+        lines[10]='Net income per share - diluted | | $ | 0.32 | | | $ | 0.10 |'
+        rows=self.parse('\n'.join(lines),{'revenue':[]})
+        self.assertEqual(rows[QUARTER_IDS[2]]['kind'],'missing')
+
     def test_annual_first_column_is_not_mistaken_for_quarter(self):
         text=release_sample().replace('16 Weeks Ended | | 52 Weeks Ended','52 Weeks Ended | | 16 Weeks Ended')
         text=text.replace('95,723 | | | 86,156 | | | 303,154 | | | 275,235','303,154 | | | 275,235 | | | 95,723 | | | 86,156')
@@ -185,6 +245,28 @@ class FinancialCoverageTests(unittest.TestCase):
         self.assertTrue(any('quarterly analysis citations' in i for i in c.validation()[PARTS[2]]))
         del output['metrics'][QUARTER_IDS[0]]
         self.assertTrue(any('Missing required facts' in i for i in c.validation()[PARTS[2]]))
+
+    def test_code_supplies_statement_inventory_when_model_omits_ids(self):
+        class SparseCalls(self.InsightCalls):
+            def call(self, role, packet, schema, calculator=None):
+                output = super().call(role, packet, schema, calculator)
+                if role == FINANCIAL:
+                    output['metric_ids'] = []
+                return output
+
+        c = Coordinator(self.desk, SourceBundle(self.desk), SparseCalls(), [])
+        for role in fixtures.CATALOGUE:
+            c.visit(role)
+        output = c.outputs[FINANCIAL]
+        capex = 'fact:subject:capex:current'
+        self.assertIn(capex, output['statement_metrics'])
+        self.assertNotIn(capex, output['metrics'])
+        advisor_packet = c.packet(fixtures.ADVISOR)
+        self.assertNotIn('statement_metrics', advisor_packet['context']['financial_analyst'])
+        self.assertFalse(c.validation()[PARTS[2]])
+        with contextlib.redirect_stdout(io.StringIO()):
+            report = ReportCompiler(c).compile(c.validation())
+        self.assertIn('capex =', Path(report).read_text())
 
     def test_report_has_quarter_block_with_dates_units_and_growth(self):
         c,_=self.coordinator()

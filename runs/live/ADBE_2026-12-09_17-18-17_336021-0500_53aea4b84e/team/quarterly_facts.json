@@ -1,0 +1,249 @@
+{
+  "quarter:subject:revenue:current": {
+    "source_id": "quarter:subject:revenue:current",
+    "kind": "quarter_fact",
+    "value": "6866",
+    "document": "earnings_release_99_1",
+    "line": 103,
+    "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+    "filing": "0000796343-26-000177",
+    "period_start": null,
+    "period_end": "2026-11-27",
+    "duration": "3 months",
+    "start_basis": "Start date not stated; retain the explicit duration and end date.",
+    "unit": "USD millions",
+    "column": 0,
+    "period_evidence": [
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 94,
+        "quote": "Condensed Consolidated Statements of Income",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 95,
+        "quote": "(In millions, except per share data; unaudited)",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 97,
+        "quote": "| Three Months Ended | | Twelve Months Ended",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 98,
+        "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+        "filing": "0000796343-26-000177"
+      }
+    ],
+    "basis": "GAAP as reported; not adjusted. Unaudited."
+  },
+  "quarter:subject:revenue:prior": {
+    "source_id": "quarter:subject:revenue:prior",
+    "kind": "quarter_fact",
+    "value": "6194",
+    "document": "earnings_release_99_1",
+    "line": 103,
+    "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+    "filing": "0000796343-26-000177",
+    "period_start": null,
+    "period_end": "2025-11-28",
+    "duration": "3 months",
+    "start_basis": "Start date not stated; retain the explicit duration and end date.",
+    "unit": "USD millions",
+    "column": 1,
+    "period_evidence": [
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 94,
+        "quote": "Condensed Consolidated Statements of Income",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 95,
+        "quote": "(In millions, except per share data; unaudited)",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 97,
+        "quote": "| Three Months Ended | | Twelve Months Ended",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 98,
+        "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+        "filing": "0000796343-26-000177"
+      }
+    ],
+    "basis": "GAAP as reported; not adjusted. Unaudited."
+  },
+  "quarter:subject:diluted_eps:current": {
+    "source_id": "quarter:subject:diluted_eps:current",
+    "kind": "quarter_fact",
+    "value": "4.8",
+    "document": "earnings_release_99_1",
+    "line": 134,
+    "quote": "Diluted net income per share | $ | 4.80 | | | $ | 4.45 | | | $ | 18.27 | | | $ | 16.70 |",
+    "filing": "0000796343-26-000177",
+    "period_start": null,
+    "period_end": "2026-11-27",
+    "duration": "3 months",
+    "start_basis": "Start date not stated; retain the explicit duration and end date.",
+    "unit": "USD/share",
+    "column": 0,
+    "period_evidence": [
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 94,
+        "quote": "Condensed Consolidated Statements of Income",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 95,
+        "quote": "(In millions, except per share data; unaudited)",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 97,
+        "quote": "| Three Months Ended | | Twelve Months Ended",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 98,
+        "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 132,
+        "quote": "Basic net income per share | $ | 4.81 | | | $ | 4.45 | | | $ | 18.29 | | | $ | 16.73 |",
+        "filing": "0000796343-26-000177"
+      }
+    ],
+    "basis": "GAAP as reported; not adjusted. Unaudited."
+  },
+  "ratio:subject:quarter_revenue_growth_pct": {
+    "source_id": "ratio:subject:quarter_revenue_growth_pct",
+    "kind": "ratio",
+    "value": "10.849209",
+    "quote": "Comparable prior-year quarter revenue growth: (6866 / 6194 - 1) * 100 = 10.849209",
+    "arithmetic": "(6866 / 6194 - 1) * 100 = 10.849209",
+    "inputs": [
+      {
+        "source_id": "quarter:subject:revenue:current",
+        "kind": "quarter_fact",
+        "value": "6866",
+        "document": "earnings_release_99_1",
+        "line": 103,
+        "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+        "filing": "0000796343-26-000177",
+        "period_start": null,
+        "period_end": "2026-11-27",
+        "duration": "3 months",
+        "start_basis": "Start date not stated; retain the explicit duration and end date.",
+        "unit": "USD millions",
+        "column": 0,
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 94,
+            "quote": "Condensed Consolidated Statements of Income",
+            "filing": "0000796343-26-000177"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 95,
+            "quote": "(In millions, except per share data; unaudited)",
+            "filing": "0000796343-26-000177"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 97,
+            "quote": "| Three Months Ended | | Twelve Months Ended",
+            "filing": "0000796343-26-000177"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 98,
+            "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+            "filing": "0000796343-26-000177"
+          }
+        ],
+        "basis": "GAAP as reported; not adjusted. Unaudited."
+      },
+      {
+        "source_id": "quarter:subject:revenue:prior",
+        "kind": "quarter_fact",
+        "value": "6194",
+        "document": "earnings_release_99_1",
+        "line": 103,
+        "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+        "filing": "0000796343-26-000177",
+        "period_start": null,
+        "period_end": "2025-11-28",
+        "duration": "3 months",
+        "start_basis": "Start date not stated; retain the explicit duration and end date.",
+        "unit": "USD millions",
+        "column": 1,
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 94,
+            "quote": "Condensed Consolidated Statements of Income",
+            "filing": "0000796343-26-000177"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 95,
+            "quote": "(In millions, except per share data; unaudited)",
+            "filing": "0000796343-26-000177"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 97,
+            "quote": "| Three Months Ended | | Twelve Months Ended",
+            "filing": "0000796343-26-000177"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 98,
+            "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+            "filing": "0000796343-26-000177"
+          }
+        ],
+        "basis": "GAAP as reported; not adjusted. Unaudited."
+      }
+    ],
+    "period_end": "2026-11-27"
+  }
+}

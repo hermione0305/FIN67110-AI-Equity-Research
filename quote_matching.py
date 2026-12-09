@@ -15,6 +15,14 @@ def quote_matches(quote, original):
     return bool(str(quote).strip()) and quote_normalized(quote) in quote_normalized(original)
 
 
+# Models often join two parts of one line with "..." or an ellipsis character.
+ELLIPSIS = re.compile(r'\.{3,}|\u2026')
+
+
+def has_ellipsis(quote):
+    return bool(ELLIPSIS.search(str(quote)))
+
+
 def paired_year_sentences(text):
     """Recognize explicit two-year prose with paired shares, price and total.
 

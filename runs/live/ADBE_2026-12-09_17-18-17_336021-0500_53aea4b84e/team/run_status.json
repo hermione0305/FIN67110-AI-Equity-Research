@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "advisor": {
+    "generated": true,
+    "release_status": "approved_for_research_report",
+    "advisor_findings": [],
+    "manager_clear": true,
+    "verifier_clear": true
+  },
+  "analyst_claims_by_section": {
+    "Overview": 2,
+    "Market Positioning and Growth Outlook": 3,
+    "Valuation Insights": 4,
+    "Future Developments and Strategic Recommendations": 3
+  },
+  "number_count": 35,
+  "semantic_completed": true,
+  "semantic_batch_count": 3,
+  "unresolved_numbers": 0,
+  "errors": [],
+  "model_calls": {
+    "Research Analyst": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-ab5a0f578802d48a"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-8c816f18f76e267e"
+      }
+    ],
+    "Financial Analyst": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-af5c718c09aff699"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-8f9d594092649cec"
+      }
+    ],
+    "Investment Advisor": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-aa4a5af0b1d35b21"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-bae3578a40fe508b"
+      }
+    ],
+    "Strategy Manager": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-86fc58edfdcfe724"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-a12e241c70da6e01"
+      }
+    ],
+    "Verifier": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-aecc1a8ce84ac363"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-96a6e7d9fa1bbf7e"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-a2765c1316f6ee7a"
+      }
+    ]
+  },
+  "report": "/Users/shashankgopalakrishnan/Documents/Courses/Mastering AI for finance/WEEK_7/snps-run-20261209/runs/live/ADBE_2026-12-09_17-18-17_336021-0500_53aea4b84e/team/report.md",
+  "verified_report": "/Users/shashankgopalakrishnan/Documents/Courses/Mastering AI for finance/WEEK_7/snps-run-20261209/runs/live/ADBE_2026-12-09_17-18-17_336021-0500_53aea4b84e/team/verified_report.md"
+}

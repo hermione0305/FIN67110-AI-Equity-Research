@@ -1,0 +1,47 @@
+{
+  "id": "chatcmpl-aa4a5af0b1d35b21",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"thesis\": \"Hold\",\n  \"recommendation\": \"Hold\",\n  \"deciding_metric_id\": \"ratio:subject:operating_margin_pct\",\n  \"rationale\": \"Insight: if operating margin were to fall below the mid‑thirty percent range, indicating weaker subscription growth or a less successful AI rollout, the recommendation would shift.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "reasoning_content": "We need to produce JSON with Investment Recommendation part. Must select one deciding metric from Financial Analyst's approved metrics. Which metric is relevant for recommendation? For a software (not warehouse retailer) we use analysts' relevant filing-based driver. Research Analyst mentions AI expansion, subscription revenue growth, R&D spending. Financial Analyst provides revenue growth, operating margin, net margin, debt to equity. Deciding metric could be operating margin pct, as linked to revenue growth and AI investment. Or revenue growth pct. Need one metric that decides recommendation. Choose operating_margin_pct maybe indicates profitability. The research mentions AI could lift operating margin; Insight says if operating margin rises, view strengthens. So operating margin connects.\n\nThus decision: Hold? Since operating margin is solid mid-30s but net margin declined. No negative trend severe. So Hold.\n\nThesis: \"Hold\" with one sentence thesis. Must be one clear sentence each.\n\nThesis sentence: \"Hold.\"\n\nRationale: starts with Insight: and explain what would change recommendation, connect metric to driver. Eg: \"Insight: if operating margin were to decline below the mid‑thirties, reflecting weaker subscription growth or AI rollout impact, the recommendation would shift.\"\n\nWe must not include digits. So avoid numbers. Also no numeric values.\n\nProvide JSON with fields maybe: \"investment_recommendation\": {\"decision\": \"Hold\", \"thesis\": \"...\", \"rationale\": \"...\", \"deciding_metric_id\": \"ratio:subject:operating_margin_pct\"}.\n\nThe expected_output schema: The instructions say Return grounded claims... parts [\"Investment Recommendation\"]. So probably structure:\n\n{\n  \"investment_recommendation\": {\n    \"decision\": \"Hold\",\n    \"thesis\": \"...\",\n    \"rationale\": \"...\",\n    \"deciding_metric_id\": \"ratio:subject:operating_margin_pct\"\n  }\n}\n\nNo extra. Ensure no digits in thesis/rationale.\n\nProceed.",
+        "provider_specific_fields": {
+          "refusal": null,
+          "reasoning": "We need to produce JSON with Investment Recommendation part. Must select one deciding metric from Financial Analyst's approved metrics. Which metric is relevant for recommendation? For a software (not warehouse retailer) we use analysts' relevant filing-based driver. Research Analyst mentions AI expansion, subscription revenue growth, R&D spending. Financial Analyst provides revenue growth, operating margin, net margin, debt to equity. Deciding metric could be operating margin pct, as linked to revenue growth and AI investment. Or revenue growth pct. Need one metric that decides recommendation. Choose operating_margin_pct maybe indicates profitability. The research mentions AI could lift operating margin; Insight says if operating margin rises, view strengthens. So operating margin connects.\n\nThus decision: Hold? Since operating margin is solid mid-30s but net margin declined. No negative trend severe. So Hold.\n\nThesis: \"Hold\" with one sentence thesis. Must be one clear sentence each.\n\nThesis sentence: \"Hold.\"\n\nRationale: starts with Insight: and explain what would change recommendation, connect metric to driver. Eg: \"Insight: if operating margin were to decline below the mid‑thirties, reflecting weaker subscription growth or AI rollout impact, the recommendation would shift.\"\n\nWe must not include digits. So avoid numbers. Also no numeric values.\n\nProvide JSON with fields maybe: \"investment_recommendation\": {\"decision\": \"Hold\", \"thesis\": \"...\", \"rationale\": \"...\", \"deciding_metric_id\": \"ratio:subject:operating_margin_pct\"}.\n\nThe expected_output schema: The instructions say Return grounded claims... parts [\"Investment Recommendation\"]. So probably structure:\n\n{\n  \"investment_recommendation\": {\n    \"decision\": \"Hold\",\n    \"thesis\": \"...\",\n    \"rationale\": \"...\",\n    \"deciding_metric_id\": \"ratio:subject:operating_margin_pct\"\n  }\n}\n\nNo extra. Ensure no digits in thesis/rationale.\n\nProceed."
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "stop_reason": null,
+        "routed_experts": null
+      }
+    }
+  ],
+  "created": 1796854742,
+  "model": "gpt-oss:120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.30.0-d47cbb96",
+  "usage": {
+    "completion_tokens": 476,
+    "prompt_tokens": 12985,
+    "total_tokens": 13461,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": null
+  }
+}

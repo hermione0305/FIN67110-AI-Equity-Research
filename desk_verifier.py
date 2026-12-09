@@ -146,6 +146,11 @@ class SavedEvidence:
             if 'facts' in peer:
                 self.add_entity(peer['company']['cik'], peer['facts'])
         self.aux = self.files.get('verification_facts.json', {})
+        from quarterly_evidence import reviewed_quarter_records
+        self.reviewed_quarter = reviewed_quarter_records(
+            self.texts.get('earnings_release_99_1', ''),
+            self.aux.get('documents', {}).get('earnings_release_99_1'),
+        )
 
     def add_entity(self, entity, facts):
         for name, concept in facts.get('concepts', {}).items():
@@ -211,6 +216,15 @@ class SavedEvidence:
             tokens.extend(-dec(m[1]) for m in negatives)
             if dec(value) not in tokens:
                 return 'wrong', 'The cited line does not contain this numerical value.', None
+            quarter_rows = [row for row in self.reviewed_quarter.values()
+                            if row.get('kind') == 'quarter_fact'
+                            and all(row.get(key) == source.get(key) for key in ('document', 'filing', 'line', 'column'))]
+            for row in quarter_rows:
+                if dec(value) != dec(row['value']) or any(row.get(key) != source.get(key) for key in (
+                    'period_start', 'period_end', 'duration', 'unit', 'period_evidence'
+                )):
+                    return 'wrong', 'Value, period, unit or evidence differs from the reviewed exhibit column.', None
+                return 'correct', 'Matches the reviewed quarterly column in the identical saved exhibit.', numeric(value)
             binding=self.periods.bind(document,int(source['line']),value,
                                       span=source.get('number_span'),column=source.get('column'))
             if binding['status']=='resolved':
@@ -225,7 +239,7 @@ class SavedEvidence:
                             return 'wrong','Declared '+key+' differs from the original table: '+str(binding[key]),None
                     if binding.get('column_label')=='change' and source.get('comparison_period_end') is None:
                         return 'unsupported','The change column requires an explicit comparison end date.',None
-                if binding.get('method') in ('paired fiscal years','paired quarter periods'):
+                if binding.get('method') in ('paired fiscal years','paired quarter periods','earnings release business highlights'):
                     if not source.get('unit'):
                         return 'unsupported','Paired financial value has no declared unit.',None
                     if source['unit']!=binding['unit']:

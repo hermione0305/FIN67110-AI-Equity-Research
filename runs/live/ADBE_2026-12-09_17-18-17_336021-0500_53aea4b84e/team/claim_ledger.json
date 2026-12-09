@@ -1,0 +1,298 @@
+{
+  "purpose": "Audit index for atomic narrative claims; the independent verifier must check report.md against the saved filings and must not treat this ledger as authority.",
+  "claims": [
+    {
+      "claim_id": "research_analyst:Market Positioning and Growth Outlook:1",
+      "role": "Research Analyst",
+      "part": "Market Positioning and Growth Outlook",
+      "text": "Adobe serves distinct customer groups including Creative & Marketing Professionals and Business Professionals & Consumers.",
+      "evidence": [
+        {
+          "source_id": "10-Q:L842",
+          "quote": "Creative & Marketing Professionals",
+          "kind": "line",
+          "filing": "0000796343-26-000156",
+          "line": 842,
+          "tag": null,
+          "period_start": null,
+          "period_end": null,
+          "duration": null,
+          "unit": null
+        },
+        {
+          "source_id": "10-Q:L845",
+          "quote": "Business Professionals & Consumers",
+          "kind": "line",
+          "filing": "0000796343-26-000156",
+          "line": 845,
+          "tag": null,
+          "period_start": null,
+          "period_end": null,
+          "duration": null,
+          "unit": null
+        }
+      ],
+      "calculation_ids": []
+    },
+    {
+      "claim_id": "research_analyst:Market Positioning and Growth Outlook:2",
+      "role": "Research Analyst",
+      "part": "Market Positioning and Growth Outlook",
+      "text": "Growth in subscription revenue for the Creative & Marketing Professionals group is driven by flagship Creative Cloud apps and Experience Manager, while the Business Professionals & Consumers group benefits from Acrobat strength.",
+      "evidence": [
+        {
+          "source_id": "10-Q:L907",
+          "quote": "Increases in subscription revenue for the Creative & Marketing Professionals customer group were driven by strength in Creative Cloud flagship apps and Adobe Experience Manager and agentic web apps, including the contribution from Semrush. Increases in subscription revenue for the Business Professionals & Consumers customer group were driven by strength in Acrobat.",
+          "kind": "line",
+          "filing": "0000796343-26-000156",
+          "line": 907,
+          "tag": null,
+          "period_start": null,
+          "period_end": null,
+          "duration": null,
+          "unit": null
+        }
+      ],
+      "calculation_ids": []
+    },
+    {
+      "claim_id": "research_analyst:Market Positioning and Growth Outlook:3",
+      "role": "Research Analyst",
+      "part": "Market Positioning and Growth Outlook",
+      "text": "Insight: Adobe’s customer‑focused strategy emphasizes delivering new AI‑enhanced features to increase acquisition and retention, but the actual impact on revenue will be reflected in future ARR trends.",
+      "evidence": [
+        {
+          "source_id": "10-Q:L849",
+          "quote": "Our success will be achieved through continued customer acquisition and retention by delivering valuable new features and technologies to customers with our latest releases, including generative AI capabilities to enhance creativity, productivity and marketing",
+          "kind": "line",
+          "filing": "0000796343-26-000156",
+          "line": 849,
+          "tag": null,
+          "period_start": null,
+          "period_end": null,
+          "duration": null,
+          "unit": null
+        }
+      ],
+      "calculation_ids": []
+    },
+    {
+      "claim_id": "research_analyst:Future Developments and Strategic Recommendations:1",
+      "role": "Research Analyst",
+      "part": "Future Developments and Strategic Recommendations",
+      "text": "Adobe invests heavily in research and development, focusing on software development, AI training, and new product enhancements.",
+      "evidence": [
+        {
+          "source_id": "10-Q:L984",
+          "quote": "Investments in research and development, including the recruiting and hiring of software developers, are critical to remain competitive in the marketplace and are directly related to continued timely development of new and enhanced offerings and solutions.",
+          "kind": "line",
+          "filing": "0000796343-26-000156",
+          "line": 984,
+          "tag": null,
+          "period_start": null,
+          "period_end": null,
+          "duration": null,
+          "unit": null
+        }
+      ],
+      "calculation_ids": []
+    },
+    {
+      "claim_id": "research_analyst:Future Developments and Strategic Recommendations:2",
+      "role": "Research Analyst",
+      "part": "Future Developments and Strategic Recommendations",
+      "text": "The company plans to continue expanding its global presence and AI‑driven solutions to meet evolving market needs.",
+      "evidence": [
+        {
+          "source_id": "10-Q:L834",
+          "quote": "and expanding our global presence.",
+          "kind": "line",
+          "filing": "0000796343-26-000156",
+          "line": 834,
+          "tag": null,
+          "period_start": null,
+          "period_end": null,
+          "duration": null,
+          "unit": null
+        }
+      ],
+      "calculation_ids": []
+    },
+    {
+      "claim_id": "research_analyst:Future Developments and Strategic Recommendations:3",
+      "role": "Research Analyst",
+      "part": "Future Developments and Strategic Recommendations",
+      "text": "Insight: Continued R&D spending is intended to sustain competitive advantage, yet the effect on future subscription growth remains unconfirmed and will be observable in subsequent quarterly ARR metrics.",
+      "evidence": [
+        {
+          "source_id": "10-Q:L984",
+          "quote": "Investments in research and development, including the recruiting and hiring of software developers, are critical to remain competitive in the marketplace and are directly related to continued timely development of new and enhanced offerings and solutions.",
+          "kind": "line",
+          "filing": "0000796343-26-000156",
+          "line": 984,
+          "tag": null,
+          "period_start": null,
+          "period_end": null,
+          "duration": null,
+          "unit": null
+        }
+      ],
+      "calculation_ids": []
+    },
+    {
+      "claim_id": "research_analyst:Overview:1",
+      "role": "Research Analyst",
+      "part": "Overview",
+      "text": "Adobe’s mission is to empower everyone to create, delivering innovative platforms and tools across media.",
+      "evidence": [
+        {
+          "source_id": "10-Q:L833",
+          "quote": "Adobe’s mission is to empower everyone to create. We build innovative platforms and tools that unleash creativity, productivity and personalized customer experiences.",
+          "kind": "line",
+          "filing": "0000796343-26-000156",
+          "line": 833,
+          "tag": null,
+          "period_start": null,
+          "period_end": null,
+          "duration": null,
+          "unit": null
+        }
+      ],
+      "calculation_ids": []
+    },
+    {
+      "claim_id": "research_analyst:Overview:2",
+      "role": "Research Analyst",
+      "part": "Overview",
+      "text": "Insight: Adobe’s AI expansion across solutions is intended to boost creativity, productivity and marketing, but the impact on revenue will be testable through future ARR growth; a decline in ARR would challenge this expectation.",
+      "evidence": [
+        {
+          "source_id": "10-Q:L834",
+          "quote": "In the AI era, we are harnessing the power of AI across our solutions by bringing together our commercially safe first-party and leading partner AI models best suited for the job; deploying conversational and agentic capabilities across offerings; ensuring ubiquity on all surfaces; delivering trusted and secure solutions; and expanding our global presence.",
+          "kind": "line",
+          "filing": "0000796343-26-000156",
+          "line": 834,
+          "tag": null,
+          "period_start": null,
+          "period_end": null,
+          "duration": null,
+          "unit": null
+        }
+      ],
+      "calculation_ids": []
+    },
+    {
+      "claim_id": "financial_analyst:Valuation Insights:1",
+      "role": "Financial Analyst",
+      "part": "Valuation Insights",
+      "text": "Revenue rose year over year.",
+      "evidence": [
+        {
+          "source_id": "quarter:subject:revenue:current",
+          "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+          "kind": "quarter_fact",
+          "filing": "0000796343-26-000177",
+          "line": 103,
+          "tag": null,
+          "period_start": null,
+          "period_end": "2026-11-27",
+          "duration": "3 months",
+          "unit": "USD millions"
+        },
+        {
+          "source_id": "quarter:subject:revenue:prior",
+          "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+          "kind": "quarter_fact",
+          "filing": "0000796343-26-000177",
+          "line": 103,
+          "tag": null,
+          "period_start": null,
+          "period_end": "2025-11-28",
+          "duration": "3 months",
+          "unit": "USD millions"
+        }
+      ],
+      "calculation_ids": []
+    },
+    {
+      "claim_id": "financial_analyst:Valuation Insights:2",
+      "role": "Financial Analyst",
+      "part": "Valuation Insights",
+      "text": "Diluted earnings per share was reported.",
+      "evidence": [
+        {
+          "source_id": "quarter:subject:diluted_eps:current",
+          "quote": "Diluted net income per share | $ | 4.80 | | | $ | 4.45 | | | $ | 18.27 | | | $ | 16.70 |",
+          "kind": "quarter_fact",
+          "filing": "0000796343-26-000177",
+          "line": 134,
+          "tag": null,
+          "period_start": null,
+          "period_end": "2026-11-27",
+          "duration": "3 months",
+          "unit": "USD/share"
+        }
+      ],
+      "calculation_ids": []
+    },
+    {
+      "claim_id": "financial_analyst:Valuation Insights:3",
+      "role": "Financial Analyst",
+      "part": "Valuation Insights",
+      "text": "Revenue grew by double‑digit percent year over year.",
+      "evidence": [
+        {
+          "source_id": "ratio:subject:quarter_revenue_growth_pct",
+          "quote": "Comparable prior-year quarter revenue growth: (6866 / 6194 - 1) * 100 = 10.849209",
+          "kind": "ratio",
+          "filing": null,
+          "line": null,
+          "tag": null,
+          "period_start": null,
+          "period_end": "2026-11-27",
+          "duration": null,
+          "unit": null
+        }
+      ],
+      "calculation_ids": [
+        "ratio:subject:quarter_revenue_growth_pct"
+      ]
+    },
+    {
+      "claim_id": "financial_analyst:Valuation Insights:4",
+      "role": "Financial Analyst",
+      "part": "Valuation Insights",
+      "text": "Insight: Revenue growth may lift operating margin; if operating margin rises in the next filing, the view would strengthen.",
+      "evidence": [
+        {
+          "source_id": "ratio:subject:quarter_revenue_growth_pct",
+          "quote": "Comparable prior-year quarter revenue growth: (6866 / 6194 - 1) * 100 = 10.849209",
+          "kind": "ratio",
+          "filing": null,
+          "line": null,
+          "tag": null,
+          "period_start": null,
+          "period_end": "2026-11-27",
+          "duration": null,
+          "unit": null
+        },
+        {
+          "source_id": "ratio:subject:operating_margin_pct",
+          "quote": "operating_margin_pct: 2,354,000,000 / 6,760,000,000 * 100 = 34.822485",
+          "kind": "ratio",
+          "filing": null,
+          "line": null,
+          "tag": null,
+          "period_start": null,
+          "period_end": "2026-08-28",
+          "duration": null,
+          "unit": null
+        }
+      ],
+      "calculation_ids": [
+        "ratio:subject:quarter_revenue_growth_pct",
+        "ratio:subject:operating_margin_pct"
+      ]
+    }
+  ]
+}

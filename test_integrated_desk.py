@@ -76,6 +76,10 @@ class DeskTests(unittest.TestCase):
   self.assertEqual(desk.shared.downloads,0);self.assertTrue(folder.name.startswith('TEST_'))
   self.assertFalse(any(p.name.startswith('SCREEN_') for p in folder.parent.iterdir()))
   self.assertTrue((folder/'team/facts.json').exists());self.assertTrue((folder/'worksheet/worksheet.md').exists())
+  status = json.loads((folder/'status.json').read_text())
+  self.assertEqual(status['client_view'], 'withheld')
+  self.assertIn('per_share_value', status['decision_blockers'])
+  self.assertIn('reference_close', status['decision_blockers'])
   self.assertEqual(json.loads((folder/'team/worksheet_input.json').read_text())['verified_report'],'verified_report.md')
   final=(folder/'final_report.md').read_text();self.assertLess(final.index('Verified revenue'),final.index('## Worksheet'))
   self.assertIn('0000000001-26-000001',final.splitlines()[0])
@@ -182,6 +186,24 @@ class DeskTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'differ from the source-backed SEC extraction'):
    compose(folder)
 
+ def test_revenue_comparison_keeps_rows_in_their_own_reporting_windows(self):
+  from integrated_desk.evidence_report import revenue_period_comparison
+  from quarterly_evidence import QUARTER_IDS
+  from test_quarterly_mode import QuarterlyModeTests
+
+  quarterly = QuarterlyModeTests().facts()
+  release = dict(zip(QUARTER_IDS, [
+   {'period_end': '2026-12-31', 'unit': 'USD millions', 'line': 19},
+   {'period_end': '2025-12-31', 'unit': 'USD millions'},
+   {},
+   {'value': '6.5'},
+  ]))
+  report = '\n'.join(revenue_period_comparison(release, URL, quarterly))
+  self.assertIn('2026-12-31 | 2025-12-31 | +6.50%', report)
+  self.assertIn('2026-10-03 | 2025-09-27 | +20.00%', report)
+  release[QUARTER_IDS[0]]['period_end'] = '2026-10-03'
+  self.assertEqual(revenue_period_comparison(release, URL, quarterly), [])
+
  def test_dated_close_is_recorded_before_team_runs(self):
   from datetime import datetime
   cutoff=datetime.fromisoformat('2026-11-24T07:03:22-05:00')
@@ -229,6 +251,25 @@ class DeskTests(unittest.TestCase):
   folder=self.p/'team';team_files(folder);rules=json.loads((Path(__file__).parent/'worksheet_rules.json').read_text());data=worksheet.compute(folder,rules,None)
   self.assertEqual(data['calculations']['owner_cash_flow']['value'],'9');self.assertEqual(data['calculations']['owner_cash_flow']['arithmetic'],'12 + 5 - 8 = 9')
 
+ def test_worksheet_withholds_value_when_cash_flow_or_units_fail(self):
+  folder = self.p / 'team'
+  team_files(folder)
+  rules = json.loads((Path(__file__).parent / 'worksheet_rules.json').read_text())
+  facts = json.loads((folder / 'facts.json').read_text())
+  capex = facts['concepts']['capex']['current']
+  capex['val'] = 20
+  put(folder / 'facts.json', facts)
+  negative = worksheet.compute(folder, rules, None)
+  self.assertEqual(set(negative['calculations']), {'owner_cash_flow'})
+  self.assertEqual(negative['calculations']['owner_cash_flow']['value'], '-3')
+  self.assertIn('value_cases', worksheet.decision_blockers(negative))
+
+  capex['unit'] = 'EUR'
+  put(folder / 'facts.json', facts)
+  mismatch = worksheet.compute(folder, rules, None)
+  self.assertEqual(mismatch['calculations'], {})
+  self.assertIn('capital_spending', worksheet.decision_blockers(mismatch))
+
 class ArchiveReuseTests(unittest.TestCase):
  def test_cached_archive_needs_no_network_and_corruption_fails(self):
   with tempfile.TemporaryDirectory() as directory:
@@ -256,7 +297,7 @@ class IntegrationBoundaryTests(unittest.TestCase):
    coordinator=Coordinator(desk,bundle,SimpleNamespace(),errors);packet=coordinator.packet(RESEARCH)
    self.assertEqual(packet['expected_output']['skill_files'][0]['path'],'seeker_output.txt')
    self.assertEqual((p/'seeker_output.txt').read_bytes(),skill.read_bytes())
-   rec=bundle.sources['skill:spinoff:L2'];claim={'text':rec['quote'],'evidence':[{'source_id':rec['source_id'],'quote':rec['quote']}],'calculation_ids':[]}
+   rec=bundle.sources['skill:spinoff:L2'];claim={'text':'The saved skill output records a score.','evidence':[{'source_id':rec['source_id'],'quote':rec['quote']}],'calculation_ids':[]}
    self.assertEqual(check_claim(claim,bundle.sources,{rec['source_id']},RESEARCH),[])
    claim['text']='The doubled score is 16.0 points.'
    self.assertTrue(any('cannot recompute' in x for x in check_claim(claim,bundle.sources,{rec['source_id']},RESEARCH)))
@@ -272,7 +313,9 @@ class IntegrationBoundaryTests(unittest.TestCase):
     for _ in range(50):
      if jobs.get(identifier)['status']!='running':break
      time.sleep(.01)
-   args=popen.call_args.args[0];self.assertTrue(args[3].endswith('/desk.py'));self.assertIn('TEST',args);self.assertFalse(popen.call_args.kwargs['shell'])
+   args=popen.call_args.args[0];self.assertIn('-X',args);self.assertIn('utf8',args)
+   self.assertTrue(any(arg.endswith('/desk.py') for arg in args))
+   self.assertIn('TEST',args);self.assertFalse(popen.call_args.kwargs['shell'])
  def test_page_shows_only_a_completed_sealed_saved_report(self):
   from lab05_page import Jobs
   from integrated_desk.storage import digest
@@ -281,6 +324,7 @@ class IntegrationBoundaryTests(unittest.TestCase):
    put(folder/'manifest.json',{'status':'completed','final_sha256':digest(folder/'final_report.md')})
    jobs=Jobs(p);job=jobs.latest();self.assertEqual(jobs.report(job['id']),'Saved final report')
    (folder/'final_report.md').write_text('tampered')
+   with self.assertRaisesRegex(ValueError,'integrity check'):jobs.report(job['id'])
    with self.assertRaisesRegex(ValueError,'No completed'):jobs.latest()
 
 class OfflineVerifierTests(unittest.TestCase):

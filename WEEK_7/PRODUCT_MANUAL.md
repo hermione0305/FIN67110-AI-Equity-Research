@@ -25,6 +25,16 @@ Joseph's records confirm Purdue API access and a successful short model request.
 
 The worksheet is a pipeline step because the desk runs it after team verification, reads the saved verified team output, writes a separate worksheet result, then joins that result into the final report. The KR run stores the Seeker output, all team-stage evidence, and both worksheet files together: [skill output](../checkpoint_evidence/checkpoint4/kroger/skill/seeker_output.txt), [team run artifacts](../checkpoint_evidence/checkpoint4/kroger/team/), and [worksheet view](../checkpoint_evidence/checkpoint4/kroger/worksheet/worksheet.md). These saved outputs let a reviewer trace the diagram's stage transitions. KR ran from Shashank's patched clone, as described in the run record; it does not prove a fresh run on the current team snapshot.
 
+## Decision threshold
+
+Run a ticker in **Annual** mode to calculate the **Pro Forma** and **Market Comparables** scenarios. Comparable tickers are optional. For the market method, enter at least two comparable U.S. tickers so the desk can check their annual EPS and get unadjusted closes from the same trading session. The worksheet records the assumptions, filing accessions, and price sources it used.
+
+**Pro Forma** projects five years of diluted EPS. It uses forecast EPS as a proxy for annual distributable earnings, discounts those five years, and adds the discounted terminal value based on year-five earnings with zero growth thereafter. **Market Comparables** uses one historical fiscal year of reported peer EPS to calculate trailing P/E. It applies the median and lowest peer multiples to the subject's year-two forecast EPS, then discounts the resulting prices to today.
+
+The revenue forecast uses up to three annual growth observations and a comparable year-to-date observation when the saved filing supports it. It gives equal weight to the median company growth rate and the median annual growth rate of at least two selected peers with fiscal year ends within 183 days of the subject's. The prepared Kroger case uses the Census Bureau's January–October U.S. grocery-store sales growth for its industry benchmark and starts its earnings projection from Kroger's full-year adjusted EPS guidance.
+
+Use the tabs at the top of **Decision threshold** to switch methods. The downside value sets that method's maximum purchase price. A reference price lets the panel check that price against the maximum. A user-entered reference price is a scenario input. If a run lacks the inputs for a method, the tab shows which evidence it needs.
+
 ## Spin-off screen sensitivity
 
 [Candidate-level ranking comparison and reproduction command](../checkpoint_evidence/checkpoint4/MARKET_CAP_SENSITIVITY.md).
@@ -107,3 +117,8 @@ Shashank's successful Kroger run used a patched clone based on `aa200e5` and
 his local key. That patch overlaps the team's later filing parser and context
 changes. Integration of the Kroger patch and an independent clean-clone run of
 the team snapshot remain open. [Kroger patch review notes](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/1466933f4fe44d1b8647e9f255976bc9900c0110/WEEK_7/TEAM_DESK_KROGER_PATCH_NOTES.md).
+
+## Final presentation
+
+Use the [10-minute rehearsal and live pass gate](FINAL_PRESENTATION.md) to show
+one client question from the filing through the worksheet and client decision.

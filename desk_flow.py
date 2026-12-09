@@ -118,13 +118,27 @@ class Runtime:
         state.outputs['Verifier'] = result
         state.call_counts = dict(self.calls.counts)
         review_path = Path(state.folder)/'review_final.json'
-        review = json.loads(review_path.read_text()) if review_path.exists() else {}
+        review = json.loads(review_path.read_bytes()) if review_path.exists() else {}
         counts = {part:sum(len(p.get('claims',[])) for p in self.coordinator.outputs[owner].get('parts',[])
                           if p.get('title')==part)
                   for part,owner in ((PARTS[0],RESEARCH),(PARTS[1],RESEARCH),(PARTS[2],FINANCIAL),(PARTS[3],RESEARCH))}
+        manager_clear = set(review) == set(PARTS) and all(review[part] == [] for part in PARTS)
+        marks = result['marks']
+        verifier_clear = (result['status'] == 'passed' and result['semantic_completed']
+                          and result['number_count'] > 0 and len(marks) == result['number_count']
+                          and all(row['mark'] == 'correct' for row in marks))
         status = ('failed' if state.errors or result['status']=='failed' or not all(counts.values()) else
-                  'needs_review' if any(review.values()) or result['status']=='needs_review' else 'passed')
-        summary = {'status':status,'analyst_claims_by_section':counts,'number_count':result['number_count'],
+                  'needs_review' if not manager_clear or not verifier_clear else 'passed')
+        advisor = self.coordinator.outputs[ADVISOR]
+        advisor_checks = review.get(PARTS[4], [])
+        generated = advisor.get('recommendation') in ('Buy', 'Hold', 'Sell') and bool((advisor.get('thesis') or '').strip())
+        advisor_status = {'generated': generated,
+                          'release_status': ('approved_for_research_report' if status == 'passed' else 'provisional')
+                          if generated else 'unavailable',
+                          'advisor_findings': advisor_checks,
+                          'manager_clear': manager_clear, 'verifier_clear': verifier_clear}
+        summary = {'status':status,'advisor':advisor_status,
+                   'analyst_claims_by_section':counts,'number_count':result['number_count'],
                    'semantic_completed':result['semantic_completed'],'semantic_batch_count':result['batch_count'],
                    'unresolved_numbers':result['unresolved_count'],'errors':list(state.errors),
                    'model_calls':getattr(self.calls,'outcomes',{}),'report':state.report,
@@ -233,12 +247,12 @@ def copy_saved_run(source, parent=None, report=None, *, reuse_semantic=True):
         output=path.with_name(path.name.replace('_input.json','_output.json'))
         if not output.exists(): continue
         cache=destination/'semantic_cache';cache.mkdir(exist_ok=True)
-        cached_input=json.loads(path.read_text())
+        cached_input=json.loads(path.read_bytes())
         if 'instructions' not in cached_input:
             match=re.search(r'verification_batch_(\d+)_input',path.name)
             node=source/'nodes'/f'verifier_{int(match[1])}_input.json' if match else None
             if node is not None and node.exists():
-                cached_input['instructions']=json.loads(node.read_text()).get('instructions')
+                cached_input['instructions']=json.loads(node.read_bytes()).get('instructions')
         save_json(cache/f'cached_{index:03d}_input.json',cached_input)
         shutil.copyfile(output,cache/f'cached_{index:03d}_output.json')
     metadata={'mode':'verify-only','source_run':str(source),'run_time':stamp}
@@ -252,7 +266,7 @@ def main(argv=None):
     parser.add_argument('ticker',nargs='?')
     parser.add_argument('--peers',nargs='+',default=[],help='Space- or comma-separated tickers')
     parser.add_argument('--price',type=float,help='Positive USD price per share')
-    parser.add_argument('--mode',choices=['annual','quarterly'],default='annual',help='Annual is the default; quarterly uses only the selected 10-Q, without annualizing')
+    parser.add_argument('--mode',choices=['annual','quarterly'],default='annual',help='Annual is the default; quarterly uses the selected 10-Q for XBRL facts and a later earnings release as a separate period-bound lane when available')
     parser.add_argument('--reuse-sec-inputs',type=Path,help='Reuse one issuer\'s saved identity, filing history, company facts and validated SEC responses')
     parser.add_argument('--verify-only',type=Path,help='Verify a saved run in a new folder; run no other nodes')
     parser.add_argument('--report',type=Path,help='With --verify-only, check this revised report using the saved run evidence')

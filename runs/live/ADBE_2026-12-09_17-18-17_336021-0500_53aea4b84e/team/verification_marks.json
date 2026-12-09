@@ -1,0 +1,962 @@
+[
+  {
+    "id": "N00001",
+    "number": "6866",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 103,
+      "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+      "filing": "0000796343-26-000177",
+      "period_end": "2026-11-27",
+      "filing_period_end": "2026-11-27",
+      "definition": "GAAP as reported; not adjusted. Unaudited.",
+      "period_start": null,
+      "duration": "3 months",
+      "start_basis": "Start date not stated; retain the explicit duration and end date.",
+      "unit": "USD millions",
+      "column": 0,
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 94,
+          "quote": "Condensed Consolidated Statements of Income",
+          "filing": "0000796343-26-000177"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 95,
+          "quote": "(In millions, except per share data; unaudited)",
+          "filing": "0000796343-26-000177"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 97,
+          "quote": "| Three Months Ended | | Twelve Months Ended",
+          "filing": "0000796343-26-000177"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 98,
+          "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+          "filing": "0000796343-26-000177"
+        }
+      ],
+      "basis": "GAAP as reported; not adjusted. Unaudited."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00002",
+    "number": "6194",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 103,
+      "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+      "filing": "0000796343-26-000177",
+      "period_end": "2025-11-28",
+      "filing_period_end": "2025-11-28",
+      "definition": "GAAP as reported; not adjusted. Unaudited.",
+      "period_start": null,
+      "duration": "3 months",
+      "start_basis": "Start date not stated; retain the explicit duration and end date.",
+      "unit": "USD millions",
+      "column": 1,
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 94,
+          "quote": "Condensed Consolidated Statements of Income",
+          "filing": "0000796343-26-000177"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 95,
+          "quote": "(In millions, except per share data; unaudited)",
+          "filing": "0000796343-26-000177"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 97,
+          "quote": "| Three Months Ended | | Twelve Months Ended",
+          "filing": "0000796343-26-000177"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 98,
+          "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+          "filing": "0000796343-26-000177"
+        }
+      ],
+      "basis": "GAAP as reported; not adjusted. Unaudited."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00003",
+    "number": "4.8",
+    "mark": "correct",
+    "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "line",
+      "document": "earnings_release_99_1",
+      "line": 134,
+      "quote": "Diluted net income per share | $ | 4.80 | | | $ | 4.45 | | | $ | 18.27 | | | $ | 16.70 |",
+      "filing": "0000796343-26-000177",
+      "period_end": "2026-11-27",
+      "filing_period_end": "2026-11-27",
+      "definition": "GAAP as reported; not adjusted. Unaudited.",
+      "period_start": null,
+      "duration": "3 months",
+      "start_basis": "Start date not stated; retain the explicit duration and end date.",
+      "unit": "USD/share",
+      "column": 0,
+      "period_evidence": [
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 94,
+          "quote": "Condensed Consolidated Statements of Income",
+          "filing": "0000796343-26-000177"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 95,
+          "quote": "(In millions, except per share data; unaudited)",
+          "filing": "0000796343-26-000177"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 97,
+          "quote": "| Three Months Ended | | Twelve Months Ended",
+          "filing": "0000796343-26-000177"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 98,
+          "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+          "filing": "0000796343-26-000177"
+        },
+        {
+          "kind": "line",
+          "document": "earnings_release_99_1",
+          "line": 132,
+          "quote": "Basic net income per share | $ | 4.81 | | | $ | 4.45 | | | $ | 18.29 | | | $ | 16.73 |",
+          "filing": "0000796343-26-000177"
+        }
+      ],
+      "basis": "GAAP as reported; not adjusted. Unaudited."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00004",
+    "number": "10.849209",
+    "mark": "correct",
+    "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "ratio",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "6866",
+          "source": {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 103,
+            "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+            "filing": "0000796343-26-000177",
+            "period_end": "2026-11-27",
+            "filing_period_end": "2026-11-27",
+            "definition": "",
+            "period_start": null,
+            "duration": "3 months",
+            "start_basis": "Start date not stated; retain the explicit duration and end date.",
+            "unit": "USD millions",
+            "column": 0,
+            "period_evidence": [
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 94,
+                "quote": "Condensed Consolidated Statements of Income",
+                "filing": "0000796343-26-000177"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 95,
+                "quote": "(In millions, except per share data; unaudited)",
+                "filing": "0000796343-26-000177"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 97,
+                "quote": "| Three Months Ended | | Twelve Months Ended",
+                "filing": "0000796343-26-000177"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 98,
+                "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+                "filing": "0000796343-26-000177"
+              }
+            ],
+            "basis": "GAAP as reported; not adjusted. Unaudited."
+          }
+        },
+        {
+          "name": "b",
+          "value": "6194",
+          "source": {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 103,
+            "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+            "filing": "0000796343-26-000177",
+            "period_end": "2025-11-28",
+            "filing_period_end": "2025-11-28",
+            "definition": "",
+            "period_start": null,
+            "duration": "3 months",
+            "start_basis": "Start date not stated; retain the explicit duration and end date.",
+            "unit": "USD millions",
+            "column": 1,
+            "period_evidence": [
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 94,
+                "quote": "Condensed Consolidated Statements of Income",
+                "filing": "0000796343-26-000177"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 95,
+                "quote": "(In millions, except per share data; unaudited)",
+                "filing": "0000796343-26-000177"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 97,
+                "quote": "| Three Months Ended | | Twelve Months Ended",
+                "filing": "0000796343-26-000177"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 98,
+                "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+                "filing": "0000796343-26-000177"
+              }
+            ],
+            "basis": "GAAP as reported; not adjusted. Unaudited."
+          }
+        }
+      ],
+      "definition": "GAAP total revenue growth versus the comparable prior-year quarter, not annual or sequential-quarter growth; current divided by prior quarter revenue minus one, in percent. Inputs retain their stated durations, dates and displayed monetary scale. Quarterly mode; no annualization; inputs must retain their own exact periods and selected 10-Q accession."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00005",
+    "number": "34.822485",
+    "mark": "correct",
+    "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "ratio",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "2354000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "6760000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:Revenues",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        }
+      ],
+      "definition": "GAAP operating income divided by total revenue for the same exact quarter, in percent. Quarterly mode; no annualization; inputs must retain their own exact periods and selected 10-Q accession. Selected input definitions: us-gaap:OperatingIncomeLoss: The net result for the period of deducting operating expenses from operating revenues. | us-gaap:Revenues: Amount of revenue recognized from goods sold, services rendered, insurance premiums, or other activities that constitute an earning process. Includes, but is not limited to, investment and interest income before deduction of interest expense when recognized as a component of revenue, and sales and trading gain (loss)."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00006",
+    "number": "6760000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:Revenues",
+      "period_start": "2026-05-30",
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00007",
+    "number": "5988000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:Revenues",
+      "period_start": "2025-05-31",
+      "period_end": "2025-08-29",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00008",
+    "number": "19776000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:Revenues",
+      "period_start": "2025-11-29",
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00009",
+    "number": "17575000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:Revenues",
+      "period_start": "2024-11-30",
+      "period_end": "2025-08-29",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00010",
+    "number": "2354000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "period_start": "2026-05-30",
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00011",
+    "number": "2173000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "period_start": "2025-05-31",
+      "period_end": "2025-08-29",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00012",
+    "number": "7010000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "period_start": "2025-11-29",
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00013",
+    "number": "6445000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "period_start": "2024-11-30",
+      "period_end": "2025-08-29",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00014",
+    "number": "1827000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:NetIncomeLoss",
+      "period_start": "2026-05-30",
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00015",
+    "number": "1772000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:NetIncomeLoss",
+      "period_start": "2025-05-31",
+      "period_end": "2025-08-29",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00016",
+    "number": "5428000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:NetIncomeLoss",
+      "period_start": "2025-11-29",
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00017",
+    "number": "5274000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:NetIncomeLoss",
+      "period_start": "2024-11-30",
+      "period_end": "2025-08-29",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00018",
+    "number": "4.62",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "period_start": "2026-05-30",
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD/shares"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00019",
+    "number": "4.18",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "period_start": "2025-05-31",
+      "period_end": "2025-08-29",
+      "filing": "0000796343-26-000156",
+      "unit": "USD/shares"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00020",
+    "number": "13.47",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "period_start": "2025-11-29",
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD/shares"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00021",
+    "number": "12.26",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "period_start": "2024-11-30",
+      "period_end": "2025-08-29",
+      "filing": "0000796343-26-000156",
+      "unit": "USD/shares"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00022",
+    "number": "11764000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:StockholdersEquity",
+      "period_start": null,
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00023",
+    "number": "11770000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:StockholdersEquity",
+      "period_start": null,
+      "period_end": "2025-08-29",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00024",
+    "number": "11764000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:StockholdersEquity",
+      "period_start": null,
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00025",
+    "number": "11770000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:StockholdersEquity",
+      "period_start": null,
+      "period_end": "2025-08-29",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00026",
+    "number": "4766000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:LongTermDebt",
+      "period_start": null,
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00027",
+    "number": "4766000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:LongTermDebt",
+      "period_start": null,
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00028",
+    "number": "7646000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "period_start": "2025-11-29",
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00029",
+    "number": "6871000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "period_start": "2024-11-30",
+      "period_end": "2025-08-29",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00030",
+    "number": "180000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "period_start": "2025-11-29",
+      "period_end": "2026-08-28",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00031",
+    "number": "145000000",
+    "mark": "correct",
+    "reason": "Exact tag/period/filing match.",
+    "correction": null,
+    "source": {
+      "kind": "tag",
+      "entity": "subject",
+      "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "period_start": "2024-11-30",
+      "period_end": "2025-08-29",
+      "filing": "0000796343-26-000156",
+      "unit": "USD"
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00032",
+    "number": "12.892452",
+    "mark": "correct",
+    "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "ratio",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "6760000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:Revenues",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "5988000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:Revenues",
+            "period_start": "2025-05-31",
+            "period_end": "2025-08-29",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        }
+      ],
+      "definition": "Comparable prior-year quarter revenue growth: current divided by prior revenue, minus one, in percent. Quarterly mode; no annualization; inputs must retain their own exact periods and selected 10-Q accession. Selected input definitions: us-gaap:Revenues: Amount of revenue recognized from goods sold, services rendered, insurance premiums, or other activities that constitute an earning process. Includes, but is not limited to, investment and interest income before deduction of interest expense when recognized as a component of revenue, and sales and trading gain (loss). | us-gaap:Revenues: Amount of revenue recognized from goods sold, services rendered, insurance premiums, or other activities that constitute an earning process. Includes, but is not limited to, investment and interest income before deduction of interest expense when recognized as a component of revenue, and sales and trading gain (loss)."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00033",
+    "number": "34.822485",
+    "mark": "correct",
+    "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "ratio",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "2354000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "6760000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:Revenues",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        }
+      ],
+      "definition": "GAAP operating income divided by total revenue for the same exact quarter, in percent. Quarterly mode; no annualization; inputs must retain their own exact periods and selected 10-Q accession. Selected input definitions: us-gaap:OperatingIncomeLoss: The net result for the period of deducting operating expenses from operating revenues. | us-gaap:Revenues: Amount of revenue recognized from goods sold, services rendered, insurance premiums, or other activities that constitute an earning process. Includes, but is not limited to, investment and interest income before deduction of interest expense when recognized as a component of revenue, and sales and trading gain (loss)."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00034",
+    "number": "0.405134",
+    "mark": "correct",
+    "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "ratio",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "4766000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:LongTermDebt",
+            "period_start": null,
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "11764000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:StockholdersEquity",
+            "period_start": null,
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        }
+      ],
+      "definition": "Total long-term debt already including current maturities, divided by year-end equity; no double counting. Selected input definitions: us-gaap:LongTermDebt: Amount, after unamortized (discount) premium and debt issuance costs, of long-term debt. Includes, but not limited to, notes payable, bonds payable, debentures, mortgage loans and commercial paper. Excludes capital lease obligations. | us-gaap:StockholdersEquity: Total of all stockholders' equity (deficit) items, net of receivables from officers, directors, owners, and affiliates of the entity which are attributable to the parent. The amount of the economic entity's stockholders' equity attributable to the parent excludes the amount of stockholders' equity which is allocable to that ownership interest in subsidiary equity which is not attributable to the parent (noncontrolling interest, minority interest). This excludes temporary equity and is sometimes called permanent equity."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  },
+  {
+    "id": "N00035",
+    "number": "34.822485",
+    "mark": "correct",
+    "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+    "correction": null,
+    "source": {
+      "kind": "ratio",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "2354000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "6760000000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:Revenues",
+            "period_start": "2026-05-30",
+            "period_end": "2026-08-28",
+            "filing": "0000796343-26-000156",
+            "unit": "USD"
+          }
+        }
+      ],
+      "definition": "GAAP operating income divided by total revenue for the same exact quarter, in percent. Quarterly mode; no annualization; inputs must retain their own exact periods and selected 10-Q accession. Selected input definitions: us-gaap:OperatingIncomeLoss: The net result for the period of deducting operating expenses from operating revenues. | us-gaap:Revenues: Amount of revenue recognized from goods sold, services rendered, insurance premiums, or other activities that constitute an earning process. Includes, but is not limited to, investment and interest income before deduction of interest expense when recognized as a component of revenue, and sales and trading gain (loss)."
+    },
+    "code_status": "correct",
+    "semantic_status": "correct"
+  }
+]

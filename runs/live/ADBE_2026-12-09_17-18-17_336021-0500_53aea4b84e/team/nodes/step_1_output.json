@@ -1,0 +1,6 @@
+{
+  "step": 1,
+  "name": "Resolve ticker to CIK",
+  "error": null,
+  "stdout": "ADBE -> CIK 0000796343 (ADOBE INC.)\n"
+}

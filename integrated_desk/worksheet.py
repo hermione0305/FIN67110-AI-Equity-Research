@@ -47,7 +47,65 @@ def compute(team,rules,spinoff):
    result['inputs']['user_price_USD_per_share']=str(value);result['sources']['user_price_USD_per_share']={'kind':'user_input','file':'team/verification_facts.json','unit':'USD/share'}
  else:result['unavailable']['market_close']='No saved closing price and trading date. A user-supplied price is not relabeled as a market close.'
  result['limitations']='Saved-input worksheet only. Missing separation, ownership and liquidity evidence is not estimated. Cash-flow capitalization is not equity value or a recommendation.'
+ if 'decision_valuation' in rules:
+  from . import valuation
+  def saved(path):
+   return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+  growth_evidence={}
+  if rules['decision_valuation'].get('growth_method')=='annual_ytd_industry':
+   raw=saved(team/'companyfacts_raw.json')
+   growth_evidence['earlier']=valuation.earlier_annual_sales_growth(facts,raw)
+   filings=saved(team/'selected_filings.json')
+   selection=filings.get('10-Q')
+   html=team/'10-Q.html'
+   if raw and selection and html.is_file():
+    from quarterly_mode import extract_quarterly_facts
+    quarterly=extract_quarterly_facts(raw,facts['cik'],selection,html.read_bytes())
+    growth_evidence['ytd']=valuation.ytd_sales_growth(quarterly)
+   release=team/'earnings_release_99_1.txt'
+   if (rules['decision_valuation'].get('use_kr_adjusted_guidance')
+       and int(facts.get('cik') or 0)==56873 and release.is_file()):
+    text=release.read_text(encoding='utf-8')
+    growth_evidence['guidance']=valuation.kroger_guidance(
+     text,filings.get('8-K',{}))
+    if growth_evidence['guidance']:
+     release_ytd=valuation.kroger_release_ytd(text,filings['8-K'],saved(team/'quarterly_facts.json'))
+     if release_ytd and release_ytd['current_period']>(growth_evidence.get('ytd') or {}).get('current_period',''):
+      growth_evidence['ytd']=release_ytd
+  result['decision_valuations']=valuation.compute(
+   facts,rules['decision_valuation'],saved(team/'peers.json'),saved(team.parent/'inputs/peer_closes.json'),**growth_evidence)
+  if any('base' in method for method in result['decision_valuations'].values()):
+   del result['unavailable']['per_share_value']
  return result
+
+def decision_blockers(data):
+    """Explain which saved worksheet inputs can support a price comparison."""
+    unavailable = data.get('unavailable', {})
+    blockers = {
+        name: unavailable[name]
+        for name in ('after_tax_earnings', 'capital_spending', 'depreciation',
+                     'owner_cash_flow', 'value_cases', 'per_share_value', 'release_view')
+        if name in unavailable
+    }
+    if data.get('kind') == 'reviewed_lab07':
+        return {'reviewed_worksheet': 'Confirm the reviewed valuation and dated reference price with the client.'}
+
+    calculations = data.get('calculations', {})
+    if 'owner_cash_flow' not in calculations:
+        capex = data.get('inputs', {}).get('capital_spending')
+        if capex is not None and Decimal(capex) < 0:
+            blockers['capital_spending'] = 'Saved capex is negative. Check the filing sign convention.'
+    blockers['per_share_value'] = (
+        'Cash-flow capitalization needs a reviewed equity bridge and dated share count before a per-share comparison.'
+        if 'low_cash_flow_capitalization' in calculations
+        else 'No supported cash-flow value case and reviewed per-share calculation were saved.'
+    )
+    blockers['release_view'] = 'A supported per-share estimate and dated reference close are both required.'
+    if any('base' in method for method in data.get('decision_valuations', {}).values()):
+        blockers.pop('per_share_value', None)
+        blockers.pop('release_view', None)
+    return blockers
+
 
 def render(data):
  lines=['## Worksheet','',f"Reporting mode: {data['mode']}. Quarter and year-to-date amounts are not annual amounts.",'',
@@ -67,6 +125,9 @@ def render(data):
  for name,row in data['calculations'].items():lines.append(f"- {name}: {row['arithmetic']} {row['unit']}")
  lines+=['','### Unavailable inputs','']+[f'- {name}: unavailable — {reason}' for name,reason in data['unavailable'].items()]
  lines+=['',data['limitations']]
+ if 'decision_valuations' in data:
+  from .valuation import render
+  lines+=['',*render(data['decision_valuations'])]
  return '\n'.join(lines)+'\n'
 
 def run(saved_team_output):
