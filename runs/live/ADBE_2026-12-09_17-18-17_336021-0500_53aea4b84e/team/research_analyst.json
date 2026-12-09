@@ -1,0 +1,104 @@
+{
+  "parts": [
+    {
+      "title": "Market Positioning and Growth Outlook",
+      "claims": [
+        {
+          "text": "Adobe serves distinct customer groups including Creative & Marketing Professionals and Business Professionals & Consumers.",
+          "evidence": [
+            {
+              "source_id": "10-Q:L842",
+              "quote": "Creative & Marketing Professionals"
+            },
+            {
+              "source_id": "10-Q:L845",
+              "quote": "Business Professionals & Consumers"
+            }
+          ],
+          "calculation_ids": []
+        },
+        {
+          "text": "Growth in subscription revenue for the Creative & Marketing Professionals group is driven by flagship Creative Cloud apps and Experience Manager, while the Business Professionals & Consumers group benefits from Acrobat strength.",
+          "evidence": [
+            {
+              "source_id": "10-Q:L907",
+              "quote": "Increases in subscription revenue for the Creative & Marketing Professionals customer group were driven by strength in Creative Cloud flagship apps and Adobe Experience Manager and agentic web apps, including the contribution from Semrush. Increases in subscription revenue for the Business Professionals & Consumers customer group were driven by strength in Acrobat."
+            }
+          ],
+          "calculation_ids": []
+        },
+        {
+          "text": "Insight: Adobe’s customer‑focused strategy emphasizes delivering new AI‑enhanced features to increase acquisition and retention, but the actual impact on revenue will be reflected in future ARR trends.",
+          "evidence": [
+            {
+              "source_id": "10-Q:L849",
+              "quote": "Our success will be achieved through continued customer acquisition and retention by delivering valuable new features and technologies to customers with our latest releases, including generative AI capabilities to enhance creativity, productivity and marketing"
+            }
+          ],
+          "calculation_ids": []
+        }
+      ]
+    },
+    {
+      "title": "Future Developments and Strategic Recommendations",
+      "claims": [
+        {
+          "text": "Adobe invests heavily in research and development, focusing on software development, AI training, and new product enhancements.",
+          "evidence": [
+            {
+              "source_id": "10-Q:L984",
+              "quote": "Investments in research and development, including the recruiting and hiring of software developers, are critical to remain competitive in the marketplace and are directly related to continued timely development of new and enhanced offerings and solutions."
+            }
+          ],
+          "calculation_ids": []
+        },
+        {
+          "text": "The company plans to continue expanding its global presence and AI‑driven solutions to meet evolving market needs.",
+          "evidence": [
+            {
+              "source_id": "10-Q:L834",
+              "quote": "and expanding our global presence."
+            }
+          ],
+          "calculation_ids": []
+        },
+        {
+          "text": "Insight: Continued R&D spending is intended to sustain competitive advantage, yet the effect on future subscription growth remains unconfirmed and will be observable in subsequent quarterly ARR metrics.",
+          "evidence": [
+            {
+              "source_id": "10-Q:L984",
+              "quote": "Investments in research and development, including the recruiting and hiring of software developers, are critical to remain competitive in the marketplace and are directly related to continued timely development of new and enhanced offerings and solutions."
+            }
+          ],
+          "calculation_ids": []
+        }
+      ]
+    },
+    {
+      "title": "Overview",
+      "claims": [
+        {
+          "text": "Adobe’s mission is to empower everyone to create, delivering innovative platforms and tools across media.",
+          "evidence": [
+            {
+              "quote": "Adobe’s mission is to empower everyone to create. We build innovative platforms and tools that unleash creativity, productivity and personalized customer experiences.",
+              "source_id": "10-Q:L833"
+            }
+          ],
+          "calculation_ids": []
+        },
+        {
+          "text": "Insight: Adobe’s AI expansion across solutions is intended to boost creativity, productivity and marketing, but the impact on revenue will be testable through future ARR growth; a decline in ARR would challenge this expectation.",
+          "evidence": [
+            {
+              "quote": "In the AI era, we are harnessing the power of AI across our solutions by bringing together our commercially safe first-party and leading partner AI models best suited for the job; deploying conversational and agentic capabilities across offerings; ensuring ubiquity on all surfaces; delivering trusted and secure solutions; and expanding our global presence.",
+              "source_id": "10-Q:L834"
+            }
+          ],
+          "calculation_ids": []
+        }
+      ]
+    }
+  ],
+  "metric_ids": []
+}

@@ -266,7 +266,7 @@ def main(argv=None):
     parser.add_argument('ticker',nargs='?')
     parser.add_argument('--peers',nargs='+',default=[],help='Space- or comma-separated tickers')
     parser.add_argument('--price',type=float,help='Positive USD price per share')
-    parser.add_argument('--mode',choices=['annual','quarterly'],default='annual',help='Annual is the default; quarterly uses only the selected 10-Q, without annualizing')
+    parser.add_argument('--mode',choices=['annual','quarterly'],default='annual',help='Annual is the default; quarterly uses the selected 10-Q for XBRL facts and a later earnings release as a separate period-bound lane when available')
     parser.add_argument('--reuse-sec-inputs',type=Path,help='Reuse one issuer\'s saved identity, filing history, company facts and validated SEC responses')
     parser.add_argument('--verify-only',type=Path,help='Verify a saved run in a new folder; run no other nodes')
     parser.add_argument('--report',type=Path,help='With --verify-only, check this revised report using the saved run evidence')

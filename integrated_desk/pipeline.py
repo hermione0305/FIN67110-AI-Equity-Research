@@ -34,11 +34,30 @@ def compose(root):
   from .evidence_report import render
   evidence=evidence_report.read_text(encoding='utf-8')
   if evidence!=render(root):raise ValueError('Evidence report differs from the checked SEC facts')
-  return first+'\n\n'+evidence.rstrip()+'\n\n---\n\n'+(root/'worksheet/worksheet.md').read_text()
+  banner=('## Client decision status\n\nDraft: manager or verifier findings remain. Any displayed rating is provisional; '
+          'the desk has not approved a client recommendation.\n\n')
+  return first+'\n\n'+banner+evidence.rstrip()+'\n\n---\n\n'+(root/'worksheet/worksheet.md').read_text()
  if not (root/'team/verified_report.md').exists():return first+'\n\nSpinoff parts: not applicable\n\nNo ranked ticker was available. Agent team and worksheet: not applicable.\n'
+ team_status=json.loads((root/'team/run_status.json').read_text(encoding='utf-8')) if (root/'team/run_status.json').exists() else {}
+ research_clear=(team_status.get('status')=='passed'
+                 and team_status.get('advisor',{}).get('manager_clear') is True
+                 and team_status.get('advisor',{}).get('verifier_clear') is True)
+ worksheet_path=root/'worksheet/worksheet.json'
+ blockers=worksheet.decision_blockers(json.loads(worksheet_path.read_text())) if worksheet_path.exists() else {'worksheet':'No worksheet was saved.'}
+ if not (root/'inputs/closing_price.json').is_file():blockers['reference_close']='A dated close receipt was not saved by this run.'
+ banner=['## Client decision status','']
+ if research_clear:
+  banner.append('Automated research checks passed. Human review is still required before client release.')
+ else:
+  banner.append('The research draft has unresolved review findings. The client recommendation is withheld.')
+ if blockers:
+  banner+=['','The worksheet also has unresolved decision inputs:']
+  banner += [f'- {name.replace("_", " ")}: {reason}' for name,reason in blockers.items()]
+ else:
+  banner+=['','The worksheet has no recorded valuation blockers. Human sign-off is still required before client release.']
  team=(root/'team/verified_report.md').read_text(encoding='utf-8');_,_,body=team.partition('\n')
  view=(root/'worksheet/worksheet.md').read_text()
- return first+'\n'+body.rstrip()+'\n\n---\n\n'+view
+ return first+'\n\n'+'\n'.join(banner)+'\n\n---\n\n'+body.rstrip()+'\n\n---\n\n'+view
 
 def public_seed(source,destination):
  """Copy only explicit public data artifacts, never .env or credentials."""
@@ -104,13 +123,30 @@ class Desk:
   return self.root/'team/worksheet_input.json'
  def finish(self,status):
   run_status = {'status': status, 'order': self.order, 'ticker': self.ticker,
-                'client_view': 'withheld'}
+                'client_view': 'withheld',
+                'client_view_reason': 'The desk records automated checks only. Human review and sign-off are required before client release.',
+                'client_recommendation_status':'withheld',
+                'client_recommendation_reason':'Research checks or worksheet decision inputs remain unresolved.'}
+  team_status_path=self.root/'team/run_status.json'
+  team_status=json.loads(team_status_path.read_text()) if team_status_path.is_file() else {}
+  research_clear=(status=='completed' and team_status.get('status')=='passed'
+                  and team_status.get('advisor',{}).get('manager_clear') is True
+                  and team_status.get('advisor',{}).get('verifier_clear') is True)
+  run_status['research_report_status']='passed_automated_checks_pending_human_review' if research_clear else 'needs_review'
   worksheet_path = self.root / 'worksheet/worksheet.json'
   if worksheet_path.is_file():
    blockers = worksheet.decision_blockers(json.loads(worksheet_path.read_text()))
    if not (self.root / 'inputs/closing_price.json').is_file():
     blockers['reference_close'] = 'A dated close receipt was not saved by this run.'
    run_status['decision_blockers'] = blockers
+   run_status['client_recommendation_status']=(
+    'eligible_for_human_review' if research_clear and not blockers else 'withheld')
+   if not research_clear:
+    run_status['client_recommendation_reason']='Manager or Verifier checks are not clear; see team/review_final.json and team/run_status.json.'
+   elif blockers:
+    run_status['client_recommendation_reason']='The worksheet has unresolved valuation or reference-price inputs; see decision_blockers.'
+   else:
+    run_status['client_recommendation_reason']='All automated gates are clear; independent human sign-off is still required.'
   put(self.root/'status.json',run_status)
   self.hook.scan()
   files={p.relative_to(self.root).as_posix():digest(p) for p in self.root.rglob('*') if p.is_file() and '.desk_audit' not in p.relative_to(self.root).parts and p.name!='manifest.json'}

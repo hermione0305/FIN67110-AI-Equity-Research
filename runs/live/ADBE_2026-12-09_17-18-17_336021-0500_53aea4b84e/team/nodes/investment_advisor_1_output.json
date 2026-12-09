@@ -1,0 +1,9 @@
+{
+  "output": {
+    "thesis": "Hold",
+    "recommendation": "Hold",
+    "deciding_metric_id": "ratio:subject:operating_margin_pct",
+    "rationale": "Insight: if operating margin were to fall below the mid‑thirty percent range, indicating weaker subscription growth or a less successful AI rollout, the recommendation would shift."
+  },
+  "response_id": "chatcmpl-aa4a5af0b1d35b21"
+}

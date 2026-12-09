@@ -1,0 +1,36 @@
+{
+  "output": {
+    "checks": [
+      {
+        "passed": false,
+        "issues": [
+          "Missing a qualified Insight in the Overview: the Insight does not state the evidence that would change the view."
+        ],
+        "part": "Overview"
+      },
+      {
+        "passed": true,
+        "issues": [],
+        "part": "Market Positioning and Growth Outlook"
+      },
+      {
+        "passed": false,
+        "issues": [
+          "Code validation error: missing required quarterly revenue citations (quarter:subject:revenue:current, quarter:subject:revenue:prior)."
+        ],
+        "part": "Valuation Insights"
+      },
+      {
+        "passed": true,
+        "issues": [],
+        "part": "Future Developments and Strategic Recommendations"
+      },
+      {
+        "passed": true,
+        "issues": [],
+        "part": "Investment Recommendation"
+      }
+    ]
+  },
+  "response_id": "chatcmpl-86fc58edfdcfe724"
+}

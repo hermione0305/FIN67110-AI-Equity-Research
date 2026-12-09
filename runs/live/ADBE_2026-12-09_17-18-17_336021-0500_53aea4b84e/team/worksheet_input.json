@@ -1,0 +1,24 @@
+{
+  "producer": "agent-team completion adapter",
+  "verified_report": "verified_report.md",
+  "facts": "facts.json",
+  "rules": {
+    "source": "Reviewed lab worksheet method; these are method inputs, not filing facts",
+    "low_rate": "0.12",
+    "mid_rate": "0.10",
+    "decision_valuation": {
+      "base_earnings_yield": "0.10",
+      "downside_earnings_yield": "0.12",
+      "pro_forma_years": 5,
+      "market_comparable_years": 2,
+      "growth_method": "annual_ytd_industry",
+      "observed_downside": true,
+      "use_kr_adjusted_guidance": true
+    },
+    "minimum_discount": "0.20",
+    "purchase_size_USD": "10000",
+    "liquidity_sessions": 20,
+    "maximum_participation": "0.01"
+  },
+  "spinoff": null
+}

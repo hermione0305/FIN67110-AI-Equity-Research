@@ -95,12 +95,16 @@ checksums in the run's `sec_cache/`. The team reviews its draft before the
 worksheet starts. `Run status: completed` means the full report and worksheet
 are in `final_report.md`. When the team draft still needs review but the SEC
 facts can be reproduced, `completed_with_limitations` writes a financial
-summary and worksheet to `final_report.md`. That summary withholds the
-investment thesis and rating. The original draft and all verification marks
-remain in `team/`. The Desk writes `client_view: withheld` to `status.json`
-and lists worksheet decision blockers when a worksheet is available. A
-completed research report is still subject to human review before a client
-decision. Use `--mode quarterly` to analyze the latest original `10-Q`.
+summary and worksheet to `final_report.md`. It labels any generated view as
+provisional and states that the client recommendation is withheld. The original
+draft and all verification marks remain in `team/`. `status.json` separates
+`research_report_status` from `client_recommendation_status`, lists worksheet
+blockers, and keeps `client_view: withheld` until a person reviews and signs off.
+Use `--mode quarterly` to use the latest original `10-Q` for XBRL
+facts. If a newer Item 2.02 `8-K` earnings release exists, the desk also reads
+its Exhibit 99.1 in a separate reported-quarter lane. It keeps release figures
+separate from the 10-Q XBRL facts and does not substitute older 10-Q values for
+the latest release when the release cannot be parsed.
 Pass `--env-file PATH` to use an existing private configuration file.
 
 For class, use the [presentation rehearsal and pass gate](WEEK_7/FINAL_PRESENTATION.md).

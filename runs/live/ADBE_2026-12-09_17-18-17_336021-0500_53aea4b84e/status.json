@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "order": [
+    "Inputs",
+    "Registry",
+    "Skill",
+    "Team",
+    "Worksheet",
+    "Final"
+  ],
+  "ticker": "ADBE",
+  "client_view": "withheld",
+  "client_view_reason": "The desk records automated checks only. Human review and sign-off are required before client release.",
+  "client_recommendation_status": "withheld",
+  "client_recommendation_reason": "The worksheet has unresolved valuation or reference-price inputs; see decision_blockers.",
+  "research_report_status": "passed_automated_checks_pending_human_review",
+  "decision_blockers": {
+    "capital_spending": "No exact saved USD fact for the selected reporting period.",
+    "owner_cash_flow": "Annual owner cash flow and value cases are unavailable in quarterly mode or when the matched annual operands are missing. No annualization.",
+    "per_share_value": "No supported cash-flow value case and reviewed per-share calculation were saved.",
+    "release_view": "A supported per-share estimate and dated reference close are both required."
+  }
+}

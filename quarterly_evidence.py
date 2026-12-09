@@ -127,7 +127,7 @@ def quarter_records(text, matches, accession, currency='USD', *, consolidated_ro
             rows=[values(lines[i]) for i in components[1:]]
             if any(len(row)!=len(dates) for row in rows) or [sum(col) for col in zip(*rows)]!=amounts:
                 raise ValueError('Unlabeled revenue subtotal does not equal its labeled components.')
-        elif not (consolidated_rows and re.match(r'^\s*Revenues?\s*\|', lines[revenue_line], re.I)) and not any(values(lines[i])==amounts or values(lines[i])[:2]==amounts[first:first+2] for i in anchors):
+        elif not (consolidated_rows and re.match(r'^\s*(?:Total\s+)?Revenues?\s*\|', lines[revenue_line], re.I)) and not any(values(lines[i])==amounts or values(lines[i])[:2]==amounts[first:first+2] for i in anchors):
             raise ValueError('Consolidated quarter revenue does not reconcile to saved Step 6 total-revenue evidence.')
         headers=[location(i) for i in (statement,unit_line,duration_line,date_line)]
         def record(key,value,index,period,measurement):
@@ -162,6 +162,12 @@ def quarter_records(text, matches, accession, currency='USD', *, consolidated_ro
             ):
                 eps_candidates.append(i)
                 per_share_rows[i]=[i]
+            elif consolidated_rows and re.match(r'^\s*Diluted\s+(?:net\s+)?(?:income|earnings)\s+per\s+(?:common\s+)?share\s*\|', lines[i], re.I) and len(values(lines[i]))==len(dates):
+                basic=[j for j in range(max(statement,i-3),i) if re.match(
+                    r'^\s*Basic\s+(?:net\s+)?(?:income|earnings)\s+per\s+(?:common\s+)?share\s*\|',lines[j],re.I)
+                    and len(values(lines[j]))==len(dates)]
+                eps_candidates.append(i)
+                per_share_rows[i]=[*basic,i]
             elif consolidated_rows and re.match(
                 r'^\s*Net (?:income|loss|earnings) per (?:common )?share\s*(?:—|–|-|:)\s*diluted\s*\|', lines[i], re.I
             ) and len(values(lines[i]))==len(dates):

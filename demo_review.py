@@ -97,6 +97,10 @@ def inspect_run(run):
         'number_count': count,
         'worksheet_saved': worksheet_saved,
         'full_report_checks_passed': checked_report,
+        'research_report_status': status.get('research_report_status', 'unavailable'),
+        'client_recommendation_status': status.get('client_recommendation_status', 'withheld'),
+        'client_recommendation_reason': status.get('client_recommendation_reason'),
+        'client_view_reason': status.get('client_view_reason'),
         'valuation_blockers': valuation_blockers,
         'client_view': 'withheld' if valuation_blockers or not checked_report else 'requires_human_review',
     }

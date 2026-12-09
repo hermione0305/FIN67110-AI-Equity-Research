@@ -1,0 +1,155 @@
+{
+  "output": {
+    "parts": [
+      {
+        "title": "Valuation Insights",
+        "claims": [
+          {
+            "text": "Revenue rose year over year.",
+            "evidence": [
+              {
+                "source_id": "fact:subject:revenue:current",
+                "quote": "quarter current: revenue = 6,760,000,000 USD; us-gaap:Revenues; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156"
+              },
+              {
+                "source_id": "fact:subject:revenue:prior",
+                "quote": "quarter prior: revenue = 5,988,000,000 USD; us-gaap:Revenues; start=2025-05-31; end=2025-08-29; filing=0000796343-26-000156"
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Diluted earnings per share increased year over year.",
+            "evidence": [
+              {
+                "source_id": "quarter:subject:diluted_eps:current",
+                "quote": "Diluted net income per share | $ | 4.80 | | | $ | 4.45 | | | $ | 18.27 | | | $ | 16.70 |"
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Revenue grew by a double‑digit percentage compared with the prior‑year quarter.",
+            "evidence": [
+              {
+                "source_id": "ratio:subject:quarter_revenue_growth_pct",
+                "quote": "Comparable prior-year quarter revenue growth: (6866 / 6194 - 1) * 100 = 10.849209"
+              }
+            ],
+            "calculation_ids": [
+              "ratio:subject:quarter_revenue_growth_pct"
+            ]
+          },
+          {
+            "text": "Operating margin was in the mid‑thirties percent range.",
+            "evidence": [
+              {
+                "source_id": "ratio:subject:operating_margin_pct",
+                "quote": "operating_margin_pct: 2,354,000,000 / 6,760,000,000 * 100 = 34.822485"
+              }
+            ],
+            "calculation_ids": [
+              "ratio:subject:operating_margin_pct"
+            ]
+          },
+          {
+            "text": "Debt to equity stood at around four‑tenths.",
+            "evidence": [
+              {
+                "source_id": "ratio:subject:debt_to_equity",
+                "quote": "debt_to_equity: 4,766,000,000 / 11,764,000,000 (current maturities already included) = 0.405134"
+              }
+            ],
+            "calculation_ids": [
+              "ratio:subject:debt_to_equity"
+            ]
+          },
+          {
+            "text": "Net margin declined relative to the prior quarter.",
+            "evidence": [
+              {
+                "source_id": "ratio:subject:net_margin_pct:current",
+                "quote": "net_margin_pct:current: 1,827,000,000 / 6,760,000,000 * 100 = 27.026627"
+              },
+              {
+                "source_id": "ratio:subject:net_margin_pct:prior",
+                "quote": "net_margin_pct:prior: 1,772,000,000 / 5,988,000,000 * 100 = 29.592518"
+              }
+            ],
+            "calculation_ids": [
+              "ratio:subject:net_margin_pct:current",
+              "ratio:subject:net_margin_pct:prior"
+            ]
+          },
+          {
+            "text": "Insight: revenue growth may lift operating margin; if operating margin rises in the next filing, the view would strengthen.",
+            "evidence": [
+              {
+                "source_id": "ratio:subject:quarter_revenue_growth_pct",
+                "quote": "Comparable prior-year quarter revenue growth: (6866 / 6194 - 1) * 100 = 10.849209"
+              },
+              {
+                "source_id": "ratio:subject:operating_margin_pct",
+                "quote": "operating_margin_pct: 2,354,000,000 / 6,760,000,000 * 100 = 34.822485"
+              }
+            ],
+            "calculation_ids": [
+              "ratio:subject:quarter_revenue_growth_pct",
+              "ratio:subject:operating_margin_pct"
+            ]
+          }
+        ]
+      }
+    ],
+    "metric_ids": [
+      "fact:subject:revenue:current",
+      "fact:subject:revenue:prior",
+      "fact:subject:revenue:ytd_current",
+      "fact:subject:revenue:ytd_prior",
+      "fact:subject:operating_income:current",
+      "fact:subject:operating_income:prior",
+      "fact:subject:operating_income:ytd_current",
+      "fact:subject:operating_income:ytd_prior",
+      "fact:subject:net_income:current",
+      "fact:subject:net_income:prior",
+      "fact:subject:net_income:ytd_current",
+      "fact:subject:net_income:ytd_prior",
+      "fact:subject:diluted_eps:current",
+      "fact:subject:diluted_eps:prior",
+      "fact:subject:diluted_eps:ytd_current",
+      "fact:subject:diluted_eps:ytd_prior",
+      "fact:subject:equity:current",
+      "fact:subject:equity:prior",
+      "fact:subject:equity:ytd_current",
+      "fact:subject:equity:ytd_prior",
+      "fact:subject:long_term_debt:current",
+      "fact:subject:long_term_debt:prior",
+      "fact:subject:long_term_debt:ytd_current",
+      "fact:subject:long_term_debt:ytd_prior",
+      "fact:subject:current_debt:current",
+      "fact:subject:current_debt:prior",
+      "fact:subject:current_debt:ytd_current",
+      "fact:subject:current_debt:ytd_prior",
+      "fact:subject:operating_cash_flow:current",
+      "fact:subject:operating_cash_flow:prior",
+      "fact:subject:operating_cash_flow:ytd_current",
+      "fact:subject:operating_cash_flow:ytd_prior",
+      "fact:subject:capex:current",
+      "fact:subject:capex:prior",
+      "fact:subject:capex:ytd_current",
+      "fact:subject:capex:ytd_prior",
+      "ratio:subject:revenue_growth_pct",
+      "ratio:subject:operating_margin_pct",
+      "ratio:subject:return_on_average_equity_pct",
+      "ratio:subject:debt_to_equity",
+      "ratio:subject:free_cash_flow_USD",
+      "ratio:subject:price_to_earnings",
+      "quarter:subject:revenue:current",
+      "quarter:subject:revenue:prior",
+      "quarter:subject:diluted_eps:current",
+      "ratio:subject:quarter_revenue_growth_pct",
+      "ratio:subject:quarter_revenue_growth_pct"
+    ]
+  },
+  "response_id": "chatcmpl-af5c718c09aff699"
+}

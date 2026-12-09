@@ -1,0 +1,12 @@
+{
+  "Overview": [
+    "Missing a qualified Insight in the Overview: the Insight does not state the evidence that would change the view."
+  ],
+  "Market Positioning and Growth Outlook": [],
+  "Valuation Insights": [
+    "Missing quarterly analysis citations: quarter:subject:revenue:current, quarter:subject:revenue:prior",
+    "Code validation error: missing required quarterly revenue citations (quarter:subject:revenue:current, quarter:subject:revenue:prior)."
+  ],
+  "Future Developments and Strategic Recommendations": [],
+  "Investment Recommendation": []
+}

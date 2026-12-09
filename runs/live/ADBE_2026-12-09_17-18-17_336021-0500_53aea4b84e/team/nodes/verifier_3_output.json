@@ -1,0 +1,84 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00025",
+        "status": "correct",
+        "reason": "Value matches us-gaap:StockholdersEquity for period end 2025-08-29 (11770000000 USD).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00026",
+        "status": "correct",
+        "reason": "Value matches us-gaap:LongTermDebt for period end 2026-08-28 (4766000000 USD).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00027",
+        "status": "correct",
+        "reason": "Duplicate of N00026; value matches the same us-gaap:LongTermDebt filing.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00028",
+        "status": "correct",
+        "reason": "Value matches us-gaap:NetCashProvidedByUsedInOperatingActivities YTD (2025-11-29 to 2026-08-28) of 7646000000 USD.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00029",
+        "status": "correct",
+        "reason": "Value matches prior‑year YTD cash flow (2024-11-30 to 2025-08-29) of 6871000000 USD.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00030",
+        "status": "correct",
+        "reason": "Value matches us-gaap:PaymentsToAcquirePropertyPlantAndEquipment YTD (2025-11-29 to 2026-08-28) of 180000000 USD.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00031",
+        "status": "correct",
+        "reason": "Value matches prior‑year YTD capex (2024-11-30 to 2025-08-29) of 145000000 USD.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00032",
+        "status": "correct",
+        "reason": "Revenue growth calculation uses current revenue 6,760,000,000 USD and prior revenue 5,988,000,000 USD; result 12.892452% matches claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00033",
+        "status": "correct",
+        "reason": "Operating margin uses operating income 2,354,000,000 USD and revenue 6,760,000,000 USD; result 34.822485% matches claim and definition R001.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00034",
+        "status": "correct",
+        "reason": "Debt‑to‑equity uses long‑term debt 4,766,000,000 USD and equity 11,764,000,000 USD (2026‑08‑28); result 0.405134 matches claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00035",
+        "status": "correct",
+        "reason": "Duplicate of N00033 (deciding number); same inputs and result correctly reported.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-a2765c1316f6ee7a"
+}

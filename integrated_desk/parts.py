@@ -132,10 +132,14 @@ def team(root,shared,ticker,mode,price,key):
  peers=run_input.get('peers',[])
  for filing in selected.values():
   client.get(filing['primary_url'])
- if selected_mode=='annual':
-  exhibit=selected['8-K']['release_url']
-  if not exhibit:raise ValueError('The selected 8-K index is missing Exhibit 99.1.')
-  client.get(exhibit)
+ earnings=selected.get('8-K')
+ if selected_mode=='annual' and not earnings:
+  raise ValueError('The selected annual run has no latest Item 2.02 8-K.')
+ if earnings:
+  exhibit=earnings.get('release_url')
+  if not exhibit:
+   if selected_mode=='annual':raise ValueError('The selected 8-K index is missing Exhibit 99.1.')
+  else:client.get(exhibit)
  client.json(f'{DATA}/api/xbrl/companyfacts/CIK{cik}.json')
  if not key or key=='paste-here':raise ValueError('Set API_KEY in .env for Purdue GenAI Studio')
  from desk_flow import Runtime,EquityTeamFlow

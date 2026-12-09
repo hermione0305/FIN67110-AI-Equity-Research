@@ -60,7 +60,9 @@ ADVISOR_SCHEMA = obj({'thesis': STRING, 'recommendation': {'type': 'string', 'en
 MANAGER_REVIEW_RULES = [
     'Judge each part by the role limits below. Never ask a role for something its limits forbid.',
     'Research Analyst and Financial Analyst claim text contains no digits. Numbers appear only in cited source records and saved metrics. Never ask for a quantitative impact, a figure or a percentage inside claim prose.',
+    'For ratio claims, require the Python calculation_id to match the cited ratio. The final report renders the saved arithmetic on its own line; do not require arithmetic or digits in model-authored claim text.',
     'The Investment Advisor rationale carries no citations and no digits; Python renders the deciding metric and its evidence. Pass the rationale when it begins with Insight:, relates to the chosen deciding metric, and states in words a condition that would change the view. Do not fail it for a missing source, forecast, outlook or analyst projection, and do not ask for one.',
+    'For the Advisor, check that the rationale uses the Financial Analyst deciding metric and a relevant Research Analyst driver or limitation. The roles do not provide inline citations in the Advisor sentence; their evidence is saved and displayed in the report.',
     'Only filing-supported evidence in the saved sources can ground a claim. Fail a claim that asserts a forecast or cause the sources do not show. Do not ask any role to add outside information.',
 ]
 
@@ -495,6 +497,7 @@ class StrategyManager:
                 'Select one available deciding_metric_id from the Financial Analyst metrics.',
                 'Keep thesis and rationale free of digits. Python renders the deciding number and its evidence.',
                 'Start rationale with Insight: and give an evidence-based condition for reconsideration in words.',
+                'In the rationale, connect the Financial Analyst deciding metric to one relevant filing-supported driver or limitation from the Research Analyst. Do not cite or add numeric values; those sources remain visible in the report.',
                 'Do not turn a review instruction into a numerical threshold or a financial claim.',
             ]
         if role in (RESEARCH, FINANCIAL):
@@ -504,7 +507,7 @@ class StrategyManager:
         if role==RESEARCH and getattr(self.bundle,'skill_file',None):expected['skill_files']=[deepcopy(self.bundle.skill_file)]
         if getattr(self.desk.args,'mode','annual')=='quarterly':
             expected['reporting_mode']='quarterly'
-            expected['period_policy']='Use only the selected 10-Q. Current/prior are comparable quarters; ytd_current/ytd_prior are separate year-to-date intervals. Each metric quotes exact accession, start and end. Never call these annual results or annualize them. Missing facts/sections and annual P/E remain unavailable. Business and MD&A are the actual assigned 10-Q note and Item 2; release is actual 10-Q source text, not an earnings release.'
+            expected['period_policy']='Use the selected 10-Q for XBRL facts and the latest Item 2.02 8-K Exhibit 99.1 as a separate earnings-release lane when one is available. Keep periods, sources, units and definitions separate; do not mix release values into 10-Q XBRL records. Current/prior are comparable quarters; ytd_current/ytd_prior are separate year-to-date intervals. Never call these annual results or annualize them. Business and MD&A are from the actual selected 10-Q. Do not describe 10-Q quarter data as the latest results when a later earnings release exists.'
         if role in (RESEARCH, FINANCIAL):
             expected['format_rules'] = [
                 'Return every requested part exactly once with nonempty supported claims. Never resolve an issue by emptying a section.',
@@ -520,8 +523,10 @@ class StrategyManager:
                 expected['format_rules'].append(
                     'In every assigned section, include a separate claim beginning with Insight: '
                     'and cite the evidence for it. Connect a specific filing-supported driver '
-                    'to an observable business consequence. State which reported metric would '
-                    'show that consequence, without inventing a value or a period. Use the '
+                    'to an observable business consequence only when the source states that '
+                    'link. Do not infer that an initiative caused revenue or ARR growth. If '
+                    'the cause is not established, state that it is unconfirmed and name a '
+                    'reported metric and direction that would test the implication. Use the '
                     'exact source_id and a contiguous excerpt from the same record. If a '
                     'requested claim lacks a matching quote, replace it with a supported claim. '
                     'Return empty metric_ids and calculation_ids. Use a short literal '
@@ -537,6 +542,12 @@ class StrategyManager:
                     'the view. Cite the exact source for the driver and the saved '
                     'metric for any observed result. Do not infer causation from '
                     'growth alone. Keep claim text free of digits. '
+                    'Use only metrics whose saved value is available. If free cash flow '
+                    'or another downstream metric is unavailable, do not claim that a '
+                    'driver improved, caused, or may improve it. Instead anchor the '
+                    'Insight to an available metric and its observed direction; if no '
+                    'compatible metric is available, state the evidence limitation and '
+                    'do not imply a favorable or unfavorable effect. '
                     'Name the reported metric (for example revenue growth, operating '
                     'margin, or research and development expense relative to revenue) '
                     'and a direction (rises, falls, speeds up, slows down). A phrase '
@@ -622,6 +633,18 @@ class StrategyManager:
                                 citation['source_id'] = matches[0]
                                 restorations.append({'source_id': matches[0], 'submitted_source_id': key,
                                                      'submitted_quote': quote, 'saved_literal': quote})
+            merged=[];positions={};merge_log=[]
+            for part in output.get('parts',[]):
+                title=part.get('title')
+                if title not in positions:
+                    positions[title]=len(merged);merged.append(deepcopy(part));continue
+                prior=merged[positions[title]]
+                prior.setdefault('claims',[]).extend(deepcopy(part.get('claims',[])))
+                merge_log.append({'title':title,'claims_added':len(part.get('claims',[]))})
+            if merge_log:
+                output['parts']=merged
+                save_json(self.desk.folder()/'duplicate_part_consolidations.json',
+                          {'role':role,'consolidations':merge_log,'claims_preserved':True})
             if restorations:
                 suffix='repair' if feedback else 'initial'
                 save_json(self.desk.folder()/f"{role.lower().replace(' ','_')}_literal_quotes_{suffix}.json",

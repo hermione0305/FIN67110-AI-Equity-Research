@@ -1,0 +1,14 @@
+{
+  "target": "ADBE",
+  "ticker": "ADBE",
+  "started_at": "2026-12-09T17:18:17.336021-05:00",
+  "mode": "quarterly",
+  "price": 208.1,
+  "peers": [],
+  "include_checked_release": true,
+  "include_revenue_period_comparison": true,
+  "show_provisional_report": true,
+  "omit_unresolved_placeholders": true,
+  "include_dated_release_highlights": true,
+  "sec_source": "live_edgar"
+}

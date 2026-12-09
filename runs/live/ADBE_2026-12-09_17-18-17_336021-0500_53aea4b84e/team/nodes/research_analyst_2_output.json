@@ -1,0 +1,33 @@
+{
+  "output": {
+    "parts": [
+      {
+        "title": "Overview",
+        "claims": [
+          {
+            "text": "Adobe’s mission is to empower everyone to create, delivering innovative platforms and tools across media.",
+            "evidence": [
+              {
+                "quote": "Adobe’s mission is to empower everyone to create. We build innovative platforms and tools that unleash creativity, productivity and personalized customer experiences.",
+                "source_id": "10-Q:L833"
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Insight: Adobe’s AI expansion across solutions is intended to boost creativity, productivity and marketing, but the impact on revenue will be testable through future ARR growth; a decline in ARR would challenge this expectation.",
+            "evidence": [
+              {
+                "quote": "In the AI era, we are harnessing the power of AI across our solutions by bringing together our commercially safe first-party and leading partner AI models best suited for the job; deploying conversational and agentic capabilities across offerings; ensuring ubiquity on all surfaces; delivering trusted and secure solutions; and expanding our global presence.",
+                "source_id": "10-Q:L834"
+              }
+            ],
+            "calculation_ids": []
+          }
+        ]
+      }
+    ],
+    "metric_ids": []
+  },
+  "response_id": "chatcmpl-8c816f18f76e267e"
+}
