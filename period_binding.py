@@ -156,6 +156,25 @@ def snap_quote_to_sentences(original,quote,*,threshold=0.9,min_words=4,max_sente
     return literal
 
 
+def align_edge_punctuation(original,quote,*,min_words=4):
+    """Return the literal saved text when a quote differs from it only by trailing punctuation.
+
+    A model often ends a partial quote with a full stop where the saved line has a comma or
+    a semicolon. Python then rebuilds the quote from the saved line. Return None unless the
+    quote without its trailing punctuation is found exactly once, has at least `min_words`
+    words, and the saved slice has the same numbers as the quote. Only punctuation is
+    ignored, so no word, number or sign changes.
+    """
+    text=str(quote).strip()
+    trimmed=text.rstrip(' .,;:!?')
+    if trimmed==text or len(_words(trimmed))<min_words:return None
+    span=quote_token_span(original,trimmed,0,len(trimmed))
+    if not span:return None
+    literal=original[span[0]:span[1]]
+    if _digit_runs(literal)!=_digit_runs(quote) or not direct_quote_matches(literal,original):return None
+    return literal
+
+
 def prose_clause(text,token):
     boundaries=list(re.finditer(r';|\.(?=\s+[A-Z])|\b(?:and|compared\s+(?:to|with)|versus|vs)\b\.?',text,re.I))
     left=max([m.end() for m in boundaries if m.end()<=token.start()]+[0])

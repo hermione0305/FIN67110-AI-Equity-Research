@@ -3,7 +3,7 @@ import json,tempfile,unittest
 from copy import deepcopy
 from pathlib import Path
 from types import SimpleNamespace
-from period_binding import expand_ellipsis_quote,snap_quote_to_sentences
+from period_binding import expand_ellipsis_quote,snap_quote_to_sentences,align_edge_punctuation
 from quote_matching import direct_quote_matches
 from research_roles import RESEARCH,PARTS,check_claim,quote_issue
 from team_runtime import Coordinator
@@ -32,6 +32,21 @@ L804_QUOTE=('Our business and financial condition have been, and may continue to
             'conditions, including inflation, high interest rates, ... customers to rationalize budgets, prioritize '
             'cash flow management, and optimize consumption.')
 TWO_SENTENCES=L804.split(' We are continuing')[0]
+
+# Wording from the saved TOL 10-K line L168: the model ended its quote with a full stop where the line has a comma.
+TOL_L168=('Our business is subject to many risks, including risks associated with obtaining the necessary approvals on a '
+          'property and completing the land improvements on it. In order to reduce the financial risk associated with land '
+          'acquisitions and holdings and to more efficiently manage our capital, where practicable, we enter into option '
+          'agreements (also referred to herein as \u201cland purchase contracts,\u201d \u201cpurchase agreements,\u201d or '
+          '\u201coptions\u201d) to purchase land on a non-recourse basis, thereby limiting our financial exposure to amounts '
+          'expended in obtaining any necessary governmental approvals, the costs incurred in the planning and design of the '
+          'community, and, in some cases, some or all of the cost of the option (also referred to as \u201cdeposits\u201d). '
+          'Option agreements enable us to obtain necessary governmental approvals before we acquire title to the land.')
+TOL_QUOTE=('In order to reduce the financial risk associated with land acquisitions and holdings and to more efficiently '
+           'manage our capital, where practicable, we enter into option agreements (also referred to herein as '
+           '\u201cland purchase contracts,\u201d \u201cpurchase agreements,\u201d or \u201coptions\u201d) to purchase land on a '
+           'non-recourse basis, thereby limiting our financial exposure to amounts expended in obtaining any necessary '
+           'governmental approvals.')
 
 
 class ExpandEllipsisTests(unittest.TestCase):
@@ -92,6 +107,36 @@ class SnapToSentencesTests(unittest.TestCase):
     def test_a_part_that_fits_two_sentences_equally_is_refused(self):
         line='Customers rationalize budgets and optimize consumption. Customers rationalize budgets and optimize consumption.'
         self.assertIsNone(snap_quote_to_sentences(line,'Customers rationalize budgets and optimize consumption.'))
+
+
+class AlignEdgePunctuationTests(unittest.TestCase):
+    def test_saved_tol_l168_quote_gets_the_saved_ending(self):
+        self.assertFalse(direct_quote_matches(TOL_QUOTE,TOL_L168))
+        literal=align_edge_punctuation(TOL_L168,TOL_QUOTE)
+        self.assertEqual(literal,TOL_QUOTE.rstrip('.'))
+        self.assertTrue(literal.endswith('governmental approvals'))
+        self.assertTrue(direct_quote_matches(literal,TOL_L168))
+
+    def test_other_closing_punctuation_and_a_trailing_space_also_align(self):
+        for ending in ('.',';',' .','!','?  '):
+            with self.subTest(ending=ending):
+                self.assertEqual(align_edge_punctuation(TOL_L168,TOL_QUOTE.rstrip('.')+ending),TOL_QUOTE.rstrip('.'))
+
+    def test_a_dropped_or_changed_word_is_not_aligned(self):
+        self.assertIsNone(align_edge_punctuation(TOL_L168,TOL_QUOTE.replace('any necessary','necessary')))
+        self.assertIsNone(align_edge_punctuation(TOL_L168,TOL_QUOTE.replace('reduce','lower')))
+
+    def test_a_different_number_is_not_aligned(self):
+        line='Revenue was $5 million in the quarter, up from last year.'
+        self.assertEqual(align_edge_punctuation(line,'Revenue was $5 million in the quarter.'),'Revenue was $5 million in the quarter')
+        self.assertIsNone(align_edge_punctuation(line,'Revenue was $6 million in the quarter.'))
+
+    def test_a_short_quote_a_repeated_quote_and_a_quote_without_punctuation_are_refused(self):
+        self.assertIsNone(align_edge_punctuation(TOL_L168,'governmental approvals.'))
+        self.assertIsNone(align_edge_punctuation('Revenue grew, and costs fell sharply.','Revenue grew.'))
+        self.assertEqual(align_edge_punctuation('Revenue grew, and costs fell sharply.','Revenue grew, and costs.'),'Revenue grew, and costs')
+        self.assertIsNone(align_edge_punctuation('cash rose in the quarter, and cash rose in the quarter, again.','cash rose in the quarter.'))
+        self.assertIsNone(align_edge_punctuation(TOL_L168,TOL_QUOTE.rstrip('.')))
 
 
 class RepairFeedbackTests(unittest.TestCase):
@@ -166,6 +211,18 @@ class AnalystAdapterTests(unittest.TestCase):
         self.assertEqual(quote,TWO_SENTENCES)
         self.assertEqual(log[0]['reason'],'quote_snapped_to_source_sentences')
         self.assertEqual(log[0]['submitted_quote'],L804_QUOTE)
+
+    def test_analyst_aligns_the_tol_l168_ending_and_logs_why(self):
+        quote,log=self.run_analyst('10-K:L168',TOL_L168,TOL_QUOTE,PARTS[3])
+        self.assertEqual(quote,TOL_QUOTE.rstrip('.'))
+        self.assertTrue(direct_quote_matches(quote,TOL_L168))
+        self.assertEqual(log[0]['reason'],'trailing_punctuation_aligned_to_source')
+        self.assertEqual(log[0]['submitted_quote'],TOL_QUOTE)
+
+    def test_analyst_leaves_a_changed_word_for_the_manager_to_reject(self):
+        changed=TOL_QUOTE.replace('reduce','lower')
+        quote,log=self.run_analyst('10-K:L168',TOL_L168,changed,PARTS[3])
+        self.assertEqual(quote,changed);self.assertIsNone(log)
 
     def test_analyst_leaves_a_paraphrase_for_the_manager_to_reject(self):
         paraphrase='Weak economic conditions have made customers cut budgets and slow their usage.'

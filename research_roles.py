@@ -11,7 +11,7 @@ from datetime import date
 import json
 import re
 from quote_matching import quote_matches, direct_quote_matches, has_ellipsis
-from period_binding import quote_token_span, expand_ellipsis_quote, snap_quote_to_sentences
+from period_binding import quote_token_span, expand_ellipsis_quote, snap_quote_to_sentences, align_edge_punctuation
 from quarterly_evidence import quarter_records, QUARTER_IDS
 from repair_context import compact_repair_packet
 
@@ -592,10 +592,14 @@ class StrategyManager:
                         if span:
                             literal = original[slice(*span)]
                         else:
-                            # An ellipsis, or a few dropped words, can still be traced to saved text.
-                            # Python rebuilds literal text, and refuses it if it would add a number.
-                            literal = expand_ellipsis_quote(original, quote)
-                            reason = 'ellipsis_expanded_to_contiguous_source_text'
+                            # Only the closing punctuation differs: use the saved punctuation.
+                            literal = align_edge_punctuation(original, quote)
+                            reason = 'trailing_punctuation_aligned_to_source'
+                            if not literal:
+                                # An ellipsis, or a few dropped words, can still be traced to saved text.
+                                # Python rebuilds literal text, and refuses it if it would add a number.
+                                literal = expand_ellipsis_quote(original, quote)
+                                reason = 'ellipsis_expanded_to_contiguous_source_text'
                             if not literal:
                                 literal = snap_quote_to_sentences(original, quote)
                                 reason = 'quote_snapped_to_source_sentences'
