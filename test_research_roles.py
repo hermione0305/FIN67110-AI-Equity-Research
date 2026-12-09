@@ -266,6 +266,19 @@ class RoleTests(unittest.TestCase):
         self.assertNotIn('facts', advisor['context'])
         self.assertIn('metrics', advisor['context']['financial_analyst'])
 
+    def test_manager_review_states_the_limits_of_each_role(self):
+        calls = FakeCalls()
+        with contextlib.redirect_stdout(io.StringIO()):
+            StrategyManager(self.desk, 'not-a-secret', 'fixture-model', calls=calls).run()
+        reviews = [p for r, p in calls.requests if r == MANAGER and 'checks' in p['expected_output']]
+        self.assertTrue(reviews)
+        for packet in reviews:
+            rules = ' '.join(packet['expected_output']['review_rules'])
+            self.assertIn('Investment Advisor rationale carries no citations', rules)
+            self.assertIn('do not ask for one', rules)
+            self.assertIn('Never ask for a quantitative impact', rules)
+            self.assertEqual(packet['expected_output']['requirement'], 'One check per part; do not override code errors.')
+
     def test_failing_parts_return_to_owner_once_and_advisor_refreshes(self):
         calls = FakeCalls(repair=True)
         with contextlib.redirect_stdout(io.StringIO()):
@@ -282,6 +295,11 @@ class RoleTests(unittest.TestCase):
         self.assertTrue(any('literal' in rule for rule in repair['format_rules']))
         financial = [p for r,p in calls.requests if r == FINANCIAL][-1]
         self.assertTrue(any('NO digits' in rule for rule in financial['expected_output']['format_rules']))
+        insight=[rule for rule in financial['expected_output']['format_rules'] if 'beginning with Insight:' in rule]
+        self.assertEqual(len(insight),1)
+        self.assertIn('is not a metric',insight[0])
+        self.assertIn('in the next filing',insight[0])
+        self.assertFalse(any(character.isdigit() for character in insight[0]),'the rule itself must not show digits as an example')
 
     def test_code_failures_cannot_be_overridden_and_invalid_claims_withheld(self):
         calls = FakeCalls(invalid=True)

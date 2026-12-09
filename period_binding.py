@@ -5,8 +5,8 @@ values; year-only columns require an explicit fiscal-calendar mapping in the tex
 """
 from datetime import datetime,timedelta
 from decimal import Decimal
-import re
-from quote_matching import paired_year_sentences,paired_quarter_sentences
+import difflib,html,re
+from quote_matching import paired_year_sentences,paired_quarter_sentences,direct_quote_matches,ELLIPSIS
 
 TOKEN=re.compile(r'(?<!\w)[-−]?\$?\d[\d,]*(?:\.\d+)?%?')
 DATE=re.compile(r'\b(?:[A-Z][a-z]+\.?\s+\d{1,2}\s*,\s+\d{4}|\d{4}-\d{2}-\d{2})\b')
@@ -89,6 +89,71 @@ def quote_token_span(original,quote,start,end):
     indexes=[i for i,p in enumerate(qpos) if start<=p<end]
     if not indexes:return None
     return [positions[found[0]+indexes[0]],positions[found[0]+indexes[-1]]+1]
+
+
+def _digit_runs(text):
+    return set(re.findall(r'\d[\d,.]*\d|\d',str(text)))
+
+
+def expand_ellipsis_quote(original,quote):
+    """Join ellipsis-separated parts of a quote into one literal piece of the saved line.
+
+    Return None unless every part is found exactly once, the parts keep their order
+    and do not overlap, and the text between them has no digit. The text that the
+    ellipsis skipped is then part of the quote, so no number is added without a source.
+    """
+    parts=[part.strip() for part in ELLIPSIS.split(str(quote)) if part.strip()]
+    if len(parts)<2:return None
+    spans=[quote_token_span(original,part,0,len(part)) for part in parts]
+    if not all(spans):return None
+    for left,right in zip(spans,spans[1:]):
+        if left[1]>right[0] or re.search(r'\d',original[left[1]:right[0]]):return None
+    literal=original[spans[0][0]:spans[-1][1]]
+    return literal if direct_quote_matches(literal,original) else None
+
+
+SENTENCE_BREAK=re.compile(r'(?<=[.!?\u201d"])\s+(?=[A-Z\u201c"])')
+
+
+def _words(text):
+    return re.findall(r'[a-z0-9]+',html.unescape(str(text)).lower())
+
+
+def source_sentence_spans(original):
+    spans=[];start=0
+    for match in SENTENCE_BREAK.finditer(original):
+        spans.append((start,match.start()));start=match.end()
+    spans.append((start,len(original)))
+    return [span for span in spans if original[span[0]:span[1]].strip()]
+
+
+def snap_quote_to_sentences(original,quote,*,threshold=0.9,min_words=4,max_sentences=3):
+    """Replace a near-literal quote by the whole source sentences it came from.
+
+    Use it when the model dropped or changed a few words without a visible ellipsis. Each
+    part of the quote (split at an ellipsis) must match one source sentence: at least
+    `threshold` of its words in order, and no other sentence as good. The parts must keep
+    their order and lie within `max_sentences` neighbouring sentences. The result is one
+    literal slice of the saved line. Return None if that slice has a number that the
+    submitted quote does not have, so no number gains a source it did not cite.
+    """
+    parts=[part for part in ELLIPSIS.split(str(quote)) if part.strip()]
+    spans=source_sentence_spans(original)
+    if not parts or not spans:return None
+    sentence_words=[_words(original[start:end]) for start,end in spans]
+    chosen=[]
+    for part in parts:
+        words=_words(part)
+        if len(words)<min_words:return None
+        scores=[sum(block.size for block in difflib.SequenceMatcher(None,words,tokens,autojunk=False).get_matching_blocks())/len(words)
+                for tokens in sentence_words]
+        best=max(scores)
+        if best<threshold or scores.count(best)!=1:return None
+        chosen.append(scores.index(best))
+    if chosen!=sorted(chosen) or chosen[-1]-chosen[0]+1>max_sentences:return None
+    literal=original[spans[chosen[0]][0]:spans[chosen[-1]][1]]
+    if not _digit_runs(literal)<=_digit_runs(quote) or not direct_quote_matches(literal,original):return None
+    return literal
 
 
 def prose_clause(text,token):
