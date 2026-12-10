@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlparse
 from integrated_desk.pipeline import PROJECT,TICKER
 from integrated_desk.storage import digest
+from integrated_desk.valuation import annual_sales_growth
 
 class Jobs:
  def __init__(self,output,env_file=None):self.output=Path(output).resolve();self.env_file=env_file;self.jobs={};self.lock=threading.Lock()
@@ -77,6 +78,17 @@ class Jobs:
      return json.loads(path.read_text(encoding='utf-8'))
     return {}
    worksheet=sealed('worksheet/worksheet.json')
+   records=sealed('team/quarterly_facts.json')
+   team_status=sealed('team/run_status.json')
+   growth=records.get('ratio:subject:quarter_revenue_growth_pct',{}).get('value')
+   if growth is not None:
+    result['revenue_growth']=dict(percent=growth, period='Quarter')
+   elif observation:=annual_sales_growth(sealed('team/facts.json'), 'Fiscal year'):
+    result['revenue_growth']=dict(percent=float(observation['growth'])*100, period='Fiscal year')
+   count=team_status.get('number_count')
+   unresolved=team_status.get('unresolved_numbers')
+   if type(count) is int and type(unresolved) is int and 0<=unresolved<=count:
+    result.update(number_count=count,verified_count=count-unresolved)
    result['valuations']=worksheet.get('decision_valuations',{})
    result['reference_close']=sealed('inputs/closing_price.json')
    result['price']=result['reference_close'].get('close') or worksheet.get('inputs',{}).get('user_price_USD_per_share')

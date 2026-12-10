@@ -61,9 +61,9 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
         <h1 id="case-title">From filing to decision</h1>
         <p id="case-description">Open the prepared Kroger case or run research on a ticker.</p>
         <div class="stats" id="stats" hidden>
-          <div class="stat"><span>Comparable sales growth</span><strong id="growth"></strong></div>
+          <div class="stat"><span>Comparable revenue growth</span><strong id="growth"></strong></div>
           <div class="stat"><span>Numeric checks passed</span><strong id="checks"></strong></div>
-          <div class="stat"><span>Provisional advisor rating</span><strong id="prepared-rating"></strong></div>
+          <div class="stat"><span>Advisor rating</span><strong id="report-rating"></strong></div>
         </div>
       </section>
       <details class="card card-inner activity" id="activity"><summary>Run activity</summary><p class="progress small" id="progress" role="status">Ready for a run.</p><pre id="log" hidden></pre></details>
@@ -321,6 +321,13 @@ function scenario() {
   } else {
     ratingContext.textContent = 'Client action withheld: no supported Buy, Hold, or Sell recommendation is available.';
   }
+  if (rating === 'Buy' && validValuations && validPrice && price > downside) {
+    const comparison = price > base
+      ? 'The reference price exceeds the base-case value.'
+      : 'The reference price is within the base-case value but exceeds the maximum purchase price.';
+    ratingContext.textContent = 'This valuation does not support the saved advisor Buy. ' + comparison + ' '
+      + (datedPriceAvailable ? 'Client action is withheld.' : 'The comparison uses a scenario price without a dated closing-price receipt.');
+  }
 }
 el('scenario-price').addEventListener('input', () => {
   scenarioPriceEdited = true;
@@ -521,11 +528,20 @@ el('pdf-export').addEventListener('click', printReportAsPdf);
 function showSummary(summary, report) {
   thresholdRunStatus();
   el('report-context').hidden = true;
-  el('stats').hidden = true;
   const provisional = report.match(/^\*\*Provisional rating: (Buy|Hold|Sell)\*\*\s*$/m);
   const approved = report.match(/^## Investment Recommendation\r?\n\s*\*\*(Buy|Hold|Sell)\*\*/m);
+  const rating = provisional ? 'Provisional ' + provisional[1] : approved?.[1];
+  const growth = summary.revenue_growth;
+  el('growth').textContent = growth
+    ? new Intl.NumberFormat('en-US', {style: 'percent', signDisplay: 'exceptZero', maximumFractionDigits: 1})
+      .format(Number(growth.percent) / 100) + ' YoY (' + growth.period + ')'
+    : 'Unavailable';
+  el('checks').textContent = Number.isInteger(summary.number_count)
+    ? summary.verified_count + ' / ' + summary.number_count : 'Unavailable';
+  el('report-rating').textContent = rating || 'Unavailable';
+  el('stats').hidden = false;
   const saved = Object.values(summary.decision_blockers || {});
-  resetScenario(summary.price, summary.valuations, provisional ? 'Provisional ' + provisional[1] : approved?.[1],
+  resetScenario(summary.price, summary.valuations, rating,
     summary.reference_close, summary.status, saved);
   el('price-source').textContent = summary.reference_close?.trading_date
     ? 'Saved regular close on ' + summary.reference_close.trading_date + ' · ' + summary.reference_close.source
@@ -556,11 +572,6 @@ el('prepared').addEventListener('click', async () => {
     showSummary(data, data.report);
     el('run-label').textContent = 'Prepared KR case · Dec. 9, 2:50 p.m. ET · Completed with limitations';
     el('case-title').textContent = 'Kroger (KR)';
-    const rating = data.report.match(/^\*\*Provisional rating: (Buy|Hold|Sell)\*\*\s*$/m);
-    el('prepared-rating').textContent = rating ? rating[1] : 'Unavailable';
-    el('growth').textContent = '+' + Number(data.growth).toFixed(1) + '% YoY';
-    el('checks').textContent = data.verified_count + ' / ' + data.number_count;
-    el('stats').hidden = false;
     el('report-context').textContent = 'Run ' + data.run_id + '. All numeric checks passed. Source-quote findings remain open and client action was withheld.';
     el('report-context').hidden = false;
     showReport(data.report, data.run_id + '-report.md');
