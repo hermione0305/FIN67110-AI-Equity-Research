@@ -92,39 +92,26 @@ class Jobs:
     return {'id':identifier}
   raise ValueError('No completed saved desk report is available')
 
+PREPARED_KR_RUN = 'KR_2026-12-09_14-50-16_144544-0500_b526e5088c'
+
 def prepared_case():
- from equity_desk import extract_facts
- from integrated_desk.valuation import (annual_sales_growth, earlier_annual_sales_growth,
-                                        growth_forecast, guidance_pro_forma, kroger_guidance, kroger_release_ytd)
- folder=PROJECT/'checkpoint_evidence/checkpoint4/kroger'
- status=json.loads((folder/'evidence/run_status.json').read_text())
- records=json.loads((folder/'evidence/quarterly_facts.json').read_text())
- worksheet=json.loads((folder/'worksheet/worksheet.json').read_text())
- rules=json.loads((PROJECT/'worksheet_rules.json').read_text(encoding='utf-8'))['decision_valuation']
- release=(folder/'team/earnings_release_99_1.txt').read_text(encoding='utf-8')
- filing=json.loads((folder/'team/selected_filings.json').read_bytes())['8-K']
- guidance=kroger_guidance(release,filing)
- ytd=kroger_release_ytd(release,filing,records)
- pro_forma={'reason':'The saved release did not establish a full-year adjusted EPS guidance range.'}
- if guidance and not ytd:
-  pro_forma={'reason':'The saved release did not establish comparable year-to-date sales.'}
- if guidance and ytd:
-  low,high,guide_source=guidance
-  raw=json.loads((folder/'team/companyfacts_raw.json').read_text(encoding='utf-8'))
-  annual=extract_facts(raw,str(raw['cik']).zfill(10))
-  history=[annual_sales_growth(annual,'Latest fiscal year'),*earlier_annual_sales_growth(annual,raw),ytd]
-  benchmark=json.loads((folder/'evidence/industry_growth.json').read_text(encoding='utf-8'))
-  forecast=growth_forecast([row for row in history if row],benchmark,observed_downside=rules.get('observed_downside',False))
-  pro_forma=guidance_pro_forma(low,high,rules,guide_source,forecast)
- valuations={'pro_forma':pro_forma,
-             'market_comparables':{'reason':'The prepared case has no saved peer prices. Run annual research with at least two comparable tickers.'}}
- statement_facts=json.loads((folder/'team/facts.json').read_text())
+ folder=PROJECT/'checkpoint_evidence/checkpoint4'/PREPARED_KR_RUN
+ summary=Jobs(folder.parent).summary(folder)
+ if summary is None or summary.get('ticker')!='KR':
+  raise ValueError('The prepared KR report is missing or failed its integrity check')
+ manifest=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
+ def verified_json(name):
+  path=folder/name
+  if not path.is_file() or digest(path)!=manifest['artifacts'].get(name):
+   raise ValueError('The prepared KR evidence failed its integrity check')
+  return json.loads(path.read_text(encoding='utf-8'))
+ status=verified_json('team/run_status.json')
+ records=verified_json('team/quarterly_facts.json')
  return {
-  'ticker':'KR','kind':'prepared',
+  **summary,
+  'kind':'prepared',
+  'run_id':PREPARED_KR_RUN,
   'release_quarter_end':records['quarter:subject:revenue:current']['period_end'],
-  'statement_period_end':statement_facts['selected_filing']['reportDate'],
-  'price':worksheet['inputs']['user_price_USD_per_share'],
-  'valuations':valuations,
   'growth':records['ratio:subject:quarter_revenue_growth_pct']['value'],
   'verified_count':status['number_count']-status['unresolved_numbers'],
   'number_count':status['number_count'],

@@ -1,0 +1,13 @@
+{
+  "status": "needs_review",
+  "number_count": 29,
+  "unresolved_numbers": 0,
+  "semantic_completed": true,
+  "advisor": {
+    "generated": true,
+    "release_status": "provisional",
+    "advisor_findings": [],
+    "manager_clear": false,
+    "verifier_clear": true
+  }
+}

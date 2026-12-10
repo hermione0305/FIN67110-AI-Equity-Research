@@ -553,24 +553,18 @@ el('prepared').addEventListener('click', async () => {
   try {
     const data = await jsonRequest('/api/prepared');
     if (version !== requestVersion) return;
-    el('run-label').textContent = 'Prepared case · Shashank’s saved final report';
+    showSummary(data, data.report);
+    el('run-label').textContent = 'Prepared KR case · Dec. 9, 2:50 p.m. ET · Completed with limitations';
     el('case-title').textContent = 'Kroger (KR)';
-    el('case-description').textContent = 'The team deferred opening a position pending a dated close and supported per-share valuation.';
-    const rating = data.report.match(/^## Investment Recommendation\r?\n\s*\*\*(Buy|Hold|Sell)\*\*/m);
+    const rating = data.report.match(/^\*\*Provisional rating: (Buy|Hold|Sell)\*\*\s*$/m);
     el('prepared-rating').textContent = rating ? rating[1] : 'Unavailable';
     el('growth').textContent = '+' + Number(data.growth).toFixed(1) + '% YoY';
     el('checks').textContent = data.verified_count + ' / ' + data.number_count;
     el('stats').hidden = false;
-    thresholdRunStatus();
-    resetScenario(data.price, data.valuations, rating ? 'Provisional ' + rating[1] : undefined);
-    el('price-source').textContent = 'Saved user-entered price. A dated closing-price receipt is unavailable.';
-    blocks(['Obtain a dated closing-price receipt.', 'Review the adjustments in Kroger’s EPS guidance before relying on these estimates.']);
-    const quarter = data.release_quarter_end;
-    const statement = data.statement_period_end;
-    el('report-context').textContent = `Prepared KR evidence covers two periods. The Q3 earnings release covers the quarter ended ${quarter}. The 10-Q statement facts include year-to-date flows through ${statement} and balance-sheet amounts as of that date. The saved advisor rating is provisional pending a dated close and supported per-share valuation.`;
+    el('report-context').textContent = 'Run ' + data.run_id + '. All numeric checks passed. Source-quote findings remain open and client action was withheld.';
     el('report-context').hidden = false;
-    showReport(data.report, 'KR-Shashank-final-report.md');
-    announce('Opened the prepared Kroger case. No research run started.');
+    showReport(data.report, data.run_id + '-report.md');
+    announce('Opened the saved 2:50 p.m. KR report.');
     el('activity').open = false;
   } catch (error) {
     if (version === requestVersion) announce(error.message === 'Failed to fetch' ? 'Start the local Desk server and reopen this page.' : error.message);

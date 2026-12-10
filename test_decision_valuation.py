@@ -77,15 +77,16 @@ class DecisionValuationTests(unittest.TestCase):
         methods = compute(self.facts, self.rules, {}, {}, ytd=ytd)
         self.assertIsNone(methods['pro_forma']['assumptions']['growth_forecast']['industry'])
 
-    def test_prepared_kroger_uses_filed_ytd_history_and_industry_benchmark(self):
-        row = prepared_case()['valuations']['pro_forma']
-        forecast = row['assumptions']['growth_forecast']
-        self.assertEqual(len(forecast['history']), 4)
+    def test_prepared_kroger_uses_the_saved_1450_run(self):
+        prepared = prepared_case()
+        self.assertTrue(prepared['run_id'].endswith('b526e5088c'))
+        self.assertEqual(prepared['status'], 'completed_with_limitations')
+        self.assertEqual(prepared['client_view'], 'withheld')
+        self.assertEqual(prepared['number_count'], 29)
+        self.assertEqual(prepared['verified_count'], 29)
+        self.assertIn('**Provisional rating: Hold**', prepared['report'])
+        forecast = prepared['valuations']['pro_forma']['assumptions']['growth_forecast']
         self.assertEqual(forecast['history'][-1]['current_sales'], '115616000000')
-        self.assertEqual(Decimal(forecast['industry']['growth']), Decimal('.01'))
-        self.assertEqual(row['assumptions']['forecast_years'], 5)
-        self.assertEqual(Decimal(row['base']).quantize(Decimal('.01')), Decimal('54.75'))
-        self.assertEqual(Decimal(row['downside']).quantize(Decimal('.01')), Decimal('40.05'))
 
     def test_five_year_pro_forma_and_two_year_peer_valuation(self):
         self.rules.update(pro_forma_years=5, market_comparable_years=2)
