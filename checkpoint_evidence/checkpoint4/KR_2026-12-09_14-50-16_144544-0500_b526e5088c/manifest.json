@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "ticker": "KR",
+  "status": "completed_with_limitations",
+  "final_sha256": "60dc0b374a31d8f49824df1c03ef6e3aa6b5e952e20213bddd3173252ad2f8c8",
+  "artifacts": {
+    "final_report.md": "60dc0b374a31d8f49824df1c03ef6e3aa6b5e952e20213bddd3173252ad2f8c8",
+    "status.json": "8ea26860709b8d118051b965a0585cdd77d381333dc1673c2765a337477f9271",
+    "worksheet/worksheet.json": "ca9ee9efc57e249e5b96cda851e705aa5946623e0e941b3d8214f159808cd185",
+    "team/run_status.json": "c2c4dd360fb1cc76e7b43d4e554aa537ca4e42c83ba086483a3c8668fd4e1fbf",
+    "team/quarterly_facts.json": "2e96b38bfaa3f694164ca129c138f79dc464896a82509155a560947a1877701e"
+  }
+}
