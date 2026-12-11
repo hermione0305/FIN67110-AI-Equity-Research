@@ -15,7 +15,6 @@ from typing import Any, ClassVar
 
 from dotenv import dotenv_values
 from pydantic import BaseModel, Field, PrivateAttr
-# The desk sends model requests through the Purdue adapter only.
 os.environ['CREWAI_DISABLE_TELEMETRY'] = 'true'
 os.environ['OTEL_SDK_DISABLED'] = 'true'
 from crewai.flow import Flow, listen, start

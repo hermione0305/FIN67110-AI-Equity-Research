@@ -56,8 +56,8 @@ py -3.12 -m venv .venv
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Set `API_KEY` to your Purdue GenAI Studio key and `SEC_USER_AGENT` to your name
-and Purdue email in `.env`. Replace `TICKER` with the U.S. issuer you want to
+Set `GOOGLE_API_KEY` or `GEMINI_API_KEY` to your Google AI Studio key and
+`SEC_USER_AGENT` to your name and Purdue email in `.env`. Replace `TICKER` with the U.S. issuer you want to
 analyze. The desk fetches required filings and XBRL facts from EDGAR when a
 local packet is unavailable.
 

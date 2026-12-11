@@ -55,10 +55,12 @@ def main(argv=None):
   from dotenv import dotenv_values
   env_file=a.env_file.expanduser() if a.env_file else PROJECT/'.env'
   if a.env_file and not env_file.is_file():p.error('--env-file must point to an existing file')
-  config=dotenv_values(env_file);key=(config.get('API_KEY') or '').strip()
+  from purdue_api import google_key
+  config=dotenv_values(env_file);key=google_key(config)
   ua=(config.get('SEC_USER_AGENT') or '').strip()
  if a.verify_only:
-  if not key or key=='paste-here':p.error('Set API_KEY in .env for Purdue GenAI Studio')
+  from purdue_api import GEMINI_KEY_ERROR
+  if not key:p.error(GEMINI_KEY_ERROR)
   from desk_flow import VerificationFlow, copy_saved_run
   from team_runtime import SingleCalls
   source=a.verify_only.expanduser().resolve()
@@ -66,7 +68,7 @@ def main(argv=None):
   try:
    folder=copy_saved_run(source,a.output or PROJECT/'runs/verification',a.report,reuse_semantic=False)
    print('Verification folder: '+str(folder),flush=True)
-   flow=VerificationFlow(SingleCalls(key,folder))
+   flow=VerificationFlow(SingleCalls(key,folder,gemini=True))
    flow.kickoff(inputs={'folder':str(folder)})
    status=json.loads((folder/'run_status.json').read_text())
    print(f"Verifier-only status: {status['status'].upper()} "

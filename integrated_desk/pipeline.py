@@ -98,7 +98,7 @@ class Desk:
  def phase(self,name,operation):
   self.order.append(name);start=self.clock();error=None;result=None
   log=self.root/'logs'/f'{name}.log';log.parent.mkdir(exist_ok=True)
-  with log.open('w') as stream,contextlib.redirect_stdout(Tee(sys.stdout,stream)),contextlib.redirect_stderr(Tee(sys.stderr,stream)):
+  with log.open('w',encoding='utf-8') as stream,contextlib.redirect_stdout(Tee(sys.stdout,stream)),contextlib.redirect_stderr(Tee(sys.stderr,stream)):
    try:result=operation()
    except Exception as exc:error=self.redact(exc);print(name+' failed: '+error,flush=True)
    elapsed=self.clock()-start;print(f'{name} elapsed seconds: {elapsed:.6f}',flush=True)

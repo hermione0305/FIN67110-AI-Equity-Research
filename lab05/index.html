@@ -377,7 +377,8 @@ function blocks(items) {
 const esc = value => value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function inline(text) {
   return esc(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a target="_blank" rel="noreferrer" href="$2">$1</a>');
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/client-decision-log)\)/g, '<a target="_blank" rel="noreferrer" href="$2">$1</a>')
+    .replace(/\[([^\]]+)\]\((#[a-z0-9-]+)\)/g, '<a href="$2">$1</a>');
 }
 function markdown(text) {
   const out = [];
@@ -385,6 +386,7 @@ function markdown(text) {
   let list = null;
   let claimNoticeShown = false;
   let quarterNoticeShown = false;
+  const headingIds = new Map();
   const checkedQuarter = ['Revenue', 'Diluted eps'].every(metric =>
     text.includes(`| ${metric} | Current (quarterly) |`) &&
     text.includes(`| ${metric} | Prior-year comparison (quarterly) |`));
@@ -442,7 +444,11 @@ function markdown(text) {
     const heading = row.match(/^(#{1,6}) (.*)$/);
     if (heading) {
       const tag = 'h' + heading[1].length;
-      out.push('<' + tag + '>' + inline(heading[2]) + '</' + tag + '>');
+      const base = heading[2].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const count = headingIds.get(base) || 0;
+      headingIds.set(base, count + 1);
+      const id = count ? base + '-' + count : base;
+      out.push('<' + tag + ' id="' + id + '">' + inline(heading[2]) + '</' + tag + '>');
     } else if (row.startsWith('> ')) out.push('<blockquote>' + inline(row.slice(2)) + '</blockquote>');
     else if (row === '---') out.push('<hr>');
     else out.push('<p>' + inline(row) + '</p>');
@@ -570,6 +576,7 @@ el('prepared').addEventListener('click', async () => {
     const data = await jsonRequest('/api/prepared');
     if (version !== requestVersion) return;
     showSummary(data, data.report);
+    el('case-description').textContent = 'Hold. Defer opening a new Kroger position until there is a dated closing price and a supported per-share valuation.';
     el('run-label').textContent = 'Prepared KR case · Dec. 9, 2:50 p.m. ET · Completed with limitations';
     el('case-title').textContent = 'Kroger (KR)';
     el('report-context').textContent = 'Run ' + data.run_id + '. All numeric checks passed. Source-quote findings remain open and client action was withheld.';

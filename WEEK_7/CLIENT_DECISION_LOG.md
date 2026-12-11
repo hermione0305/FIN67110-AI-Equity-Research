@@ -1,6 +1,8 @@
-# Client recommendation and decision log
+# Client decision log
 
 **Client** An investor seeking absolute return.
+
+The [Kroger report recommendation](KR_CLIENT_RECOMMENDATION.md) gives the client the call and its main reasons. This log records the team's decision, the supporting figures and independent review, and the conditions for reconsideration.
 
 **Team-approved client recommendation**
 

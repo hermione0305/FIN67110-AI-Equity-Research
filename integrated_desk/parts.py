@@ -141,8 +141,10 @@ def team(root,shared,ticker,mode,price,key):
    if selected_mode=='annual':raise ValueError('The selected 8-K index is missing Exhibit 99.1.')
   else:client.get(exhibit)
  client.json(f'{DATA}/api/xbrl/companyfacts/CIK{cik}.json')
- if not key or key=='paste-here':raise ValueError('Set API_KEY in .env for Purdue GenAI Studio')
+ from purdue_api import GEMINI_KEY_ERROR
+ if not key or key=='paste-here':raise ValueError(GEMINI_KEY_ERROR)
  from desk_flow import Runtime,EquityTeamFlow
+ from team_runtime import SingleCalls
  def factory(args):
   args.check_draft_numbers=True
   desk=Desk(client,args);desk._folder=folder;desk._company=identity
@@ -150,7 +152,8 @@ def team(root,shared,ticker,mode,price,key):
   desk.args.skill_output=Path(root)/'skill/seeker_output.txt'
   put(folder/'company.json',identity);put(folder/'run.json',{'ticker':ticker,'mode':selected_mode,'run_time':desk.stamp,'price_USD':price,'peers':peers})
   return desk
- flow=EquityTeamFlow(Runtime(key,client,desk_factory=factory))
+ flow=EquityTeamFlow(Runtime(key,client,desk_factory=factory,
+                             calls_factory=lambda path: SingleCalls(key,path,gemini=True)))
  flow.kickoff(inputs={'ticker':ticker,'mode':selected_mode,'price':price,'peers':peers})
  status=flow.state.outputs['Run Status'];record_team_filings(shared,folder)
  complete_team_report(root,status)

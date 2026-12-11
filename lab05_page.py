@@ -1,5 +1,5 @@
 """Local research desk connected to exactly the same desk.py command."""
-import argparse,json,re,subprocess,sys,threading
+import argparse,json,os,re,subprocess,sys,threading
 from pathlib import Path
 from uuid import uuid4
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -29,7 +29,8 @@ class Jobs:
   if self.env_file is not None:argv+=['--env-file',str(self.env_file)]
   def work():
    try:
-    process=subprocess.Popen(argv,cwd=PROJECT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,shell=False)
+    env={**os.environ,'PYTHONUTF8':'1','PYTHONIOENCODING':'utf-8'}
+    process=subprocess.Popen(argv,cwd=PROJECT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding='utf-8',shell=False,env=env)
     for line in process.stdout:
      line=line.rstrip()
      with self.lock:
@@ -119,6 +120,9 @@ def prepared_case():
   return json.loads(path.read_text(encoding='utf-8'))
  status=verified_json('team/run_status.json')
  records=verified_json('team/quarterly_facts.json')
+ recommendation=(PROJECT/'WEEK_7/KR_CLIENT_RECOMMENDATION.md').read_text(encoding='utf-8')
+ recommendation=recommendation.replace(f'(../checkpoint_evidence/checkpoint4/{PREPARED_KR_RUN}/final_report.md#', '(#')
+ recommendation=recommendation.replace('(CLIENT_DECISION_LOG.md)', '(/client-decision-log)')
  return {
   **summary,
   'kind':'prepared',
@@ -127,7 +131,7 @@ def prepared_case():
   'growth':records['ratio:subject:quarter_revenue_growth_pct']['value'],
   'verified_count':status['number_count']-status['unresolved_numbers'],
   'number_count':status['number_count'],
-  'report':(folder/'final_report.md').read_text(encoding='utf-8'),
+  'report':recommendation+'\n\n'+(folder/'final_report.md').read_text(encoding='utf-8'),
  }
 
 def handler(jobs):
@@ -140,6 +144,8 @@ def handler(jobs):
    try:
     if path=='/':return self.send(200,(PROJECT/'lab05/index.html').read_text(encoding='utf-8'),'text/html')
     if path=='/api/prepared':return self.send(200,json.dumps(prepared_case()))
+    if path=='/client-decision-log':
+     return self.send(200,(PROJECT/'WEEK_7/CLIENT_DECISION_LOG.md').read_text(encoding='utf-8'),'text/plain')
     if path=='/api/latest':return self.send(200,json.dumps(jobs.latest()))
     m=re.fullmatch(r'/api/(status|report)/([0-9a-f]{32})',path)
     if not m:return self.send(404,json.dumps({'error':'Not found'}))

@@ -6,9 +6,11 @@ from datetime import datetime
 import io
 import contextlib
 import json
+from functools import partial
 from pathlib import Path
 import re
 import sys
+import time
 from uuid import uuid4
 
 from jsonschema import validate
@@ -23,6 +25,7 @@ from period_binding import PeriodResolver,quote_token_span,token_amount
 from quote_matching import quote_matches
 
 from purdue_api import settings as provider_settings, client_for, check_client_origin, request_parameters, request_budget
+from purdue_api import GEMINI_SETTINGS
 
 ROLES = ROOT / 'roles'
 
@@ -49,13 +52,42 @@ def audit(folder, name, value):
         stream.write('\n')
 
 
+def provider_error_detail(exc):
+    body = getattr(exc, 'body', None)
+    if isinstance(body, list) and body and isinstance(body[0], dict):
+        body = body[0]
+    return body.get('error', body) if isinstance(body, dict) else body
+
+
+def gemini_retry_delay(exc, attempt):
+    status = getattr(exc, 'status_code', None)
+    if status in (500, 502, 503, 504):
+        return 2 ** attempt
+    detail = provider_error_detail(exc)
+    if status != 429 or not isinstance(detail, dict):
+        return None
+    for item in detail.get('details', []):
+        if item.get('@type') == 'type.googleapis.com/google.rpc.RetryInfo':
+            delay = re.fullmatch(r'(\d+(?:\.\d+)?)s', item.get('retryDelay', ''))
+            if delay:
+                seconds = float(delay.group(1))
+                if seconds <= 60:
+                    return max(2 ** attempt, seconds + 1)
+    return None
+
+
 class SingleCalls:
-    """Exactly one SDK invocation per role visit; no hidden tool/reasoning loop."""
-    def __init__(self, key, folder, client=None, model=None):
+    """One role response per visit, with bounded retries for temporary Gemini errors."""
+    def __init__(self, key, folder, client=None, model=None, *, gemini=False):
         if client is None:
-            client = client_for(key)
-        check_client_origin(client)
-        self.client, self.folder, self.model = client, Path(folder), model or provider_settings().model
+            client = client_for(key, gemini=gemini)
+        check_client_origin(client, gemini=gemini)
+        config = GEMINI_SETTINGS if gemini else provider_settings()
+        self.client, self.folder, self.model = client, Path(folder), model or config.model
+        self.provider = 'Google Gemini' if gemini else 'Purdue GenAI Studio'
+        self.backend = config.backend
+        self.request_parameters = partial(request_parameters, config=config) if gemini else request_parameters
+        self.request_budget = partial(request_budget, config=config) if gemini else request_budget
         self._secret = key
         self.counts = {}
         self.outcomes = {}
@@ -70,30 +102,33 @@ class SingleCalls:
 
     def diagnostic(self, exc, stage, response=None):
         body = getattr(exc,'body',None)
-        detail = body.get('error',body) if isinstance(body,dict) else {}
+        detail = provider_error_detail(exc)
         if isinstance(detail,str): detail={'message':detail}
         detail = detail if isinstance(detail,dict) else {}
         text=detail.get('message') or detail.get('detail') or (body if isinstance(body,str) else '')
         if not isinstance(text,str): text=json.dumps(text)
         code,kind = detail.get('code'),detail.get('type')
         if not code and re.search(r'context length|input length',text,re.I): code='context_length_exceeded'
-        quota = code in {'insufficient_quota','credit_balance_exhausted'} or kind=='insufficient_quota'
+        quota = (code in {'insufficient_quota','credit_balance_exhausted'}
+                 or kind=='insufficient_quota' or getattr(exc,'status_code',None)==429)
+        quota_help = ('Check Purdue account access or contact RCAC; no paid-provider fallback is allowed.'
+                      if self.backend != 'gemini' else 'Check Google Gemini account access and quota.')
         result = {'stage':stage,'exception':type(exc).__name__,
                   'http_status':getattr(exc,'status_code',None),'api_code':code,'api_type':kind,
                   'api_message':text[:8000],
                   'request_id':getattr(exc,'request_id',None),
                   'response_id':getattr(response,'id',None),
                   'finish_reason':(response.choices[0].finish_reason if response is not None and getattr(response,'choices',None) else None),
-                  'provider':'Purdue GenAI Studio', 'model':self.model,
-                  'action':('Check Purdue account access or contact RCAC; no paid-provider fallback is allowed.'
-                            if quota else 'Inspect the saved Purdue response and diagnostic; no automatic extra model call was made.')}
+                  'provider':self.provider, 'model':self.model,
+                  'action':(quota_help
+                            if quota else f'Inspect the saved {self.provider} response and diagnostic.')}
         if stage=='schema_validation':
             result['validation_path'] = list(getattr(exc,'absolute_path',[]))
             result['validation_message'] = str(getattr(exc,'message','Schema validation failed.'))[:1000]
         if stage=='response_status' and (response is None or (
                 not getattr(response,'choices',None) and getattr(response,'id',None) is None)):
             result['api_code'] = 'null_response'
-            result['action'] = 'Purdue returned JSON null, which may indicate throttling. Wait before a new run; this visit is not retried.'
+            result['action'] = f'{self.provider} returned JSON null, which may indicate throttling. Wait before a new run; this visit is not retried.'
         return self.redact(result)
 
     def call(self, role, packet, schema, calculator=None):
@@ -107,12 +142,12 @@ class SingleCalls:
         instructions = (ROLES / (basename + '.md')).read_text(encoding='utf-8')
         name = f'{basename}_{count}'
         input_record={'instructions_file':'roles/'+basename+'.md','instructions':instructions,
-                      'packet':packet,'schema':schema,'provider':'Purdue GenAI Studio',
-                      'model':self.model,'backend':provider_settings().backend}
+                      'packet':packet,'schema':schema,'provider':self.provider,
+                      'model':self.model,'backend':self.backend}
         response,stage = None,'context_budget'
         try:
-            body=request_parameters(self.model,instructions,packet,schema,role=role)
-            budget=request_budget(body)
+            body=self.request_parameters(self.model,instructions,packet,schema,role=role)
+            budget=self.request_budget(body)
             if role==RESEARCH and not budget['fits']:
                 from research_context import select_research_packet
                 from source_table_context import (
@@ -123,14 +158,14 @@ class SingleCalls:
                 audit(self.folder,name+'_full_budget',budget)
 
                 def build_request(candidate):
-                    return request_parameters(self.model,instructions,candidate,schema,role=role)
+                    return self.request_parameters(self.model,instructions,candidate,schema,role=role)
 
                 original_packet = packet
                 encoding = 'positional'
                 for encoding, pack in (('named', pack_source_tables), ('positional', pack_dense_tables)):
                     packet = pack(original_packet)
                     body = build_request(packet)
-                    budget = request_budget(body)
+                    budget = self.request_budget(body)
                     audit(self.folder, f'{name}_table_{encoding}_budget', budget)
                     if budget['fits']:
                         break
@@ -140,11 +175,11 @@ class SingleCalls:
                 if not budget['fits']:
                     preserved_packet, selection = select_research_packet(
                         original_packet,
-                        lambda candidate: request_budget(build_request(pack_dense_tables(candidate))),
+                        lambda candidate: self.request_budget(build_request(pack_dense_tables(candidate))),
                     )
                     packet = pack_dense_tables(preserved_packet)
                     body = build_request(packet)
-                    budget = request_budget(body)
+                    budget = self.request_budget(body)
                     selection_artifact = name+'_excerpt_selection.json'
                     audit(self.folder,name+'_excerpt_selection',selection)
 
@@ -160,7 +195,19 @@ class SingleCalls:
             if not budget['fits']:
                 raise RuntimeError('Request exceeds the deployed context budget; no claims or evidence may be silently dropped.')
             stage='api_request'
-            response = self.client.chat.completions.create(**body)
+            attempts = 3 if self.backend == 'gemini' else 1
+            for attempt in range(1, attempts + 1):
+                try:
+                    response = self.client.chat.completions.create(**body)
+                    break
+                except Exception as exc:
+                    delay = gemini_retry_delay(exc, attempt) if attempt < attempts else None
+                    if delay is None:
+                        raise
+                    audit(self.folder, f'{name}_retry_{attempt}', {
+                        'diagnostic':self.diagnostic(exc,stage), 'delay_seconds':delay})
+                    print(f'{role} received HTTP {exc.status_code}; retrying in {delay:g}s.', flush=True)
+                    time.sleep(delay)
             # Save the provider's actual Chat Completions response before parsing.
             raw = (response.model_dump(mode='json') if hasattr(response,'model_dump') else
                    {'id':getattr(response,'id',None),'choices':[
@@ -170,14 +217,14 @@ class SingleCalls:
             audit(self.folder,name+'_response',self.redact(raw))
             stage = 'response_status'
             if response is None or not getattr(response,'choices',None):
-                raise RuntimeError('Purdue returned null or no completion choices.')
+                raise RuntimeError(f'{self.provider} returned null or no completion choices.')
             choice = response.choices[0]
             message = choice.message
             if (choice.finish_reason != 'stop' or getattr(message,'tool_calls',None)
                     or getattr(message,'refusal',None)):
                 raise RuntimeError('Incomplete, refused, or disallowed tool-call completion.')
             if not isinstance(message.content,str) or not message.content.strip():
-                raise RuntimeError('Purdue returned no final answer content; reasoning is not a substitute.')
+                raise RuntimeError(f'{self.provider} returned no final answer content; reasoning is not a substitute.')
             stage = 'json_parse'
             result = json.loads(message.content)
             stage = 'schema_validation'
@@ -197,7 +244,8 @@ class SingleCalls:
                 audit(self.folder,name+'_http_error_response',self.redact({
                     'http_status':getattr(exc,'status_code',None),'body':getattr(exc,'body')}))
             code = diagnostic.get('api_code') or diagnostic.get('api_type')
-            message = f'{role} failed at {stage} ({type(exc).__name__}' + (f'; {code}' if code else '') + '); no additional model call was made.'
+            suffix = ').' if self.backend == 'gemini' else '); no additional model call was made.'
+            message = f'{role} failed at {stage} ({type(exc).__name__}' + (f'; {code}' if code else '') + suffix
             audit(self.folder, name + '_output', {'error':message,'diagnostic':diagnostic})
             self.outcomes.setdefault(role,[]).append({'status':'failed','diagnostic':diagnostic})
             print(message+' '+diagnostic['action'],file=sys.stderr,flush=True)

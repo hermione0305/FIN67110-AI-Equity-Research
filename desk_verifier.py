@@ -515,8 +515,13 @@ class Verifier:
             # entire annotated report. Original source locations are unchanged.
             subset = '\n'.join(e['display']+marker(e) for e in rows)
             packet,selection = semantic_request(subset,evidence,rows,separate_period_labels=separate_period_labels)
-            budget = ({'fits':False,'offline_cache_only':True,'model_calls_allowed':False} if self.offline else
-                      request_budget(request_parameters(settings().model,instructions,packet,SEMANTIC_SCHEMA)))
+            if self.offline:
+                budget = {'fits':False,'offline_cache_only':True,'model_calls_allowed':False}
+            elif hasattr(self.calls, 'request_budget'):
+                body = self.calls.request_parameters(self.calls.model,instructions,packet,SEMANTIC_SCHEMA,role='Verifier')
+                budget = self.calls.request_budget(body)
+            else:
+                budget = request_budget(request_parameters(settings().model,instructions,packet,SEMANTIC_SCHEMA))
             if not self.offline and not budget['fits'] and len(rows)>1:
                 middle=len(rows)//2
                 schedule(rows[:middle]); schedule(rows[middle:]); return
