@@ -1,0 +1,8 @@
+{
+  "window_days": 90,
+  "factors": {
+    "market_cap": {"direction": "lower", "weight": 50, "source": "Greenblatt, Chapter 3", "input": "first post-distribution Close times shares outstanding at separation"},
+    "insider_ownership": {"direction": "higher", "weight": 30, "source": "Greenblatt, Chapter 3", "input": "disclosed beneficial ownership percentage for directors and executive officers as a group"},
+    "equity_incentives": {"direction": "higher", "weight": 20, "source": "Greenblatt, Chapter 3", "input": "confirmed separation awards tied to the new company's own shares: yes=1, explicitly none=0, unknown=missing"}
+  }
+}

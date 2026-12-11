@@ -1,0 +1,13 @@
+{
+  "ticker": "ADBE",
+  "close": "208.10",
+  "trading_date": "2026-12-09",
+  "regular_session_close": "2026-12-09T21:00:00+00:00",
+  "cutoff": "2026-12-09T16:05:50-05:00",
+  "effective_cutoff": "2026-12-09T16:05:50-05:00",
+  "calendar": "NASDAQ",
+  "price_field": "Close",
+  "adjusted": false,
+  "source": "Stock Analysis",
+  "source_url": "https://stockanalysis.com/stocks/adbe/history/"
+}

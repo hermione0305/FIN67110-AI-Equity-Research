@@ -1,0 +1,439 @@
+{
+  "N00001": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "34874"
+  ],
+  "N00002": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "33859"
+  ],
+  "N00003": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "1.11"
+  ],
+  "N00004": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "2.997726",
+      "display": "(34874 / 33859 - 1) * 100 = 2.997726",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "34874",
+          "source": {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 181,
+            "quote": "SALES | | $ | 34,874 | | | 100.0 | % | | $ | 33,859 | | | 100.0 | % | | $ | 115,616 | | | 100.0 | % | | $ | 112,917 | | | 100.0 | %",
+            "filing": "0001104659-26-134087",
+            "period_end": "2026-11-07",
+            "filing_period_end": "2026-11-07",
+            "definition": "",
+            "period_start": null,
+            "duration": null,
+            "start_basis": "Quarter start and duration are not stated; no start is inferred.",
+            "unit": "USD millions",
+            "column": 0,
+            "period_evidence": [
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 176,
+                "quote": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 177,
+                "quote": "(in millions, except per share amounts)",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 179,
+                "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 180,
+                "quote": "| | 2026 | | | 2025 | | | 2026 | | | 2025 |",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 19,
+                "quote": "today reported results for its third quarter ended November 7, 2026. Kroger raised its full-year adjusted net earnings per diluted share",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 244,
+                "quote": "CONSOLIDATED BALANCE SHEETS",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 247,
+                "quote": "| | November 7, | | | November 8, |",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 248,
+                "quote": "| | 2026 | | | 2025 |",
+                "filing": "0001104659-26-134087"
+              }
+            ],
+            "basis": "GAAP as reported; not adjusted."
+          }
+        },
+        {
+          "name": "b",
+          "value": "33859",
+          "source": {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 181,
+            "quote": "SALES | | $ | 34,874 | | | 100.0 | % | | $ | 33,859 | | | 100.0 | % | | $ | 115,616 | | | 100.0 | % | | $ | 112,917 | | | 100.0 | %",
+            "filing": "0001104659-26-134087",
+            "period_end": "2025-11-08",
+            "filing_period_end": "2025-11-08",
+            "definition": "",
+            "period_start": null,
+            "duration": null,
+            "start_basis": "Quarter start and duration are not stated; no start is inferred.",
+            "unit": "USD millions",
+            "column": 1,
+            "period_evidence": [
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 176,
+                "quote": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 177,
+                "quote": "(in millions, except per share amounts)",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 179,
+                "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 180,
+                "quote": "| | 2026 | | | 2025 | | | 2026 | | | 2025 |",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 19,
+                "quote": "today reported results for its third quarter ended November 7, 2026. Kroger raised its full-year adjusted net earnings per diluted share",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 244,
+                "quote": "CONSOLIDATED BALANCE SHEETS",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 247,
+                "quote": "| | November 7, | | | November 8, |",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 248,
+                "quote": "| | 2026 | | | 2025 |",
+                "filing": "0001104659-26-134087"
+              }
+            ],
+            "basis": "GAAP as reported; not adjusted."
+          }
+        }
+      ]
+    }
+  ],
+  "N00005": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "80742000000"
+  ],
+  "N00006": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "79058000000"
+  ],
+  "N00007": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "2378000000"
+  ],
+  "N00008": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "2185000000"
+  ],
+  "N00009": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "80742000000"
+  ],
+  "N00010": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "79058000000"
+  ],
+  "N00011": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "2378000000"
+  ],
+  "N00012": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "2185000000"
+  ],
+  "N00013": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1543000000"
+  ],
+  "N00014": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1475000000"
+  ],
+  "N00015": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "2.51"
+  ],
+  "N00016": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "2.2"
+  ],
+  "N00017": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "5840000000"
+  ],
+  "N00018": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "9277000000"
+  ],
+  "N00019": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "13915000000"
+  ],
+  "N00020": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1452000000"
+  ],
+  "N00021": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "3085000000"
+  ],
+  "N00022": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "3688000000"
+  ],
+  "N00023": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "2.997726",
+      "display": "(34874 / 33859 - 1) * 100 = 2.997726",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "34874",
+          "source": {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 181,
+            "quote": "SALES | | $ | 34,874 | | | 100.0 | % | | $ | 33,859 | | | 100.0 | % | | $ | 115,616 | | | 100.0 | % | | $ | 112,917 | | | 100.0 | %",
+            "filing": "0001104659-26-134087",
+            "period_end": "2026-11-07",
+            "filing_period_end": "2026-11-07",
+            "definition": "",
+            "period_start": null,
+            "duration": null,
+            "start_basis": "Quarter start and duration are not stated; no start is inferred.",
+            "unit": "USD millions",
+            "column": 0,
+            "period_evidence": [
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 176,
+                "quote": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 177,
+                "quote": "(in millions, except per share amounts)",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 179,
+                "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 180,
+                "quote": "| | 2026 | | | 2025 | | | 2026 | | | 2025 |",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 19,
+                "quote": "today reported results for its third quarter ended November 7, 2026. Kroger raised its full-year adjusted net earnings per diluted share",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 244,
+                "quote": "CONSOLIDATED BALANCE SHEETS",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 247,
+                "quote": "| | November 7, | | | November 8, |",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 248,
+                "quote": "| | 2026 | | | 2025 |",
+                "filing": "0001104659-26-134087"
+              }
+            ],
+            "basis": "GAAP as reported; not adjusted."
+          }
+        },
+        {
+          "name": "b",
+          "value": "33859",
+          "source": {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 181,
+            "quote": "SALES | | $ | 34,874 | | | 100.0 | % | | $ | 33,859 | | | 100.0 | % | | $ | 115,616 | | | 100.0 | % | | $ | 112,917 | | | 100.0 | %",
+            "filing": "0001104659-26-134087",
+            "period_end": "2025-11-08",
+            "filing_period_end": "2025-11-08",
+            "definition": "",
+            "period_start": null,
+            "duration": null,
+            "start_basis": "Quarter start and duration are not stated; no start is inferred.",
+            "unit": "USD millions",
+            "column": 1,
+            "period_evidence": [
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 176,
+                "quote": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 177,
+                "quote": "(in millions, except per share amounts)",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 179,
+                "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 180,
+                "quote": "| | 2026 | | | 2025 | | | 2026 | | | 2025 |",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 19,
+                "quote": "today reported results for its third quarter ended November 7, 2026. Kroger raised its full-year adjusted net earnings per diluted share",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 244,
+                "quote": "CONSOLIDATED BALANCE SHEETS",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 247,
+                "quote": "| | November 7, | | | November 8, |",
+                "filing": "0001104659-26-134087"
+              },
+              {
+                "kind": "line",
+                "document": "earnings_release_99_1",
+                "line": 248,
+                "quote": "| | 2026 | | | 2025 |",
+                "filing": "0001104659-26-134087"
+              }
+            ],
+            "basis": "GAAP as reported; not adjusted."
+          }
+        }
+      ]
+    }
+  ]
+}

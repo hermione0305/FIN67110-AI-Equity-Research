@@ -1,0 +1,6 @@
+{
+  "step": 3,
+  "name": "Download documents and convert to plain text",
+  "error": null,
+  "stdout": "Saved 10-Q source and plain text.\nSaved 8-K source and plain text.\nSaved selected filings and Exhibit 99.1 source and plain text.\n"
+}

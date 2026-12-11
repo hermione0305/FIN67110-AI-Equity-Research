@@ -1,0 +1,3 @@
+# Complete dependency set for the desk, saved/live seeker, price reader and web page.
+-r requirements.txt
+-r requirements_lab06.txt

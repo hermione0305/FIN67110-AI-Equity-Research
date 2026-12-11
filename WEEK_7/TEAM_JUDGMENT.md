@@ -1,0 +1,7 @@
+# Team 7 · Team judgment
+
+This section is a draft for team review.
+
+- **Decisions we keep with the team.** We make the final client recommendation. We check the filing periods, units, equity and lease scope, and the date and source of the reference price before relying on a comparison. The KR hand audit found four Q3 disclosures missing from the statement analysis. [KR human audit](KR_HUMAN_AUDIT_WORKSHEET.md).
+- **Evidence that could change the recommendation.** For KR, we would revisit the decision after obtaining a dated closing-price receipt, a supported per-share valuation, or comparable results showing a material change in sales or margins. For ADI, we would revisit the historical no-new-position view if new filings and a dated price support a materially different valuation. [Client decision log](CLIENT_DECISION_LOG.md).
+- **Checks using deliberately altered inputs.** In the Costco test, a copy of the report changed diluted EPS from USD 20.76 to USD 21.76 in both claim N00157 and its quoted text. The Verifier flagged the claim in code and semantic checks and restored USD 20.76 from the saved 10-K. A separate offline test raised reported revenue growth by four percentage points using altered inputs. The code check rejected the claim and recovered the result supported by the source. [Costco test evidence](../checkpoint_evidence/lab04_checkpoint2/README.md) and [growth regression test](../test_desk_verifier.py).

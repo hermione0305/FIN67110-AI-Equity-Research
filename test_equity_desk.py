@@ -28,6 +28,20 @@ def fixture():
 
 
 class FactTests(unittest.TestCase):
+    def test_quarter_only_known_revenue_tag_is_not_annual_revenue(self):
+        raw=fixture();tag=desk.CONCEPTS['revenue'][2][0]
+        rows=[dict(start='2026-07-05',end='2026-10-03',val=1306,
+                   form='10-Q',accn='fixture-quarter',filed='2026-11-12',fy=2026,fp='Q3'),
+              dict(start='2026-01-01',end='2026-10-03',val=3798,
+                   form='10-Q',accn='fixture-quarter',filed='2026-11-12',fy=2026,fp='Q3')]
+        raw['facts']['us-gaap'][tag]['units']['USD']=rows
+        self.assertEqual(desk.choose_tag(raw,desk.CONCEPTS['revenue'][2],'USD',True),(None,[]))
+        with self.assertRaisesRegex(ValueError,'No supported annual USD revenue tag'):
+            desk.extract_facts(raw,'0000000001')
+        self.assertEqual(rows[0]['start'],'2026-07-05')
+        self.assertEqual(rows[0]['end'],'2026-10-03')
+        self.assertEqual(rows[0]['form'],'10-Q')
+
     def test_newest_candidate_wins_over_priority(self):
         raw = fixture()
         raw['facts']['us-gaap']['Revenues'] = {'units': {'USD': [annual(200, '2026-12-31', '2026-01-01')]}}
@@ -70,6 +84,21 @@ class FactTests(unittest.TestCase):
         self.assertIsNone(results['debt_to_equity']['value'])
         self.assertIsNone(results['price_to_earnings']['value'])
 
+    def test_current_debt_uses_matching_balance_sheet_tag_for_each_period(self):
+        raw = fixture()
+        tags = raw['facts']['us-gaap']
+        prior = tags['LongTermDebtCurrent']['units']['USD'].pop()
+        current = dict(prior, val=7, end='2025-12-31', filed='2026-01-31')
+        tags['ShortTermBorrowings'] = {'units': {'USD': [current, dict(prior, val=99)]}}
+        values = desk.extract_facts(raw, '0000000001')['concepts']['current_debt']
+        self.assertEqual(values['current']['tag'], 'us-gaap:LongTermDebtCurrent')
+        self.assertEqual(values['prior']['tag'], 'us-gaap:ShortTermBorrowings')
+        del tags['LongTermDebtCurrent']
+        tags['LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths'] = {
+            'units': {'USD': [dict(current, val=100)]}}
+        values = desk.extract_facts(raw, '0000000001')['concepts']['current_debt']
+        self.assertEqual(values['current']['val'], 7)
+
     def test_total_long_term_debt_does_not_double_count_current(self):
         raw = fixture()
         values = raw['facts']['us-gaap'].pop('LongTermDebtNoncurrent')
@@ -89,6 +118,14 @@ class FactTests(unittest.TestCase):
 
 
 class FilingTests(unittest.TestCase):
+    def test_quarter_filing_does_not_silently_replace_required_annual_report(self):
+        class Client:
+            def get(self,url):raise AssertionError('No missing-annual fallback request allowed')
+        rows=[{'form':'10-Q','accessionNumber':'fixture-quarter','filingDate':'2026-11-12',
+               'reportDate':'2026-10-03','primaryDocument':'quarter.htm'}]
+        with self.assertRaisesRegex(ValueError,'No 10-K was found'):
+            desk.select_filings(Client(),'0000000001',rows)
+
     def test_index_accepted_and_exhibit(self):
         html = '''<div class="infoHead">Accepted</div><div class="info">2026-01-02 16:12:34</div>
         <table class="tableFile"><tr><td>2</td><td>Earnings release</td>

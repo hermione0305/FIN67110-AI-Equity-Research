@@ -13,13 +13,19 @@ import json
 from pathlib import Path
 import re
 import unicodedata
-from quote_matching import quote_matches, quote_normalized
+from quote_matching import quote_matches, quote_normalized, retains_paired_sentence,paired_quarter_sentences
+from period_binding import DATE, YEAR, PeriodResolver, date_value
 
 NUMBER = re.compile(r'(?<![\w])[-−]?\$?\d[\d,]*(?:\.\d+)?%?')
 ANNOTATION = re.compile(r'<!-- number:(.*?) -->', re.S)
 THESIS = re.compile(r'<!-- advisor-thesis:start -->.*?<!-- advisor-thesis:end -->', re.S)
 METADATA = re.compile(r'\[source:[^\]\n]*\]')
 LEGACY_METADATA = re.compile(r'\[[^\]\n]*(?:tag=|filing=|:L\d)[^\]\n]*\]')
+PERIOD_LABELS = '<!-- audit-period-labels: separate -->'
+UNPUNCTUATED_DATE = re.compile(r'\b([A-Z][a-z]+\.?)\s+(\d{1,2})\s+((?:19|20)\d{2})\b(?![.%]\d|%)')
+FISCAL_YEAR = r'(?:19|20)\d{2}\b(?![.,]\d|%)'
+FISCAL_LABEL = re.compile(r'\b(?:FY\s*|fiscal(?:\s+year)?\s+)'+FISCAL_YEAR+
+                          r'(?:\s+(?:and|compared (?:to|with))\s+(?:fiscal(?:\s+year)?\s+)?'+FISCAL_YEAR+r')?',re.I)
 
 
 def dec(value):
@@ -95,14 +101,25 @@ def source_label(source):
         return (f"{source.get('entity')} {source.get('tag')}; start={source.get('period_start')}; "
                 f"end={source.get('period_end')}; filing={source.get('filing')}; unit={source.get('unit')}")
     if source.get('kind') == 'line':
-        return (f"{source.get('document')}:L{source.get('line')}; filing={source.get('filing')}; "
+        label=(f"{source.get('document')}:L{source.get('line')}; filing={source.get('filing')}; "
                 f"period={source.get('period_end')}; definition={source.get('definition', '')}")
+        if source.get('duration'):
+            label += (f"; duration={source['duration']}; start={source.get('period_start')}; unit={source.get('unit')}; "
+                      f"column={source.get('column')}; start basis={source.get('start_basis')}; period/unit sources="+
+                      ', '.join(f"{s['document']}:L{s['line']}" for s in source.get('period_evidence',[])))
+        if source.get('period_binding'):
+            binding=source['period_binding']
+            label+='; period binding='+binding['status']+' ('+binding['method']+')'
+            if binding['status']!='resolved':label+='; '+binding.get('reason','')
+            label+='; period evidence='+', '.join(f"{s['document']}:L{s['line']}" for s in source.get('period_evidence',[]))
+        return label
     if source.get('kind') == 'input':
         return 'Saved user price; not an SEC filing'
     return 'No source'
 
 
 FORMULAS = {
+    'quarter_revenue_growth_pct':'(a / b - 1) * 100',
     'revenue_growth_pct':'(a / b - 1) * 100', 'operating_margin_pct':'a / b * 100',
     'return_on_average_equity_pct':'a / ((b + c) / 2) * 100',
     'debt_to_equity':'(a + b) / c', 'debt_to_equity_total':'a / b',
@@ -113,11 +130,12 @@ FORMULAS = {
 
 
 class SavedEvidence:
-    def __init__(self, folder):
+    def __init__(self, folder, *, bind_fiscal_changes=False):
         self.folder = Path(folder)
         self.texts = {p.stem: p.read_text(encoding='utf-8') for p in self.folder.glob('*.txt') if p.is_file()}
+        self.periods=PeriodResolver(self.texts,bind_fiscal_changes=bind_fiscal_changes)
         self.files = {}
-        for name in ('facts.json', 'peers.json', 'verification_facts.json'):
+        for name in ('facts.json', 'peers.json', 'verification_facts.json','quarterly_facts.json'):
             path = self.folder / name
             if path.exists():
                 self.files[name] = json.loads(path.read_text(encoding='utf-8'))
@@ -128,13 +146,20 @@ class SavedEvidence:
             if 'facts' in peer:
                 self.add_entity(peer['company']['cik'], peer['facts'])
         self.aux = self.files.get('verification_facts.json', {})
+        from quarterly_evidence import reviewed_quarter_records
+        self.reviewed_quarter = reviewed_quarter_records(
+            self.texts.get('earnings_release_99_1', ''),
+            self.aux.get('documents', {}).get('earnings_release_99_1'),
+        )
 
     def add_entity(self, entity, facts):
         for name, concept in facts.get('concepts', {}).items():
-            for period in ('current', 'prior'):
+            for period in facts.get('period_keys',('current', 'prior')):
                 row = concept.get(period)
                 if row:
-                    self.rows.append({'entity': entity, 'concept': name, 'period': period, **row})
+                    candidate={'entity': entity, 'concept': name, 'period': period, **row}
+                    if not any(all(old.get(k)==candidate.get(k) for k in ('entity','tag','start','end','accn','unit','val')) for old in self.rows):
+                        self.rows.append(candidate)
 
     def tag_row(self, source):
         rows = [row for row in self.rows if row['entity'] == source.get('entity')
@@ -176,7 +201,12 @@ class SavedEvidence:
                 # A wrapped quote must start on its cited line, not an adjacent line.
                 if not quote or position < 0 or position >= len(quote_normalized(line)):
                     return 'unsupported', 'Quoted line does not occur at the cited location in the saved filing.', None
+            for paired in paired_quarter_sentences(line):
+                if quote_normalized(paired[0]) not in quote_normalized(quote):
+                    return 'unsupported','Paired quarter values require the full original source sentence.',None
             expected_filing = self.aux.get('documents', {}).get(document)
+            if not retains_paired_sentence(quote,line,normalized=True):
+                return 'unsupported','Paired year-by-year evidence requires the full original source sentence.',None
             if expected_filing and expected_filing != source.get('filing'):
                 return 'unsupported', 'Document and accession do not agree.', None
             formatted_quote = re.sub(r'(?<=\d)[ \u00a0\u202f](?=\d{3}(?:\D|$))', '', quote)
@@ -186,13 +216,66 @@ class SavedEvidence:
             tokens.extend(-dec(m[1]) for m in negatives)
             if dec(value) not in tokens:
                 return 'wrong', 'The cited line does not contain this numerical value.', None
+            quarter_rows = [row for row in self.reviewed_quarter.values()
+                            if row.get('kind') == 'quarter_fact'
+                            and all(row.get(key) == source.get(key) for key in ('document', 'filing', 'line', 'column'))]
+            for row in quarter_rows:
+                if dec(value) != dec(row['value']) or any(row.get(key) != source.get(key) for key in (
+                    'period_start', 'period_end', 'duration', 'unit', 'period_evidence'
+                )):
+                    return 'wrong', 'Value, period, unit or evidence differs from the reviewed exhibit column.', None
+                return 'correct', 'Matches the reviewed quarterly column in the identical saved exhibit.', numeric(value)
+            binding=self.periods.bind(document,int(source['line']),value,
+                                      span=source.get('number_span'),column=source.get('column'))
+            if binding['status']=='resolved':
+                if source.get('period_end')!=binding['period_end']:
+                    return 'wrong','Declared period_end differs from the original value column/text: '+str(binding['period_end']),None
+                for key in ('period_start','duration'):
+                    if source.get(key) is not None and binding.get(key) is not None and source[key]!=binding[key]:
+                        return 'wrong','Declared '+key+' differs from the original value column/text: '+str(binding[key]),None
+                if source.get('period_binding') and binding.get('method')=='table':
+                    for key in ('comparison_period_end','column_label','unit'):
+                        if binding.get(key) is not None and source.get(key) is not None and source[key]!=binding[key]:
+                            return 'wrong','Declared '+key+' differs from the original table: '+str(binding[key]),None
+                    if binding.get('column_label')=='change' and source.get('comparison_period_end') is None:
+                        return 'unsupported','The change column requires an explicit comparison end date.',None
+                if binding.get('method') in ('paired fiscal years','paired quarter periods','earnings release business highlights'):
+                    if not source.get('unit'):
+                        return 'unsupported','Paired financial value has no declared unit.',None
+                    if source['unit']!=binding['unit']:
+                        return 'wrong','Declared unit differs from the governing filing context: '+binding['unit'],None
+                if source.get('period_binding',{}).get('status')=='unresolved':
+                    return 'unsupported','Report annotation declares its period unresolved.',None
+            elif source.get('period_binding') or binding['method']=='table':
+                return 'unsupported','Period cannot be independently established: '+binding['reason'],None
             return 'correct', 'Line exists and contains the literal number; meaning still requires semantic review.', numeric(value)
         return 'unsupported', 'Number has no filing line, XBRL tag/period, or saved-input source.', None
 
     def code_check(self, record):
         try:
             if record.get('kind') != 'ratio':
-                return self.check_source(record['value'], record.get('source', {}))
+                source=record.get('source',{})
+                result=self.check_source(record['value'],source)
+                if result[0]=='correct' and source.get('period_binding',{}).get('method')=='narrative event date':
+                    claimed=self.periods.claim_period(source['document'],record.get('claim',''),record['value'],source.get('claim_span'))
+                    actual=self.periods.bind(source['document'],source['line'],record['value'],span=source.get('number_span'))
+                    if claimed.get('method')!='narrative event date':
+                        return 'unsupported','Narrative event date does not substantiate a financial amount or another kind of claim.',None
+                    if claimed.get('event_date')!=actual.get('event_date') or claimed.get('date_precision')!=actual.get('date_precision'):
+                        return 'wrong','Narrative event date disagrees with the cited event.',None
+                if result[0]=='correct' and source.get('period_binding',{}).get('origin')=='prose':
+                    claimed=self.periods.claim_period(source['document'],record.get('claim',''),record['value'],source.get('claim_span'),evidence_line=source.get('line'),source_span=source.get('number_span'))
+                    if claimed['status']=='resolved':
+                        if claimed['period_end']!=source.get('period_end'):
+                            return 'wrong','Explicit claim period disagrees with the original value column/text.',None
+                        if claimed.get('duration'):
+                            if not source.get('duration'):
+                                return 'unsupported','Explicit claim duration cannot be independently established.',None
+                            if claimed['duration']!=source['duration']:
+                                return 'wrong','Explicit claim duration disagrees with the original value column/text.',None
+                    elif claimed.get('explicit_period'):
+                        return 'unsupported','Explicit claim period is ambiguous or cannot be established: '+claimed['reason'],None
+                return result
             if not record.get('definition', '').strip():
                 return 'unsupported', 'Ratio has no definition.', None
             formula = record.get('claim')
@@ -236,8 +319,33 @@ def report_numbers(report):
         visible.extend(report[cursor:comment.start()]); offsets.extend(range(cursor,comment.start()))
         cursor = comment.end()
     visible.extend(report[cursor:]); offsets.extend(range(cursor,len(report)))
+    if PERIOD_LABELS in report:
+        prose = ''.join(visible)
+        for pattern in (DATE,UNPUNCTUATED_DATE):
+            for label in pattern.finditer(prose):
+                raw = label[0] if pattern is DATE else f'{label[1]} {label[2]}, {label[3]}'
+                try:
+                    date_value(raw)
+                except ValueError:
+                    continue
+                excluded.append((offsets[label.start()], offsets[label.end()-1]+1))
+        for label in FISCAL_LABEL.finditer(prose):
+            for year in YEAR.finditer(prose,label.start(),label.end()):
+                excluded.append((offsets[year.start()], offsets[year.end()-1]+1))
     for identifier in re.finditer(r'\b(?:ASC\)?\s+\d{3}|ASU\)?\s+\d{4}|(?:IFRS|IAS)\)?\s+\d{1,2})(?:[-\u2010\u2011]\d+)*\b', ''.join(visible)):
         excluded.append((offsets[identifier.start()], offsets[identifier.end()-1]+1))
+    # A filing identifier names a source, not a financial amount. Keep nearby
+    # dollar values and durations eligible; do not treat "10 years" as a form.
+    for identifier in re.finditer(r'\b(?:Form\s+)?10[-\u2010\u2011](?:K|Q)(?:/A)?\b',''.join(visible),re.I):
+        excluded.append((offsets[identifier.start()],offsets[identifier.end()-1]+1))
+    # Exact product identifier only. Adjacent amounts, rates, durations and
+    # fiscal years remain eligible; a bare 365 is never suppressed.
+    for identifier in re.finditer(r'\b(?:Microsoft|Dynamics)[ \t\u00a0\u202f]+(?P<id>365)(?![\w%]|\.\d)', ''.join(visible)):
+        excluded.append((offsets[identifier.start('id')],offsets[identifier.end('id')-1]+1))
+    # Literal software version in this exact saved product name only; nearby
+    # financial amounts, rates and bare version-like decimals remain eligible.
+    for identifier in re.finditer(r'\bCodeFusion[ \t\u00a0\u202f]+Studio[ \t\u00a0\u202f]+(?P<version>2\.0)(?![\w%]|\.\d)', ''.join(visible)):
+        excluded.append((offsets[identifier.start('version')],offsets[identifier.end('version')-1]+1))
     # Filing/accession list and runtime are provenance, not analytical quantities.
     for i, line in enumerate(report.splitlines(keepends=True)):
         if i < 2 and (line.startswith('Filings read:') or line.startswith('Run time:')):
@@ -343,9 +451,18 @@ SEMANTIC_SCHEMA = {'type':'object','properties':{'checks':{'type':'array','items
     'required':['id','status','reason','replacement','ratio_replacement'],'additionalProperties':False}}},'required':['checks'],'additionalProperties':False}
 
 
-def semantic_request(report, evidence, entries=None):
+def visible_number_contexts(report,entries):
+    """Attach actual visible wording; never trust an annotation's unit prose."""
+    for entry in entries:
+        start=report.rfind('\n',0,entry['span'][0])+1
+        stop=report.find('\n',entry['span'][1])
+        entry['visible_context']=ANNOTATION.sub('',report[start:stop if stop>=0 else len(report)])
+    return entries
+
+
+def semantic_request(report, evidence, entries=None, *, separate_period_labels=False):
     """Build the source-focused packet without making a model call or writing files."""
-    entries = report_numbers(report) if entries is None else entries
+    entries = visible_number_contexts(report,report_numbers(report)) if entries is None else entries
     from verifier_evidence import select_evidence,compact_facts,compact_report
     excerpts,selection = select_evidence(evidence.texts,entries,evidence.aux.get('documents'))
     packet = {'task': 'Audit every annotated or uncited numerical quantity outside the marked Investment Advisor thesis. '
@@ -359,6 +476,14 @@ def semantic_request(report, evidence, entries=None):
               'context': {'report': compact_report(report), 'filing_texts':excerpts,'facts':compact_facts(evidence.files)},
               'expected_output': {'number_ids':[e['id'] for e in entries], 'marks':['correct','wrong','unsupported'],
                                   'skip':'Only text between advisor-thesis markers; audit the deciding number and other advisor text.'}}
+    packet['context']['report']['visible_claims']=[{'id':e['id'],'text':e.get('visible_context',e.get('claim',''))} for e in entries]
+    packet['task'] += (' Read visible_claims as the actual visible report wording, including units adjacent to the displayed token. '
+                       'The isolated display token is not the complete claim. Check it together with its visible wording and original saved evidence; never infer a missing unit.')
+    if separate_period_labels:
+        packet['task'] += (' Dates and fiscal-year labels in the visible wording are context for the associated amount. '
+                           'Check the full period against the cited line. In “fiscal A compared to fiscal B, from X to Y,” '
+                           'X belongs to B and Y belongs to A when the sentence explicitly describes the change from B to A. '
+                           'Keep amounts grouped with their parenthetical counts or units.')
     packet['task'] += (' Filing text is supplied as source-focused excerpts with ORIGINAL L-number labels. '
                        'Use those labels for citations. Every numerical claim and saved fact is retained. '
                        'Resolve definition_text_ref through facts._shared_definition_texts; these are losslessly deduplicated taxonomy definitions. '
@@ -368,16 +493,18 @@ def semantic_request(report, evidence, entries=None):
 
 
 class Verifier:
-    def __init__(self, folder, calls):
-        self.folder, self.calls = Path(folder), calls
+    def __init__(self, folder, calls, *, offline=False):
+        self.folder, self.calls, self.offline = Path(folder), calls, offline
 
     def run(self):
         print('Verifier', flush=True)
         if (self.folder / 'verified_report.md').exists():
             raise FileExistsError('Verification must use a fresh run folder.')
         report = (self.folder / 'report.md').read_text(encoding='utf-8')
-        evidence = SavedEvidence(self.folder)
+        separate_period_labels = PERIOD_LABELS in report
+        evidence = SavedEvidence(self.folder,bind_fiscal_changes=separate_period_labels)
         entries = report_numbers(report)
+        visible_number_contexts(report,entries)
         prechecks = {entry['id']: evidence.code_check(entry) for entry in entries}
         from equity_desk import save_json
         from purdue_api import request_budget, request_parameters, settings
@@ -387,9 +514,15 @@ class Verifier:
             # Only claims from this batch enter the semantic packet, not the
             # entire annotated report. Original source locations are unchanged.
             subset = '\n'.join(e['display']+marker(e) for e in rows)
-            packet,selection = semantic_request(subset,evidence,rows)
-            budget = request_budget(request_parameters(settings().model,instructions,packet,SEMANTIC_SCHEMA))
-            if not budget['fits'] and len(rows)>1:
+            packet,selection = semantic_request(subset,evidence,rows,separate_period_labels=separate_period_labels)
+            if self.offline:
+                budget = {'fits':False,'offline_cache_only':True,'model_calls_allowed':False}
+            elif hasattr(self.calls, 'request_budget'):
+                body = self.calls.request_parameters(self.calls.model,instructions,packet,SEMANTIC_SCHEMA,role='Verifier')
+                budget = self.calls.request_budget(body)
+            else:
+                budget = request_budget(request_parameters(settings().model,instructions,packet,SEMANTIC_SCHEMA))
+            if not self.offline and not budget['fits'] and len(rows)>1:
                 middle=len(rows)//2
                 schedule(rows[:middle]); schedule(rows[middle:]); return
             batches.append((rows,packet,selection,budget))
@@ -421,8 +554,9 @@ class Verifier:
                                                        'instructions':instructions})
             batch_error=None
             cached_from=None
+            attempts=0
             try:
-                if not budget['fits']: raise ValueError('One claim and its evidence exceed context budget; not truncated.')
+                if not self.offline and not budget['fits']: raise ValueError('One claim and its evidence exceed context budget; not truncated.')
                 signature=json.dumps(packet,sort_keys=True)
                 saved=cache.get(signature)
                 if saved:
@@ -431,16 +565,54 @@ class Verifier:
                     cached_from=failed_packets[signature]
                     raise RuntimeError('Previously failed packet must be split, not repeated.')
                 else:
+                    if self.offline:raise ValueError('Offline verification requires an identical completed saved semantic packet; no model calls are allowed.')
+                    attempts+=1
                     answer=self.calls.call('Verifier',packet,SEMANTIC_SCHEMA)
                 expected=[row['id'] for row in rows]
                 returned=[check['id'] for check in answer.get('checks',[])]
                 if sorted(returned)!=sorted(expected):
                     batch_error='Semantic response omitted, duplicated or added claim IDs.'
-                # Never use another batch's IDs or duplicate responses as proof.
-                if not batch_error: result['checks'].extend(answer['checks'])
             except Exception as exc:
                 answer={'checks':[]}
                 batch_error=f'Semantic batch unavailable ({type(exc).__name__}).'
+            # Retry only a single-claim online packet, at most once. Never retry
+            # evidence/budget, authentication, authorization, or quota failures.
+            if batch_error and len(rows)==1 and not self.offline and cached_from is None:
+                diagnostic = None
+                outcomes = getattr(self.calls, 'outcomes', {}).get('Verifier', [])
+                if outcomes and outcomes[-1].get('status')=='failed':
+                    diagnostic = outcomes[-1].get('diagnostic', {})
+                stage = diagnostic.get('stage') if diagnostic else None
+                status = diagnostic.get('http_status') if diagnostic else None
+                code = (diagnostic.get('api_code') or diagnostic.get('api_type') or '').lower() if diagnostic else ''
+                api_message = str(diagnostic.get('api_message', '')).lower() if diagnostic else ''
+                restricted = (status in {401, 403} or
+                              any(token in code + ' ' + api_message for token in
+                                  ('quota', 'billing', 'invalid_api_key', 'unauthorized', 'permission_denied', 'forbidden')))
+                recoverable = batch_error.startswith('Semantic response omitted')
+                recoverable = recoverable or (
+                    stage in {'json_parse', 'schema_validation'} or
+                    (stage in {'api_request', 'response_status'} and
+                     (status in {408, 425, 429} or isinstance(status, int) and 500 <= status <= 599) and
+                     not restricted))
+                if recoverable:
+                    attempts += 1
+                    retry_error = None
+                    try:
+                        answer = self.calls.call('Verifier', packet, SEMANTIC_SCHEMA)
+                        returned = [check['id'] for check in answer.get('checks', [])]
+                        if sorted(returned) != sorted([row['id'] for row in rows]):
+                            retry_error = 'Semantic response omitted, duplicated or added claim IDs after one bounded retry.'
+                        else:
+                            batch_error = None
+                    except Exception as exc:
+                        answer = {'checks': []}
+                        retry_error = f'Semantic batch unavailable after one bounded retry ({type(exc).__name__}).'
+                    if retry_error:
+                        batch_error = retry_error
+            # Never use another batch's IDs or duplicate responses as proof.
+            if not batch_error:
+                result['checks'].extend(answer['checks'])
             split=bool(batch_error and len(rows)>1)
             if split:
                 middle=len(rows)//2
@@ -449,7 +621,8 @@ class Verifier:
                 errors.append(f'Batch {index}: '+batch_error)
             item={'batch':index,'number_ids':[row['id'] for row in rows],
                   'completed':batch_error is None,'error':batch_error,'split_into_smaller_batches':split,
-                  'cached_from':cached_from}
+                  'cached_from':cached_from,'attempts':attempts,
+                  'bounded_single_claim_retry_used':attempts>1}
             batch_results.append(item)
             save_json(self.folder/(prefix+'_output.json'),{**item,'response':answer})
         error=' '.join(errors) or None
@@ -478,6 +651,17 @@ class Verifier:
                 # An exact fact match cannot override a period/definition error.
                 status = 'wrong' if meaning['status'] == 'wrong' else 'unsupported'
                 reason += ' ' + meaning['reason']
+            semantic_meaning=meaning
+            period_unresolved=(prechecks[entry['id']][0]=='unsupported' and any(
+                text in prechecks[entry['id']][1] for text in (
+                    'Period cannot be independently established:',
+                    'Report annotation declares its period unresolved.',
+                    'Explicit claim duration cannot be independently established.',
+                    'Explicit claim period is ambiguous or cannot be established:')))
+            if period_unresolved:
+                status='unsupported'
+                reason+=' Saved evidence leaves the period unresolved; no period or correction is inferred.'
+                meaning=None # Preserve semantic finding below, but do not guess a correction.
             correction, corrected_source = None, None
             if status != 'correct':
                 # Prefer an exact tag-based correction already established by code.
@@ -539,7 +723,7 @@ class Verifier:
                                if entry.get('kind')=='ratio' else entry.get('source',{}))
             marks.append({'id':entry['id'],'number':entry['value'],'mark':status,'reason':reason,
                           'correction':correction,'source':corrected_source or original_source,
-                          'code_status':prechecks[entry['id']][0], 'semantic_status':meaning.get('status') if meaning else None})
+                          'code_status':prechecks[entry['id']][0], 'semantic_status':semantic_meaning.get('status') if semantic_meaning else None})
         verified = report
         for (start, end), replacement in sorted(changes, reverse=True):
             verified = verified[:start] + replacement + verified[end:]

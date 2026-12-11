@@ -36,10 +36,11 @@ STOP = {'the','that','this','with','from','were','was','which','have','has','the
 
 
 def all_sources(entry):
-    source=entry.get('source')
-    if isinstance(source,dict): yield source
-    for operand in entry.get('inputs',[]):
-        if isinstance(operand.get('source'),dict): yield operand['source']
+    roots=[entry.get('source')]+[operand.get('source') for operand in entry.get('inputs',[])]
+    for source in roots:
+        if isinstance(source,dict):
+            yield source
+            yield from (s for s in source.get('period_evidence',[]) if isinstance(s,dict))
 
 
 def ranges(indices):

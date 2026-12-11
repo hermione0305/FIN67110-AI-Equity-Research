@@ -1,0 +1,38 @@
+[
+  {
+    "accessionNumber": "0001104659-26-134087",
+    "filingDate": "2026-12-03",
+    "reportDate": "2026-12-03",
+    "acceptanceDateTime": "2026-12-03T12:04:21.000Z",
+    "act": "34",
+    "form": "8-K",
+    "fileNumber": "001-00303",
+    "filmNumber": "261622111",
+    "items": "2.02,9.01",
+    "core_type": "XBRL",
+    "size": 613996,
+    "isXBRL": 1,
+    "isInlineXBRL": 1,
+    "isXBRLNumeric": 0,
+    "primaryDocument": "tm2630942d1_8k.htm",
+    "primaryDocDescription": "FORM 8-K"
+  },
+  {
+    "accessionNumber": "0001104659-26-108926",
+    "filingDate": "2026-09-18",
+    "reportDate": "2026-08-15",
+    "acceptanceDateTime": "2026-09-18T20:02:58.000Z",
+    "act": "34",
+    "form": "10-Q",
+    "fileNumber": "001-00303",
+    "filmNumber": "261390798",
+    "items": "",
+    "core_type": "XBRL",
+    "size": 7508175,
+    "isXBRL": 1,
+    "isInlineXBRL": 1,
+    "isXBRLNumeric": 1,
+    "primaryDocument": "kr-20260815x10q.htm",
+    "primaryDocDescription": "10-Q"
+  }
+]

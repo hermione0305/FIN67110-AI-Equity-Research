@@ -1,0 +1,107 @@
+{
+  "user_price": 66.94,
+  "documents": {
+    "10-Q": "0001104659-26-108926",
+    "8-K": "0001104659-26-134087",
+    "earnings_release_99_1": "0001104659-26-134087",
+    "seeker_output": "skill:spinoff"
+  },
+  "definitions": {
+    "definition:subject:RevenueFromContractWithCustomerExcludingAssessedTax": {
+      "source_id": "definition:subject:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "kind": "definition",
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "quote": "Amount, excluding tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value added and excise.",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:OperatingIncomeLoss": {
+      "source_id": "definition:subject:OperatingIncomeLoss",
+      "kind": "definition",
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "quote": "The net result for the period of deducting operating expenses from operating revenues.",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:NetIncomeLoss": {
+      "source_id": "definition:subject:NetIncomeLoss",
+      "kind": "definition",
+      "tag": "us-gaap:NetIncomeLoss",
+      "quote": "The portion of profit or loss for the period, net of income taxes, which is attributable to the parent.",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:ProfitLoss": {
+      "source_id": "definition:subject:ProfitLoss",
+      "kind": "definition",
+      "tag": "us-gaap:ProfitLoss",
+      "quote": "The consolidated profit or loss for the period, net of income taxes, including the portion attributable to the noncontrolling interest.",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": false
+    },
+    "definition:subject:EarningsPerShareDiluted": {
+      "source_id": "definition:subject:EarningsPerShareDiluted",
+      "kind": "definition",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "quote": "The amount of net income (loss) for the period available to each share of common stock or common unit outstanding during the reporting period and to each share or unit that would have been outstanding assuming the issuance of common shares or units for all dilutive potential common shares or units outstanding during the reporting period.",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:StockholdersEquity": {
+      "source_id": "definition:subject:StockholdersEquity",
+      "kind": "definition",
+      "tag": "us-gaap:StockholdersEquity",
+      "quote": "Total of all stockholders' equity (deficit) items, net of receivables from officers, directors, owners, and affiliates of the entity which are attributable to the parent. The amount of the economic entity's stockholders' equity attributable to the parent excludes the amount of stockholders' equity which is allocable to that ownership interest in subsidiary equity which is not attributable to the parent (noncontrolling interest, minority interest). This excludes temporary equity and is sometimes called permanent equity.",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {
+      "source_id": "definition:subject:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+      "kind": "definition",
+      "tag": "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+      "quote": "Amount of stockholders' equity (deficit), net of receivables from officers, directors, owners, and affiliates of the entity, attributable to both the parent and noncontrolling interests. Amount excludes temporary equity. Alternate caption for the concept is permanent equity.",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": false
+    },
+    "definition:subject:LongTermDebtNoncurrent": {
+      "source_id": "definition:subject:LongTermDebtNoncurrent",
+      "kind": "definition",
+      "tag": "us-gaap:LongTermDebtNoncurrent",
+      "quote": "Amount after unamortized (discount) premium and debt issuance costs of long-term debt classified as noncurrent and excluding amounts to be repaid within one year or the normal operating cycle, if longer. Includes, but not limited to, notes payable, bonds payable, debentures, mortgage loans and commercial paper. Excludes capital lease obligations.",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:LongTermDebt": {
+      "source_id": "definition:subject:LongTermDebt",
+      "kind": "definition",
+      "tag": "us-gaap:LongTermDebt",
+      "quote": "Amount, after unamortized (discount) premium and debt issuance costs, of long-term debt. Includes, but not limited to, notes payable, bonds payable, debentures, mortgage loans and commercial paper. Excludes capital lease obligations.",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": false
+    },
+    "definition:subject:LongTermDebtCurrent": {
+      "source_id": "definition:subject:LongTermDebtCurrent",
+      "kind": "definition",
+      "tag": "us-gaap:LongTermDebtCurrent",
+      "quote": "Amount, after unamortized (discount) premium and debt issuance costs, of long-term debt, classified as current. Includes, but not limited to, notes payable, bonds payable, debentures, mortgage loans and commercial paper. Excludes capital lease obligations.",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    },
+    "definition:subject:LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths": {
+      "source_id": "definition:subject:LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",
+      "kind": "definition",
+      "tag": "us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",
+      "quote": "Amount of long-term debt payable, sinking fund requirement, and other securities issued that are redeemable by holder at fixed or determinable price and date, maturing in next fiscal year following current fiscal year. Excludes interim and annual periods when interim periods are reported from current statement of financial position date (rolling approach).",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": false
+    },
+    "definition:subject:NetCashProvidedByUsedInOperatingActivities": {
+      "source_id": "definition:subject:NetCashProvidedByUsedInOperatingActivities",
+      "kind": "definition",
+      "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "quote": "Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities.",
+      "filing": "SEC companyfacts taxonomy metadata",
+      "selected": true
+    }
+  }
+}

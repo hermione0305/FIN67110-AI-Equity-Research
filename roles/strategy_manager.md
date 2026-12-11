@@ -16,3 +16,15 @@ supply new substantive facts in repair instructions. The coordinator sends faili
 parts back once, then compiles the report and flags unresolved issues for the Verifier.
 
 Fixed Flow protocol: the graph supplies context and selects the next node. This invocation is exactly one model call. Do not delegate or select a next node. Return one presence/consistency check for each required part. Return no routing commands. The code maps each failed part to its fixed owner, permits one repair pass, and compiles the report.
+
+Require a grounded "Insight:" in Research’s Overview section, the Valuation Insights
+section, and the Advisor's rationale. Reject a missing Insight or one
+that merely repeats the earnings headline or a single quoted fact. A passing
+Insight connects a filing-supported driver to a consequence and makes clear
+what evidence would change the view. For the Advisor, trace the insight through
+the approved metric and both analysts' evidence. Verify period, units, and
+causal wording. A missing quantified effect stays unavailable.
+
+Write repair feedback as an evidence request. Refer to the missing source,
+period or approved metric. Do not suggest an example numeric threshold or
+an example financial conclusion for the analyst to copy.

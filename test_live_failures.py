@@ -7,12 +7,13 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 
 import httpx
 from openai import OpenAI, RateLimitError
 
-from research_roles import RESEARCH, PARTS, analyst_schema
-from team_runtime import SingleCalls
+from research_roles import RESEARCH, FINANCIAL, PARTS, SourceBundle, analyst_schema
+from team_runtime import SingleCalls, Coordinator, prepare_bundle
 from purdue_api import BASE_URL
 import test_desk_flow as fixtures
 from test_desk_flow import Provider
@@ -98,6 +99,40 @@ class FailureFlowTests(unittest.TestCase):
     setUp = fixtures.FlowTests.setUp
     tearDown = fixtures.FlowTests.tearDown
     run_flow = fixtures.FlowTests.run_flow
+    def test_source_failure_keeps_calculator_contract_without_inventing_facts(self):
+        desk=fixtures.ToolDesk(self.folder); errors=[]
+        with patch.object(desk,'facts',side_effect=ValueError('No supported annual revenue.')):
+            bundle=prepare_bundle(desk,errors)
+        self.assertIsInstance(bundle,SourceBundle)
+        self.assertEqual(errors,['Source preparation: ValueError: No supported annual revenue.'])
+        self.assertEqual(bundle.sources,{})
+        self.assertEqual(bundle.entities,{})
+        self.assertEqual(bundle.required_metrics,[])
+        self.assertTrue(callable(bundle.calculator))
+        with self.assertRaisesRegex(ValueError,'Unsupported calculator request'):
+            bundle.calculator({'ratio':'net_margin_pct','entity':'subject','period':'current'})
+        calls=SimpleNamespace(call=Mock(return_value={
+            'parts':[{'title':PARTS[2],'claims':[]}],'metric_ids':[]}))
+        coordinator=Coordinator(desk,bundle,calls,errors)
+        coordinator.visit(FINANCIAL)
+        coordinator.visit(FINANCIAL,titles=[PARTS[2]],feedback={PARTS[2]:['Evidence missing.']})
+        self.assertEqual(calls.call.call_count,2)
+        self.assertTrue(callable(calls.call.call_args.kwargs['calculator']))
+        self.assertEqual(len(errors),1)
+        self.assertEqual(bundle.sources,{})
+
+    def test_source_failure_still_reaches_mandatory_verifier_and_fails(self):
+        with patch.object(fixtures.ToolDesk,'facts',side_effect=ValueError('Annual facts missing.')):
+            with contextlib.redirect_stderr(io.StringIO()):
+                flow,_,_=self.run_flow()
+        self.assertEqual(flow.state.node_order,['Steps',RESEARCH,'Financial Analyst',
+                         'Investment Advisor','Strategy Manager','Verifier'])
+        summary=json.loads((self.folder/'run_status.json').read_text())
+        self.assertEqual(summary['status'],'failed')
+        self.assertTrue(any('Source preparation: ValueError: Annual facts missing.'==e for e in summary['errors']))
+        self.assertFalse(any('has no attribute' in e and 'calculator' in e for e in summary['errors']))
+        self.assertTrue((self.folder/'verified_report.md').exists())
+        self.assertTrue(all(n<=2 for role,n in flow.state.call_counts.items() if role!='Verifier'))
     # Use the same real Flow fixture, adding cases for the previously silent failures.
     def test_failed_repair_retains_successful_analyst_content(self):
         class RepairFailure(Provider):

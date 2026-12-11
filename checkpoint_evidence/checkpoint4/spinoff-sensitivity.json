@@ -1,0 +1,32 @@
+{
+  "as_of": "2026-11-12",
+  "start": "2026-08-14",
+  "registry_sha256": "c6afe296d9e8890c502927c8926a9ed2a5d233f986f73c96dc18811b8ddb1617",
+  "registry_candidates": 3537,
+  "before_weights": {
+    "market_cap": 50,
+    "insider_ownership": 30,
+    "equity_incentives": 20
+  },
+  "after_weights": {
+    "market_cap": 0,
+    "insider_ownership": 30,
+    "equity_incentives": 20
+  },
+  "baseline_ranked": 0,
+  "zero_cap_ranked": 0,
+  "score_checks": {
+    "passed": true,
+    "scored_candidates_checked": 2,
+    "retained_factor_points_checked": 4,
+    "retained_nonzero_points_checked": 0,
+    "failures": [],
+    "interpretation": "Invariance checked on actual available scores; missing values are not evidence of a nonzero-factor comparison."
+  },
+  "baseline_cohort_gaps": {
+    "Missing factor input: market_cap": 2,
+    "Missing factor input: insider_ownership": 2,
+    "Missing factor input: equity_incentives": 2
+  },
+  "rows": []
+}

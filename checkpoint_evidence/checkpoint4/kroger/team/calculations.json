@@ -1,0 +1,26 @@
+{
+  "revenue_growth_pct": {
+    "value": null,
+    "arithmetic": "unavailable: required fact is missing"
+  },
+  "operating_margin_pct": {
+    "value": null,
+    "arithmetic": "unavailable: required fact is missing"
+  },
+  "return_on_average_equity_pct": {
+    "value": null,
+    "arithmetic": "unavailable: comparable prior-year equity is not beginning-of-quarter equity; no annualization"
+  },
+  "debt_to_equity": {
+    "value": null,
+    "arithmetic": "unavailable: required fact is missing"
+  },
+  "free_cash_flow_USD": {
+    "value": null,
+    "arithmetic": "unavailable: required fact is missing"
+  },
+  "price_to_earnings": {
+    "value": null,
+    "arithmetic": "unavailable: quarterly EPS is not annual or trailing-twelve-month EPS; no annualization"
+  }
+}

@@ -25,7 +25,8 @@ class PurdueTests(unittest.TestCase):
         self.assertEqual(MODELS_ENDPOINT,BASE_URL+'/models')
 
     def test_paid_provider_client_is_rejected_before_any_request(self):
-        with OpenAI(api_key='fixture') as client:
+        with OpenAI(api_key='fixture', base_url='https://api.openai.com/v1',
+                    http_client=httpx.Client(trust_env=False)) as client:
             with self.assertRaises(ValueError): check_client_origin(client)
             with tempfile.TemporaryDirectory() as folder,self.assertRaises(ValueError):
                 SingleCalls('fixture',Path(folder),client=client)

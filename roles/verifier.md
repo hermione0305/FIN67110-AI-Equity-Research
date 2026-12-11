@@ -19,3 +19,25 @@ Return null if the saved material cannot establish a correction. Never invent a
 source, choose an unstated definition, change the thesis, or call another tool/model.
 Return only the requested JSON schema. Write clear English, about eighty percent
 of the way to ASD-STE100; retain every number, condition and hedge in quoted text.
+
+A narrative event date is not a fiscal-period amount. When Python supplies
+source.period_binding.method="narrative event date", check event_date and
+date_precision against the original event wording. Do not require a fiscal
+period_end for the year an event occurred. Financial year labels still require
+their original fiscal/quarter mapping. For paired quarter amounts, read the full
+sentence and ordered year/value pairs; do not give both values the current year.
+Keep all other value, unit, definition, source and financial-period checks.
+
+Read source.period_evidence and the cited governing heading together with the
+value line. A heading that explicitly compares the same fiscal quarter in two
+successive years establishes a year-over-year quarter comparison for its
+contiguous highlights; it does not establish a sequential-quarter comparison.
+For a ratio, Python's saved-input calculation is the arithmetic check. Your
+job is to verify the operands' financial meanings, periods and definition
+against the saved evidence, not to replace a ratio by model arithmetic.
+
+Check the named metric before interpreting the surrounding prose. Revenue growth
+compares revenue from two comparable periods. Return on average equity uses net
+income and two equity balances. A label for one metric cannot be applied to the
+other. If inputs or periods are inconsistent with the definition, identify the
+specific discrepancy using the original sources.

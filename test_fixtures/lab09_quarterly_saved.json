@@ -1,0 +1,654 @@
+{
+  "provenance": {
+    "source_run": "runs/practice/MSFT_2026-11-22_15-50-55_444557-0500_592c9f454c/team",
+    "sha256": {
+      "10-Q.txt": "6e79cf5d8d863272506ba16e4f94619083b004feb758594983b1bf16607d3547",
+      "facts.json": "f8d97fda678afe9f2eb1173e1cf499374947a48cf15f0ea86751f2ad5a2bced1",
+      "role_sources.json": "195a142ae5d25ced86c4b9a9a10367b101b2a59c406df1b67d22b01fa953f803",
+      "financial_analyst.json": "003c0b1c090af03993c14fd668919212b72a9c60c17033280b04669f6efe3473"
+    }
+  },
+  "source_lines": {
+    "9": "| For the Quarterly Period Ended September 30, 2026",
+    "96": "| | | | | | | |",
+    "107": "Total revenue | | | 92,279 | | | | 77,673 |",
+    "424": "Diluted (A/C) | | $ | 4.92 | | | $ | 3.72 |",
+    "1245": "Highlights from the first quarter of fiscal year 2027 compared with the first quarter of fiscal year 2026 included:",
+    "1246": "\u2022",
+    "1247": "Commercial remaining performance obligation increased 73% to $677 billion.",
+    "1248": "\u2022",
+    "1249": "Microsoft Cloud revenue increased 30% to $63.9 billion.",
+    "1250": "\u2022",
+    "1251": "Azure revenue increased 48%.",
+    "1252": "\u2022",
+    "1253": "Microsoft 365 commercial cloud revenue increased 17%.",
+    "1254": "\u2022",
+    "1255": "Microsoft 365 consumer cloud revenue increased 17%.",
+    "1256": "\u2022",
+    "1257": "Industry solutions cloud revenue increased 10%.",
+    "1258": "\u2022",
+    "1259": "Search and advertising revenue excluding traffic acquisition costs increased 12%.",
+    "1260": "\u2022",
+    "1261": "XBOX content and services revenue decreased 2%.",
+    "1262": "\u2022",
+    "1263": "Windows OEM and devices revenue decreased 22%.",
+    "1264": "28",
+    "1265": "PART I",
+    "1266": "Item 2",
+    "1267": "Industry Trends and Opportunities",
+    "1268": "Our industry is dynamic and highly competitive, with frequent changes in both technologies and business models. Each industry shift is an opportunity to conceive new products, new technologies, or new ideas that can further transform the industry and our business. At Microsoft, we push the boundaries of what is possible through a broad range of research and development activities that seek to identify and address the changing demands of customers and users, industry trends, and competitive forces.",
+    "1269": "We have a long-term strategic partnership with OpenAI which was originally established in 2019. We continue to build on our shared vision to advance AI responsibly and make its benefits broadly accessible. Microsoft is a major investor in OpenAI and will continue to receive revenue-sharing payments. We hold rights to OpenAI\u2019s intellectual property, including models and infrastructure, for integration into our products.",
+    "100": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "152": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "246": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "311": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "409": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "433": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "455": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "469": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "728": "Three Months Ended September 30, | | | 2026 | | | | 2025 |",
+    "752": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "909": "Three Months Ended September 30, 2026 |",
+    "926": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "946": "Three Months Ended September 30, | | | 2026 | | | | 2025 |",
+    "1070": "Three Months Ended September 30, | | | 2026 | | | | 2025 |",
+    "1154": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "1190": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "1205": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "1338": "Three Months Ended September 30, 2026 Compared with Three Months Ended September 30, 2025",
+    "1387": "Three Months Ended September 30, 2026 Compared with Three Months Ended September 30, 2025",
+    "1437": "Three Months Ended September 30, 2026 Compared with Three Months Ended September 30, 2025",
+    "1453": "Three Months Ended September 30, 2026 Compared with Three Months Ended September 30, 2025",
+    "1466": "Three Months Ended September 30, 2026 Compared with Three Months Ended September 30, 2025",
+    "1474": "Three Months Ended September 30, | | 2026 | | | 2025 |",
+    "1488": "Three Months Ended September 30, 2026 Compared with Three Months Ended September 30, 2025",
+    "1284": "In September 2026, we announced changes in our segment reporting structure. These changes align our segments with how we currently manage our business, creating the Agents and Infra segment that brings together our applications and agents, our multi-model system, and Azure infrastructure, and the Devices and Consumer segment that comprises our key consumer offerings. Beginning in fiscal year 2027, the information that our chief operating decision maker is regularly provided and reviews for purposes of allocating resources and assessing performance reflects these segment changes. Prior period segment information has been recast to conform to the way we internally manage and monitor our business during fiscal year 2027.",
+    "1339": "Revenue increased $14.6 billion or 19% driven by growth in Agents and Infra. Agents and Infra revenue increased driven by Azure. Devices and Consumer revenue decreased driven by Windows OEM and devices, offset in part by growth in Search and advertising.",
+    "1438": "Research and development expenses increased $901 million or 11% driven by continued investments in compute capacity and talent.",
+    "1567": "For the three months ended September 30, 2026 and 2025, we repurchased 6 million shares and 8 million shares of our common stock for $2.9 billion and $4.0 billion, respectively, through our share repurchase program. All repurchases were made using cash resources. As of September 30, 2026, $37.7 billion remained of our $60 billion share repurchase program. Refer to Note 14 \u2013 Stockholders\u2019 Equity of the Notes to Financial Statements (Part I, Item 1 of this Form 10-Q).",
+    "1569": "For the three months ended September 30, 2026 and 2025, our Board of Directors declared dividends totaling $7.3 billion and $6.8 billion, respectively. We intend to continue returning capital to shareholders in the form of dividends, subject to declaration by our Board of Directors. Refer to Note 14 \u2013 Stockholders\u2019 Equity of the Notes to Financial Statements (Part I, Item 1 of this Form 10-Q)."
+  },
+  "facts": {
+    "mode": "quarterly",
+    "cik": "0000789019",
+    "entity_name": "MICROSOFT CORP",
+    "fiscal_year": null,
+    "selected_filing": {
+      "accessionNumber": "0001193125-26-436133",
+      "filingDate": "2026-10-28",
+      "reportDate": "2026-09-30",
+      "acceptanceDateTime": "2026-10-28T20:07:39.000Z",
+      "act": "34",
+      "form": "10-Q",
+      "fileNumber": "001-37845",
+      "filmNumber": "261495800",
+      "items": "",
+      "core_type": "XBRL",
+      "size": 24310972,
+      "isXBRL": 1,
+      "isInlineXBRL": 1,
+      "isXBRLNumeric": 1,
+      "primaryDocument": "msft-20260930.htm",
+      "primaryDocDescription": "10-Q",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+      "primary_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "accepted": "2026-10-28 16:07:39",
+      "release_url": null
+    },
+    "current_period": {
+      "start": "2026-07-01",
+      "end": "2026-09-30",
+      "cik": "0000789019"
+    },
+    "prior_period": {
+      "start": "2025-07-01",
+      "end": "2025-09-30",
+      "cik": "0000789019"
+    },
+    "ytd_current_period": null,
+    "ytd_prior_period": null,
+    "period_keys": [
+      "current",
+      "prior",
+      "ytd_current",
+      "ytd_prior"
+    ],
+    "concepts": {
+      "revenue": {
+        "selected_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "latest_available_end": null,
+        "current": {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 92279000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2026Q3",
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "prior": {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 77673000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2025Q3",
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "ytd_current": null,
+        "ytd_prior": null
+      },
+      "operating_income": {
+        "selected_tag": "us-gaap:OperatingIncomeLoss",
+        "latest_available_end": null,
+        "current": {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 45915000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2026Q3",
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "prior": {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 37961000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2025Q3",
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "ytd_current": null,
+        "ytd_prior": null
+      },
+      "net_income": {
+        "selected_tag": "us-gaap:NetIncomeLoss",
+        "latest_available_end": null,
+        "current": {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 36629000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2026Q3",
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "prior": {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 27747000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2025Q3",
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "ytd_current": null,
+        "ytd_prior": null
+      },
+      "diluted_eps": {
+        "selected_tag": "us-gaap:EarningsPerShareDiluted",
+        "latest_available_end": null,
+        "current": {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 4.92,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2026Q3",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "prior": {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 3.72,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2025Q3",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "ytd_current": null,
+        "ytd_prior": null
+      },
+      "equity": {
+        "selected_tag": "us-gaap:StockholdersEquity",
+        "latest_available_end": null,
+        "current": {
+          "end": "2026-09-30",
+          "val": 470509000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2026Q3I",
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "prior": {
+          "end": "2025-09-30",
+          "val": 363076000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2025Q3I",
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "ytd_current": null,
+        "ytd_prior": null
+      },
+      "long_term_debt": {
+        "selected_tag": "us-gaap:LongTermDebtNoncurrent",
+        "latest_available_end": null,
+        "current": {
+          "end": "2026-09-30",
+          "val": 31090000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2026Q3I",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "prior": null,
+        "ytd_current": null,
+        "ytd_prior": null
+      },
+      "current_debt": {
+        "selected_tag": "us-gaap:LongTermDebtCurrent",
+        "latest_available_end": null,
+        "current": {
+          "end": "2026-09-30",
+          "val": 4391000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2026Q3I",
+          "tag": "us-gaap:LongTermDebtCurrent",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "prior": null,
+        "ytd_current": null,
+        "ytd_prior": null
+      },
+      "operating_cash_flow": {
+        "selected_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "latest_available_end": null,
+        "current": {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 58000000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2026Q3",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "prior": {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 45057000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2025Q3",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "ytd_current": null,
+        "ytd_prior": null
+      },
+      "capex": {
+        "selected_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "latest_available_end": null,
+        "current": {
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "val": 39367000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2026Q3",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "prior": {
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "val": 19394000000,
+          "accn": "0001193125-26-436133",
+          "fy": 2027,
+          "fp": "Q1",
+          "form": "10-Q",
+          "filed": "2026-10-28",
+          "frame": "CY2025Q3",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html",
+          "period_kind": "quarter"
+        },
+        "ytd_current": null,
+        "ytd_prior": null
+      }
+    },
+    "warnings": [],
+    "selection_policy": "Selected 10-Q accession only; exact non-dimensional filing context start/end and units. Quarter and YTD are separate; ambiguous/missing facts unavailable. No annualization or custom-tag inference."
+  },
+  "sources": {
+    "fact:subject:revenue:current": {
+      "source_id": "fact:subject:revenue:current",
+      "kind": "fact",
+      "quote": "quarter current: revenue = 92,279,000,000 USD; us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; start=2026-07-01; end=2026-09-30; filing=0001193125-26-436133",
+      "value": 92279000000,
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "filing": "0001193125-26-436133",
+      "unit": "USD",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html"
+    },
+    "fact:subject:revenue:prior": {
+      "source_id": "fact:subject:revenue:prior",
+      "kind": "fact",
+      "quote": "quarter prior: revenue = 77,673,000,000 USD; us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; start=2025-07-01; end=2025-09-30; filing=0001193125-26-436133",
+      "value": 77673000000,
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_start": "2025-07-01",
+      "period_end": "2025-09-30",
+      "filing": "0001193125-26-436133",
+      "unit": "USD",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html"
+    },
+    "fact:subject:diluted_eps:current": {
+      "source_id": "fact:subject:diluted_eps:current",
+      "kind": "fact",
+      "quote": "quarter current: diluted_eps = 4.92 USD/shares; us-gaap:EarningsPerShareDiluted; start=2026-07-01; end=2026-09-30; filing=0001193125-26-436133",
+      "value": 4.92,
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "filing": "0001193125-26-436133",
+      "unit": "USD/shares",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html"
+    },
+    "input:price": {
+      "source_id": "input:price",
+      "kind": "price",
+      "value": null,
+      "quote": "User price; quarterly EPS is not an annual or trailing P/E denominator.",
+      "filing": "user input, not an SEC filing",
+      "period_end": "2026-11-22T15:50:55.444557-05:00"
+    },
+    "ratio:subject:price_to_earnings": {
+      "source_id": "ratio:subject:price_to_earnings",
+      "kind": "ratio",
+      "value": null,
+      "quote": "price_to_earnings: unavailable: quarterly EPS is not annual or trailing-twelve-month EPS; no annualization",
+      "arithmetic": "unavailable: quarterly EPS is not annual or trailing-twelve-month EPS; no annualization",
+      "period_end": "2026-09-30",
+      "inputs": [
+        {
+          "source_id": "fact:subject:diluted_eps:current",
+          "kind": "fact",
+          "quote": "quarter current: diluted_eps = 4.92 USD/shares; us-gaap:EarningsPerShareDiluted; start=2026-07-01; end=2026-09-30; filing=0001193125-26-436133",
+          "value": 4.92,
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "filing": "0001193125-26-436133",
+          "unit": "USD/shares",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html"
+        },
+        {
+          "source_id": "input:price",
+          "kind": "price",
+          "value": null,
+          "quote": "User price; quarterly EPS is not an annual or trailing P/E denominator.",
+          "filing": "user input, not an SEC filing",
+          "period_end": "2026-11-22T15:50:55.444557-05:00"
+        }
+      ]
+    },
+    "quarter:subject:revenue:current": {
+      "source_id": "quarter:subject:revenue:current",
+      "kind": "fact",
+      "quote": "quarter current: revenue = 92,279,000,000 USD; us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; start=2026-07-01; end=2026-09-30; filing=0001193125-26-436133",
+      "value": 92279000000,
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "filing": "0001193125-26-436133",
+      "unit": "USD",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html"
+    },
+    "quarter:subject:revenue:prior": {
+      "source_id": "quarter:subject:revenue:prior",
+      "kind": "fact",
+      "quote": "quarter prior: revenue = 77,673,000,000 USD; us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; start=2025-07-01; end=2025-09-30; filing=0001193125-26-436133",
+      "value": 77673000000,
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_start": "2025-07-01",
+      "period_end": "2025-09-30",
+      "filing": "0001193125-26-436133",
+      "unit": "USD",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html"
+    },
+    "quarter:subject:diluted_eps:current": {
+      "source_id": "quarter:subject:diluted_eps:current",
+      "kind": "fact",
+      "quote": "quarter current: diluted_eps = 4.92 USD/shares; us-gaap:EarningsPerShareDiluted; start=2026-07-01; end=2026-09-30; filing=0001193125-26-436133",
+      "value": 4.92,
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "filing": "0001193125-26-436133",
+      "unit": "USD/shares",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html"
+    },
+    "ratio:subject:quarter_revenue_growth_pct": {
+      "source_id": "ratio:subject:quarter_revenue_growth_pct",
+      "kind": "ratio",
+      "value": 18.804475171552525,
+      "quote": "quarter_revenue_growth_pct: (92,279,000,000 / 77,673,000,000 - 1) * 100 = 18.804475",
+      "arithmetic": "(92,279,000,000 / 77,673,000,000 - 1) * 100 = 18.804475",
+      "period_end": "2026-09-30",
+      "inputs": [
+        {
+          "source_id": "quarter:subject:revenue:current",
+          "kind": "fact",
+          "quote": "quarter current: revenue = 92,279,000,000 USD; us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; start=2026-07-01; end=2026-09-30; filing=0001193125-26-436133",
+          "value": 92279000000,
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "filing": "0001193125-26-436133",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html"
+        },
+        {
+          "source_id": "quarter:subject:revenue:prior",
+          "kind": "fact",
+          "quote": "quarter prior: revenue = 77,673,000,000 USD; us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; start=2025-07-01; end=2025-09-30; filing=0001193125-26-436133",
+          "value": 77673000000,
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "filing": "0001193125-26-436133",
+          "unit": "USD",
+          "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.html"
+        }
+      ]
+    }
+  },
+  "analyst_output": {
+    "parts": [
+      {
+        "title": "Valuation Insights",
+        "claims": [
+          {
+            "text": "Revenue grew versus the comparable prior\u2011quarter period and GAAP diluted earnings per share were reported.",
+            "evidence": [
+              {
+                "source_id": "fact:subject:revenue:current",
+                "quote": "quarter current: revenue = 92,279,000,000 USD; us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; start=2026-07-01; end=2026-09-30; filing=0001193125-26-436133"
+              },
+              {
+                "source_id": "fact:subject:revenue:prior",
+                "quote": "quarter prior: revenue = 77,673,000,000 USD; us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; start=2025-07-01; end=2025-09-30; filing=0001193125-26-436133"
+              },
+              {
+                "source_id": "fact:subject:diluted_eps:current",
+                "quote": "quarter current: diluted_eps = 4.92 USD/shares; us-gaap:EarningsPerShareDiluted; start=2026-07-01; end=2026-09-30; filing=0001193125-26-436133"
+              },
+              {
+                "source_id": "ratio:subject:quarter_revenue_growth_pct",
+                "quote": "quarter_revenue_growth_pct: (92,279,000,000 / 77,673,000,000 - 1) * 100 = 18.804475"
+              }
+            ],
+            "calculation_ids": [
+              "ratio:subject:quarter_revenue_growth_pct"
+            ]
+          },
+          {
+            "text": "A price\u2011to\u2011earnings multiple cannot be derived because the quarterly EPS figure is not an annual or trailing\u2011twelve\u2011month measure.",
+            "evidence": [
+              {
+                "source_id": "ratio:subject:price_to_earnings",
+                "quote": "price_to_earnings: unavailable: quarterly EPS is not annual or trailing\u2011twelve\u2011month EPS; no annualization"
+              }
+            ],
+            "calculation_ids": [
+              "ratio:subject:price_to_earnings"
+            ]
+          }
+        ]
+      }
+    ],
+    "metric_ids": [
+      "fact:subject:revenue:current",
+      "fact:subject:revenue:prior",
+      "fact:subject:revenue:ytd_current",
+      "fact:subject:revenue:ytd_prior",
+      "fact:subject:operating_income:current",
+      "fact:subject:operating_income:prior",
+      "fact:subject:operating_income:ytd_current",
+      "fact:subject:operating_income:ytd_prior",
+      "fact:subject:net_income:current",
+      "fact:subject:net_income:prior",
+      "fact:subject:net_income:ytd_current",
+      "fact:subject:net_income:ytd_prior",
+      "fact:subject:diluted_eps:current",
+      "fact:subject:diluted_eps:prior",
+      "fact:subject:diluted_eps:ytd_current",
+      "fact:subject:diluted_eps:ytd_prior",
+      "fact:subject:equity:current",
+      "fact:subject:equity:prior",
+      "fact:subject:equity:ytd_current",
+      "fact:subject:equity:ytd_prior",
+      "fact:subject:long_term_debt:current",
+      "fact:subject:long_term_debt:prior",
+      "fact:subject:long_term_debt:ytd_current",
+      "fact:subject:long_term_debt:ytd_prior",
+      "fact:subject:current_debt:current",
+      "fact:subject:current_debt:prior",
+      "fact:subject:current_debt:ytd_current",
+      "fact:subject:current_debt:ytd_prior",
+      "fact:subject:operating_cash_flow:current",
+      "fact:subject:operating_cash_flow:prior",
+      "fact:subject:operating_cash_flow:ytd_current",
+      "fact:subject:operating_cash_flow:ytd_prior",
+      "fact:subject:capex:current",
+      "fact:subject:capex:prior",
+      "fact:subject:capex:ytd_current",
+      "fact:subject:capex:ytd_prior",
+      "ratio:subject:revenue_growth_pct",
+      "ratio:subject:operating_margin_pct",
+      "ratio:subject:return_on_average_equity_pct",
+      "ratio:subject:debt_to_equity",
+      "ratio:subject:free_cash_flow_USD",
+      "ratio:subject:price_to_earnings",
+      "quarter:subject:revenue:current",
+      "quarter:subject:revenue:prior",
+      "quarter:subject:diluted_eps:current",
+      "ratio:subject:quarter_revenue_growth_pct",
+      "required_metric_ids",
+      "required_quarter_metric_ids"
+    ]
+  }
+}

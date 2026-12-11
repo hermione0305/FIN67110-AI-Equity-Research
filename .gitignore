@@ -20,3 +20,6 @@ __pycache__/
 .DS_Store
 .ipynb_checkpoints/
 research_data/
+spinoff_runs/
+runs/
+sec_inputs/

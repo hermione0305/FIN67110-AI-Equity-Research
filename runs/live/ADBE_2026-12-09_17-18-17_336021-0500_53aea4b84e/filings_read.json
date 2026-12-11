@@ -1,0 +1,28 @@
+{
+  "0000796343-26-000156": {
+    "accession": "0000796343-26-000156",
+    "form": "10-Q",
+    "cik": "796343",
+    "parts": [
+      "team",
+      "saved XBRL facts"
+    ],
+    "documents": [
+      "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html",
+      "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+    ]
+  },
+  "0000796343-26-000177": {
+    "accession": "0000796343-26-000177",
+    "form": "8-K",
+    "cik": "796343",
+    "parts": [
+      "team"
+    ],
+    "documents": [
+      "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbe-20261209.htm",
+      "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/0000796343-26-000177-index.html",
+      "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm"
+    ]
+  }
+}

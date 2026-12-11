@@ -1,0 +1,4 @@
+# Optional standalone closing-price reader; leave the agent-team environment unchanged.
+requests>=2.31,<3
+beautifulsoup4>=4.12,<5
+pandas-market-calendars>=5,<6

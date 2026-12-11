@@ -1,0 +1,26 @@
+{
+  "revenue_growth_pct": {
+    "value": 12.892451569806273,
+    "arithmetic": "(6,760,000,000 / 5,988,000,000 - 1) * 100 = 12.892452"
+  },
+  "operating_margin_pct": {
+    "value": 34.82248520710059,
+    "arithmetic": "2,354,000,000 / 6,760,000,000 * 100 = 34.822485"
+  },
+  "return_on_average_equity_pct": {
+    "value": null,
+    "arithmetic": "unavailable: comparable prior-year equity is not beginning-of-quarter equity; no annualization"
+  },
+  "debt_to_equity": {
+    "value": 0.4051343080584835,
+    "arithmetic": "4,766,000,000 / 11,764,000,000 (current maturities already included) = 0.405134"
+  },
+  "free_cash_flow_USD": {
+    "value": null,
+    "arithmetic": "unavailable: required fact is missing"
+  },
+  "price_to_earnings": {
+    "value": null,
+    "arithmetic": "unavailable: quarterly EPS is not annual or trailing-twelve-month EPS; no annualization"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00001",
+        "status": "correct",
+        "reason": "Source line earnings_release_99_1:L181 shows $34,874 USD millions for period 2026-11-07, matching claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00002",
+        "status": "correct",
+        "reason": "Source line earnings_release_99_1:L181 shows $33,859 USD millions for period 2025-11-08, matching claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00003",
+        "status": "correct",
+        "reason": "Source line earnings_release_99_1:L217 shows $1.11 USD/share for period 2026-11-07, matching claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00004",
+        "status": "correct",
+        "reason": "Ratio uses inputs N00001 (34,874) and N00002 (33,859) exactly as defined, giving 2.997726 % which matches claim; definition supplied in annotation.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00005",
+        "status": "correct",
+        "reason": "Fact ytd_current revenue = 80,742,000,000 USD from tag us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (2026‑02‑01 to 2026‑08‑15) matches claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00006",
+        "status": "correct",
+        "reason": "Fact ytd_prior revenue = 79,058,000,000 USD from same tag for 2025‑02‑02 to 2025‑08‑16 matches claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00007",
+        "status": "correct",
+        "reason": "Fact ytd_current operating income = 2,378,000,000 USD matches claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00008",
+        "status": "correct",
+        "reason": "Fact ytd_prior operating income = 2,185,000,000 USD matches claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00009",
+        "status": "correct",
+        "reason": "Duplicate of N00005; same fact and source confirmed.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00010",
+        "status": "correct",
+        "reason": "Duplicate of N00006; same fact and source confirmed.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00011",
+        "status": "correct",
+        "reason": "Duplicate of N00007; same fact and source confirmed.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00012",
+        "status": "correct",
+        "reason": "Duplicate of N00008; same fact and source confirmed.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-914ae40882038e7e"
+}

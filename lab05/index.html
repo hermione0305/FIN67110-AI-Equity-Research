@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equity Research Desk</title>
+<style>
+:root{color-scheme:light;--ink:#17262a;--muted:#54666d;--green:#095b46;--dark:#102e2c;--line:#dce6e3;--paper:#fff;--wash:#edf3f1;--mono:"SFMono-Regular",Consolas,monospace;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f1f5f4}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}a{color:var(--green)}button,a,input,select,summary{outline-offset:4px}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}[hidden]{display:none!important}
+.top{background:var(--dark);color:#f4fbf8}.top-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1440px;margin:auto;padding:17px 35px}.brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#b6edce;color:#153e32;font:700 15px var(--mono)}.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+button,.button{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid transparent;border-radius:8px;font-weight:650;text-decoration:none;white-space:nowrap}.primary{color:white;background:var(--green)}.secondary{color:var(--green);border-color:#c9ddd5;background:white}.top .secondary{color:#eaf9ef;background:#193f3b;border-color:#376057}.top .primary{color:#153e32;background:#b6edce}
+.shell{max-width:1440px;margin:auto;padding:30px 35px 48px}.runner{display:grid;grid-template-columns:1.15fr 1.15fr 1fr auto;align-items:end;gap:13px;padding:17px 19px;background:white;border:1px solid var(--line);border-radius:13px}.runner label,.field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650}input,select{color:var(--ink);background:#fbfdfc;border:1px solid #cddbd7;border-radius:7px;padding:9px 10px;width:100%;min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,320px);gap:20px;margin-top:20px;align-items:start}.left{display:grid;gap:18px;min-width:0}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.card-inner{padding:22px}.hero{background:linear-gradient(115deg,#123e37,#1a5143 80%,#205c48);color:white;border:0;padding:28px 26px 23px}.hero h1{font-size:clamp(32px,4vw,55px);letter-spacing:-.05em;line-height:1.04;margin:13px 0 8px}.hero p{color:#d3ece0;margin:0;max-width:61ch}.badge{display:inline-flex;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:680;background:#e6f5ed;color:#14583f}.hero .badge{background:#d0f2de;color:#15462f}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:24px -26px -23px;background:#4a7669}.stat{padding:15px 17px;background:#18483e}.stat span{display:block;color:#c8e4da;font-size:12px}.stat strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(15px,2vw,23px);margin-top:5px;overflow-wrap:anywhere}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.panel-title h2{margin:0;font-size:20px;letter-spacing:-.025em}.muted{color:var(--muted)}.small{font-size:13px}.progress{padding:12px 15px;border-radius:8px;background:var(--wash);margin:0;overflow-wrap:anywhere}.activity summary{cursor:pointer;font-weight:650}.activity pre{margin-bottom:0;max-height:225px;overflow:auto;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.threshold .field{margin-top:15px}.result{margin-top:18px;padding:16px;background:#e7f4ed;border-radius:9px}.result span{display:block;font-size:12px;color:#315749}.result strong{display:block;color:#134837;font-size:33px;letter-spacing:-.045em;line-height:1.16;font-variant-numeric:tabular-nums}.result p{margin:7px 0 0}.blockers{margin:9px 0 0;padding-left:19px;color:#495b61}.blockers li+li{margin-top:5px}.threshold hr{margin:18px 0;border:0;border-top:1px solid var(--line)}
+.runner{grid-template-columns:1fr 1fr 1fr 1.2fr auto}.valuation-tabs{display:grid;grid-template-columns:auto 1fr;gap:4px;padding:4px;background:var(--wash);border-radius:8px}.valuation-tabs button{padding:7px 8px;font-size:12px;color:var(--green);white-space:normal}.valuation-tabs [aria-selected="true"]{background:white;border-color:#c9ddd5}.valuation-tabs [aria-selected="false"]{background:transparent}.valuation-evidence{margin-top:10px}.valuation-evidence summary{cursor:pointer}.valuation-evidence ul{padding-left:18px}.valuation-evidence li+li{margin-top:6px}.restore-valuation{margin-top:10px}
+#report{font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.decision-alignment{margin:8px 0 0;padding:11px 12px;border-left:3px solid #a66a00;background:#fff8e8;border-radius:4px;color:#513c13}
+#report h1,#report h2,#report h3,#report h4,#report h5,#report h6{line-height:1.25;margin:1.5em 0 .6em}
+#report h1{font-size:clamp(26px,3vw,34px)}
+#report h2{font-size:23px;border-top:1px solid #dce6e3;padding-top:18px}
+#report h3{font-size:19px}
+#report h4,#report h5,#report h6{font-size:16px}
+#report p,#report ul,#report ol,#report blockquote{margin:0 0 1em}
+#report li+li{margin-top:.5em}
+#report ul,#report ol{padding-inline-start:1.5em}
+#report .report-table{overflow-x:auto;margin:1.25em 0}
+#report table{border-collapse:collapse;width:100%;min-width:32rem;font-size:14px;line-height:1.5}
+#report th,#report td{border-bottom:1px solid #dce6e3;padding:10px 12px;text-align:left;vertical-align:top}
+#report th{background:#edf3f1}
+#report .verification-table table{min-width:46rem}
+#report .verification-table th{white-space:nowrap}
+#report .verification-table td:nth-child(-n+3){white-space:nowrap;font-variant-numeric:tabular-nums}
+#report .verification-table th:nth-child(4){min-width:12rem}
+#report .verification-table th:nth-child(5){min-width:18rem}
+#report .verification-table td:nth-child(n+4){overflow-wrap:break-word}
+#report blockquote{border-left:3px solid #bbd8ca;background:#f4f8f6;padding:12px 16px}
+#report hr{border:0;border-top:1px solid #dce6e3;margin:2em 0}
+.desk-tabs{display:flex;gap:8px;border-bottom:1px solid #cddbd7;margin-bottom:18px}
+.desk-tabs button{border-radius:8px 8px 0 0;background:transparent;color:var(--muted);border-bottom:3px solid transparent}
+.desk-tabs [aria-selected="true"]{background:var(--paper);border-bottom-color:var(--green);color:var(--green)}
+.chat{max-width:860px;margin-inline:auto}.chat h1{margin:0;font-size:26px;letter-spacing:-.025em}
+.chat-intro{margin:5px 0 16px}.chat-log{display:grid;gap:12px;max-height:55vh;overflow:auto;overscroll-behavior:contain}
+.chat-message{padding:12px 15px;border-radius:9px;background:var(--wash);overflow-wrap:anywhere}
+.chat-message.reader{background:#dff2e9;margin-left:9%}.chat-message p{margin:4px 0 0;white-space:pre-wrap}
+.chat-message details{margin-top:8px}.chat-message summary{cursor:pointer;font-weight:650}
+.chat-message blockquote{border-left:2px solid #9cbaae;margin:8px 0 0;padding-left:10px}
+.chat-form{display:grid;gap:8px;margin-top:16px}.chat-form textarea{font:inherit;color:var(--ink);border:1px solid #cddbd7;border-radius:8px;padding:10px;resize:vertical;width:100%;background:#fbfdfc}
+.chat-form button{justify-self:end}.chat-error{color:#a12622;margin:0}.chat-status{margin:0}
+@media(max-width:840px){.layout{grid-template-columns:1fr}.threshold{grid-row:1}.runner{grid-template-columns:1fr 1fr}.runner button{justify-self:stretch}}
+@media(max-width:550px){.top-inner,.shell{padding:15px}.top-inner{align-items:flex-start;flex-direction:column}.shell{padding-bottom:26px}.hero{padding:20px 18px 17px}.stats{margin:18px -18px -17px}.stat{padding:11px 9px}.card-inner{padding:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="mark" aria-hidden="true">ER</span> Equity Research Desk</div>
+  <div class="top-actions"><button class="secondary" id="return-live" type="button" hidden>Return to live run</button><button class="secondary" id="latest" type="button">Open latest report</button><button class="primary" id="prepared" type="button">Open prepared KR case</button></div>
+</div></header>
+<main class="shell">
+  <div class="desk-tabs" role="tablist" aria-label="Research workspace">
+    <button type="button" role="tab" id="research-tab" aria-controls="research-panel" aria-selected="true">Research report</button>
+    <button type="button" role="tab" id="chat-tab" aria-controls="chat-panel" aria-selected="false" tabindex="-1">AI report chat</button>
+  </div>
+  <div id="research-panel" role="tabpanel" aria-labelledby="research-tab" tabindex="0">
+  <form id="form" class="runner">
+    <label>Ticker or screen<input id="target" required maxlength="15" autocomplete="off" placeholder="e.g. TOL"></label>
+    <label>Reporting period<select id="mode"><option value="auto">Automatic</option><option value="annual">Annual</option><option value="quarterly">Quarterly</option></select></label>
+    <label>Reference price (optional, USD)<input id="price" type="number" min="0.000001" step="any" placeholder="Not supplied"></label>
+    <label>Comparable tickers (optional)<input id="peers" maxlength="180" autocomplete="off" placeholder="Separate with commas"></label>
+    <button class="primary" id="run">Run research</button>
+  </form>
+  <div class="layout">
+    <div class="left">
+      <section class="hero card" aria-labelledby="case-title">
+        <span class="badge" id="run-label">Research workspace</span>
+        <h1 id="case-title">From filing to decision</h1>
+        <p id="case-description">Open the prepared Kroger case or run research on a ticker.</p>
+        <div class="stats" id="stats" hidden>
+          <div class="stat"><span>Comparable revenue growth</span><strong id="growth"></strong></div>
+          <div class="stat"><span>Numeric checks passed</span><strong id="checks"></strong></div>
+          <div class="stat"><span>Advisor rating</span><strong id="report-rating"></strong></div>
+        </div>
+      </section>
+      <details class="card card-inner activity" id="activity"><summary>Run activity</summary><p class="progress small" id="progress" role="status">Ready for a run.</p><pre id="log" hidden></pre></details>
+      <section class="card card-inner">
+        <div class="panel-title"><h2>Research report</h2><div class="top-actions"><a class="small" id="download" hidden download>Download Markdown</a><button class="secondary small" id="pdf-export" type="button" hidden>Print / Save as PDF</button></div></div>
+        <p id="report-context" class="progress small" hidden></p>
+        <article id="report"><p class="muted">A saved or completed report appears here.</p></article>
+      </section>
+    </div>
+    <aside class="card card-inner threshold" aria-labelledby="threshold-title">
+      <div class="panel-title"><h2 id="threshold-title">Decision threshold</h2></div>
+      <div class="valuation-tabs" role="tablist" aria-label="Valuation method">
+        <button type="button" role="tab" id="pro_forma-tab" aria-selected="true" aria-controls="valuation-panel">Pro Forma</button>
+        <button type="button" role="tab" id="market_comparables-tab" aria-selected="false" aria-controls="valuation-panel" tabindex="-1">Market Comparables</button>
+      </div>
+      <p class="small" id="threshold-run-status" role="status" hidden></p>
+      <label class="field">Scenario reference price (USD)<input id="scenario-price" type="number" min="0.000001" step="any" placeholder="Enter a price"></label>
+      <div id="valuation-panel" role="tabpanel" aria-labelledby="pro_forma-tab" tabindex="0">
+      <p class="muted small" id="valuation-source"></p>
+      <label class="field">Base-case value per share (USD)<input id="base-value" type="number" min="0" step="any"></label>
+      <label class="field">Scenario downside value per share (USD)<input id="downside-value" type="number" min="0" step="any" aria-describedby="downside-error"></label>
+      <p class="small" id="downside-error" role="alert" style="color:#a12622" hidden>Downside value cannot exceed the base-case value.</p>
+      <label class="field" for="margin-slider">Required margin of safety</label>
+      <input id="margin-slider" type="range" min="0" max="100" step="0.01" value="0" disabled aria-describedby="margin-help" style="width:100%;accent-color:#134837">
+      <p class="muted small" id="margin-help">Adjust the margin to update the scenario downside and maximum purchase price.</p>
+      <button class="secondary small restore-valuation" id="restore-valuation" type="button" hidden>Restore desk values</button>
+      <details class="valuation-evidence small" id="valuation-evidence" hidden>
+        <summary>Desk assumptions and sources</summary>
+        <ul id="valuation-assumptions"></ul>
+      </details>
+      <div class="result" aria-live="polite">
+        <span>Maximum purchase price</span>
+        <strong id="maximum-price">—</strong>
+        <p class="small">Required margin of safety <b id="required-margin">—</b></p>
+        <p class="small">Discount at reference price <b id="price-discount">—</b></p>
+        <p class="small" id="scenario-status">Enter your base-case and downside values.</p>
+        <p class="decision-alignment small" id="rating-context" role="status">Recommendation alignment appears when a report is open.</p>
+      </div>
+      </div>
+      <p class="muted small" id="price-source">Scenario input. A dated price receipt and supported valuation are required for a client view.</p>
+      <hr>
+      <strong class="small">Decision evidence</strong>
+      <ul class="blockers small" id="blockers"><li>Open a report to see its saved decision evidence.</li></ul>
+    </aside>
+  </div>
+  </div>
+  <section id="chat-panel" class="chat card card-inner" role="tabpanel" aria-labelledby="chat-tab" tabindex="0" hidden>
+    <h1>AI report chat</h1>
+    <p class="chat-intro muted" id="chat-context">Open a report to ask about its findings, valuation, or limitations.</p>
+    <div class="chat-log" id="chat-log" role="log" aria-label="Report conversation" tabindex="0" hidden></div>
+    <form class="chat-form" id="chat-form">
+      <label class="field" for="chat-question">Ask about the open report</label>
+      <textarea id="chat-question" rows="3" required maxlength="2000" placeholder="What drives the saved recommendation?" disabled></textarea>
+      <p class="chat-status muted small" id="chat-status" role="status"></p>
+      <p class="chat-error small" id="chat-error" role="alert" hidden></p>
+      <button type="submit" class="primary" id="chat-send" disabled>Send question</button>
+    </form>
+  </section>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const currency = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+const percent = new Intl.NumberFormat('en-US', {style:'percent', minimumFractionDigits:2, maximumFractionDigits:2});
+const valuationInput = new Intl.NumberFormat('en-US', {
+  useGrouping:false, minimumFractionDigits:2, maximumFractionDigits:2
+});
+let requestVersion = 0;
+let reportUrl;
+let liveJob;
+let liveState;
+let liveVersion;
+const methods = ['pro_forma', 'market_comparables'];
+let activeMethod = methods[0];
+let valuations = {};
+let manualValues = {};
+let advisorRating;
+let savedReferenceClose;
+let savedRunStatus = '';
+let savedDecisionBlockers = [];
+let scenarioPriceEdited = false;
+let scenarioValuationEdited = false;
+
+function thresholdRunStatus(message = '') {
+  const status = el('threshold-run-status');
+  status.textContent = message;
+  status.hidden = !message;
+}
+
+function showValuationSource() {
+  const result = valuations[activeMethod];
+  const years = result?.assumptions?.forecast_years;
+  const methodDescription = years
+    ? activeMethod === 'pro_forma'
+      ? years + '-year earnings forecast, valued today.'
+      : 'One historical year of peer EPS. ' + years + '-year company forecast, valued today.'
+    : 'Calculated from the desk worksheet.';
+  el('restore-valuation').hidden = !(result?.base && manualValues[activeMethod]);
+  el('valuation-source').textContent = manualValues[activeMethod]
+    ? 'Manual scenario values. Edit or clear them here.'
+    : result?.reason || (result ? methodDescription
+      : 'This report has no saved calculation for this method. You can enter a manual scenario.');
+}
+
+function selectMethod(method) {
+  activeMethod = method;
+  for (const name of methods) {
+    const tab = el(name + '-tab');
+    tab.setAttribute('aria-selected', String(name === method));
+    tab.tabIndex = name === method ? 0 : -1;
+  }
+  el('valuation-panel').setAttribute('aria-labelledby', method + '-tab');
+  const result = valuations[method];
+  const manual = manualValues[method];
+  el('base-value').value = manual ? manual.base : result?.base == null ? '' : valuationInput.format(result.base);
+  el('downside-value').value = manual ? manual.downside : result?.downside == null ? '' : valuationInput.format(result.downside);
+  showValuationSource();
+  const assumptions = result?.assumptions;
+  const evidence = el('valuation-evidence');
+  evidence.hidden = !assumptions;
+  evidence.open = false;
+  const list = el('valuation-assumptions');
+  list.replaceChildren();
+  if (assumptions) {
+    const line = text => {
+      const item = document.createElement('li');
+      item.textContent = text;
+      list.append(item);
+    };
+    const years = assumptions.forecast_years;
+    if (years) {
+      line(method === 'pro_forma'
+        ? years + ' years projected. Forecast EPS serves as a proxy for distributable earnings. The terminal value assumes zero growth.'
+        : 'One historical year of peer earnings. The peer multiples value Year ' + years + ' earnings, and the model discounts the price to today.');
+      for (let index = 0; index < years; index += 1) {
+        line('Year ' + (index + 1) + ' EPS · ' + currency.format(assumptions.base_eps_path[index])
+          + ' base / ' + currency.format(assumptions.downside_eps_path[index]) + ' downside');
+      }
+    }
+    for (const name of ['base', 'downside']) {
+      const label = name === 'base' ? 'Base' : 'Downside';
+      const pricing = method === 'pro_forma'
+        ? percent.format(assumptions[name + '_yield']) + ' earnings yield'
+        : Number(assumptions[name + '_multiple']).toFixed(2) + '× peer P/E';
+      const period = years ? 'Year ' + years + ' ' : '';
+      if (assumptions.guidance) {
+        line(label + ' · ' + percent.format(assumptions.growth_forecast[name]) + ' revenue growth, '
+          + currency.format(assumptions[name + '_eps']) + ' ' + period + 'projected adjusted diluted EPS, ' + pricing);
+      } else line(label + ' · ' + percent.format(assumptions[name + '_growth']) + ' revenue growth, '
+        + percent.format(assumptions[name + '_margin']) + ' net margin, '
+        + currency.format(assumptions[name + '_eps']) + ' ' + period + 'projected diluted EPS, ' + pricing);
+      if (years) {
+        line(label + ' · ' + percent.format(assumptions[name + '_discount_rate']) + ' discount rate, '
+          + currency.format(assumptions[name + '_present_exit']) + ' present value of the exit price'
+          + (method === 'pro_forma' ? ', plus ' + currency.format(assumptions[name + '_present_earnings'])
+            + ' present value of forecast earnings' : ''));
+      }
+    }
+    for (const [ticker, peer] of Object.entries(assumptions.peers || {})) {
+      line(ticker + ' · ' + currency.format(peer.close.close) + ' close on ' + peer.close.trading_date
+        + ', ' + currency.format(peer.eps.val) + ' annual diluted EPS, '
+        + Number(peer.multiple).toFixed(2) + '× P/E');
+    }
+    const forecast = assumptions.growth_forecast;
+    if (forecast) {
+      const trendLabel = forecast.history.some(row => row.weight !== undefined)
+        ? 'Recency-weighted company growth' : 'Company median';
+      for (const row of forecast.history) {
+        const weight = row.weight === undefined ? '' : ' · weight ' + row.weight;
+        line(row.label + ' through ' + row.current_period + ' · ' + percent.format(row.growth) + ' revenue growth year over year' + weight);
+      }
+      line(trendLabel + ' · ' + percent.format(forecast.company_trend));
+      if (forecast.industry) {
+        line(forecast.industry.label + ' · ' + percent.format(forecast.industry.growth));
+        line('The base forecast gives equal weight to the company estimate and the industry benchmark.');
+        if (forecast.industry.source_url) {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = forecast.industry.source_url;
+          link.textContent = 'U.S. Census Bureau industry data';
+          item.append(link);
+          list.append(item);
+        }
+      } else {
+        line('Industry benchmark unavailable. The forecast uses the company observations.');
+      }
+    }
+    if (assumptions.guidance) {
+      const guidance = assumptions.guidance;
+      line(guidance.period + ' adjusted EPS guidance · ' + currency.format(guidance.low)
+        + ' to ' + currency.format(guidance.high) + ' · SEC 8-K ' + guidance.accession + ', Exhibit 99.1.');
+      line(guidance.forecast_period + ' EPS scales the guidance midpoint for the base and the low end for the downside, holding margin and share count constant.');
+      line('The company uses non-GAAP adjustments and says it could not fully reconcile this guidance to GAAP without unreasonable effort.');
+    } else {
+      line('See the worksheet in the report for filing accessions and price sources.');
+    }
+  }
+  scenario();
+}
+
+for (const method of methods) {
+  const tab = el(method + '-tab');
+  tab.addEventListener('click', () => selectMethod(method));
+  tab.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? methods[0] : event.key === 'End' ? methods[1]
+      : methods.find(name => name !== method);
+    selectMethod(next);
+    el(next + '-tab').focus();
+  });
+}
+
+function scenario() {
+  const price = el('scenario-price').valueAsNumber;
+  const base = el('base-value').valueAsNumber;
+  const downsideInput = el('downside-value');
+  const downside = downsideInput.valueAsNumber;
+  const validPrice = Number.isFinite(price) && price > 0;
+  const validBase = Number.isFinite(base) && base > 0;
+  const validDownside = Number.isFinite(downside) && downside >= 0;
+  const downsideExceedsBase = validBase && validDownside && downside > base;
+  const downsideError = el('downside-error');
+  downsideError.hidden = !downsideExceedsBase;
+  downsideInput.setAttribute('aria-invalid', String(downsideExceedsBase));
+  downsideInput.setCustomValidity(downsideExceedsBase ? downsideError.textContent : '');
+  const validValuations = validBase && validDownside && !downsideExceedsBase;
+  const discount = validValuations && validPrice ? 1 - price / base : NaN;
+  const margin = validValuations ? 1 - downside / base : NaN;
+  const slider = el('margin-slider');
+  slider.disabled = !validValuations;
+  slider.value = validValuations ? (margin * 100).toFixed(2) : '0';
+  slider.setAttribute('aria-valuetext', validValuations ? percent.format(margin) : 'Unavailable');
+  el('maximum-price').textContent = validValuations ? currency.format(downside) : '—';
+  el('required-margin').textContent = validValuations ? percent.format(margin) : '—';
+  el('price-discount').textContent = Number.isFinite(discount) ? percent.format(discount) : '—';
+  const status = el('scenario-status');
+  const ratingContext = el('rating-context');
+  if (downsideExceedsBase) {
+    status.textContent = '';
+  } else if (!validValuations) {
+    status.textContent = 'Enter a positive base-case value and a downside value of zero or more.';
+  } else if (!validPrice) {
+    status.textContent = 'Enter a positive reference price to check the criterion.';
+  } else {
+    status.textContent = price <= downside
+      ? 'The scenario price meets the margin-of-safety criterion.'
+      : 'The scenario price exceeds the maximum purchase price.';
+  }
+  const rating = (advisorRating || '').replace(/^Provisional\s+/, '');
+  const datedPriceAvailable = Boolean(savedReferenceClose?.trading_date && !scenarioPriceEdited &&
+    Number(savedReferenceClose.close) === price);
+  if (!validValuations || !validPrice) {
+    ratingContext.textContent = 'Client action withheld: a supported valuation and positive reference price are required.';
+  } else if (!datedPriceAvailable) {
+    ratingContext.textContent = 'Scenario only. A dated closing-price receipt is required before any client action.';
+  } else if (scenarioValuationEdited) {
+    ratingContext.textContent = 'Scenario only. Edited valuation assumptions cannot establish client eligibility.';
+  } else if ((advisorRating || '').startsWith('Provisional ') || savedRunStatus !== 'completed' || savedDecisionBlockers.length) {
+    ratingContext.textContent = 'Client action withheld: the saved report has limitations or decision blockers.';
+  } else if (rating === 'Buy' && price <= downside) {
+    ratingContext.textContent = 'Buy aligns with this threshold and is eligible for human client review. No trade is placed automatically.';
+  } else if (rating === 'Buy') {
+    ratingContext.textContent = 'Conflict: Buy exceeds the maximum purchase price. Client action is withheld.';
+  } else if (rating === 'Hold') {
+    ratingContext.textContent = 'Hold remains Hold. Meeting the price threshold does not upgrade the recommendation. No client action.';
+  } else if (rating === 'Sell') {
+    ratingContext.textContent = 'Sell remains Sell. The price threshold does not override the recommendation. No client action.';
+  } else {
+    ratingContext.textContent = 'Client action withheld: no supported Buy, Hold, or Sell recommendation is available.';
+  }
+  if (rating === 'Buy' && validValuations && validPrice && price > downside) {
+    const comparison = price > base
+      ? 'The reference price exceeds the base-case value.'
+      : 'The reference price is within the base-case value but exceeds the maximum purchase price.';
+    ratingContext.textContent = 'This valuation does not support the saved advisor Buy. ' + comparison + ' '
+      + (datedPriceAvailable ? 'Client action is withheld.' : 'The comparison uses a scenario price without a dated closing-price receipt.');
+  }
+}
+el('scenario-price').addEventListener('input', () => {
+  scenarioPriceEdited = true;
+  el('price-source').textContent = 'Edited scenario price. A dated receipt is required for a market comparison.';
+  scenario();
+});
+function editValuation() {
+  scenarioValuationEdited = true;
+  manualValues[activeMethod] = {base:el('base-value').value, downside:el('downside-value').value};
+  showValuationSource();
+  scenario();
+}
+el('base-value').addEventListener('input', editValuation);
+el('downside-value').addEventListener('input', editValuation);
+el('margin-slider').addEventListener('input', event => {
+  const base = el('base-value').valueAsNumber;
+  const margin = event.currentTarget.valueAsNumber / 100;
+  el('downside-value').value = String(Number((base * (1 - margin)).toPrecision(15)));
+  editValuation();
+});
+el('restore-valuation').addEventListener('click', () => {
+  delete manualValues[activeMethod];
+  scenarioValuationEdited = Object.keys(manualValues).length > 0;
+  selectMethod(activeMethod);
+});
+
+function resetScenario(price = '', savedValuations = {}, rating, referenceClose = {}, runStatus = '', decisionBlockers = []) {
+  el('scenario-price').value = price ?? '';
+  valuations = savedValuations;
+  manualValues = {};
+  advisorRating = rating;
+  savedReferenceClose = referenceClose || {};
+  savedRunStatus = runStatus;
+  savedDecisionBlockers = decisionBlockers;
+  scenarioPriceEdited = false;
+  scenarioValuationEdited = false;
+  selectMethod(activeMethod);
+}
+
+function blocks(items) {
+  el('blockers').replaceChildren(...items.map(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    return li;
+  }));
+}
+const esc = value => value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function inline(text) {
+  return esc(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/client-decision-log)\)/g, '<a target="_blank" rel="noreferrer" href="$2">$1</a>')
+    .replace(/\[([^\]]+)\]\((#[a-z0-9-]+)\)/g, '<a href="$2">$1</a>');
+}
+function markdown(text) {
+  const out = [];
+  let table = false;
+  let list = null;
+  let claimNoticeShown = false;
+  let quarterNoticeShown = false;
+  const headingIds = new Map();
+  const checkedQuarter = ['Revenue', 'Diluted eps'].every(metric =>
+    text.includes(`| ${metric} | Current (quarterly) |`) &&
+    text.includes(`| ${metric} | Prior-year comparison (quarterly) |`));
+  function closeList() {
+    if (list) out.push('</' + list + '>');
+    list = null;
+  }
+  for (let row of text.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
+    if (row.trim() === '[Claim withheld because it did not pass source or format checks. See the saved role and review files.]') {
+      if (claimNoticeShown) continue;
+      claimNoticeShown = true;
+      row = 'Some draft claims failed source or format checks. See the saved role and review files for details.';
+    }
+    const quarterMissing = /^(?:-\s*)?Quarter evidence unavailable[:.]/i.test(row.trim());
+    const quarterRestatement = /^Quarterly (?:total revenue|prior-year total revenue|GAAP diluted earnings per share|revenue growth percentage) is unavailable\.$/i.test(row.trim());
+    if (quarterMissing || (checkedQuarter && quarterRestatement)) {
+      if (quarterNoticeShown) continue;
+      quarterNoticeShown = true;
+      row = checkedQuarter
+        ? 'The analyst draft could not extract these quarterly figures from the earnings release. See the checked 10-Q figures and quarterly revenue growth in the SEC summary above.'
+        : row.trim().replace(/^-\s*/, '');
+    }
+    if (row.startsWith('|')) {
+      closeList();
+      const first = !table;
+      if (first) {
+        const verification = /^\|\s*ID\s*\|\s*(?:Number\s*\|\s*Mark|Mark\s*\|\s*Number)\s*\|\s*Correction\s*\|/i.test(row);
+        const tableClass = verification ? 'report-table verification-table' : 'report-table';
+        const tableLabel = verification ? 'Numeric verification table' : 'Report table';
+        out.push('<div class="' + tableClass + '" role="region" aria-label="' + tableLabel + '" tabindex="0"><table>');
+        table = true;
+      }
+      if (!/^\|[\s:|\-]+\|$/.test(row)) {
+        const tag = first ? 'th' : 'td';
+        out.push('<tr>' + row.replace(/^\||\|\s*$/g, '').split(/(?<!\\)\|/)
+          .map(cell => '<' + tag + '>' + inline(cell.replace(/\\\|/g, '|')) + '</' + tag + '>').join('') + '</tr>');
+      }
+      continue;
+    }
+    if (table) { out.push('</table></div>'); table = false; }
+    if (!row.trim()) continue;
+    const item = row.match(/^([-*+]|\d+\.)\s+(.+)$/);
+    if (item) {
+      const kind = item[1].endsWith('.') ? 'ol' : 'ul';
+      if (list !== kind) {
+        closeList();
+        const start = kind === 'ol' ? ' start="' + Number.parseInt(item[1], 10) + '"' : '';
+        list = kind;
+        out.push('<' + kind + start + '>');
+      }
+      out.push('<li>' + inline(item[2]) + '</li>');
+      continue;
+    }
+    closeList();
+    const heading = row.match(/^(#{1,6}) (.*)$/);
+    if (heading) {
+      const tag = 'h' + heading[1].length;
+      const base = heading[2].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const count = headingIds.get(base) || 0;
+      headingIds.set(base, count + 1);
+      const id = count ? base + '-' + count : base;
+      out.push('<' + tag + ' id="' + id + '">' + inline(heading[2]) + '</' + tag + '>');
+    } else if (row.startsWith('> ')) out.push('<blockquote>' + inline(row.slice(2)) + '</blockquote>');
+    else if (row === '---') out.push('<hr>');
+    else out.push('<p>' + inline(row) + '</p>');
+  }
+  closeList();
+  if (table) out.push('</table></div>');
+  return out.join('\n');
+}
+async function jsonRequest(url, options) {
+  const response = await fetch(url, options);
+  if (!response.headers.get('Content-Type')?.includes('application/json')) {
+    throw new Error('Open the Desk from its local server to run research or load saved reports.');
+  }
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Request failed.');
+  return result;
+}
+function announce(message, lines = []) {
+  el('activity').open = true;
+  el('progress').textContent = message;
+  el('log').textContent = lines.slice(-12).join('\n');
+  el('log').hidden = !lines.length;
+}
+const deskTabs = ['research', 'chat'];
+for (const [index, name] of deskTabs.entries()) {
+  const tab = el(name + '-tab');
+  tab.addEventListener('click', () => {
+    for (const item of deskTabs) {
+      const selected = item === name;
+      el(item + '-tab').setAttribute('aria-selected', selected);
+      el(item + '-tab').tabIndex = selected ? 0 : -1;
+      el(item + '-panel').hidden = !selected;
+    }
+  });
+  tab.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - index;
+    const nextTab = el(deskTabs[next] + '-tab');
+    nextTab.click();
+    nextTab.focus();
+  });
+}
+
+let chatReport;
+let chatHistory = [];
+let chatRequest;
+function showChatError(message = '') {
+  el('chat-error').textContent = message;
+  el('chat-error').hidden = !message;
+}
+function bindChatReport(id, title) {
+  if (chatReport === id) return;
+  chatRequest?.abort();
+  chatRequest = undefined;
+  chatReport = id;
+  chatHistory = [];
+  el('chat-log').replaceChildren();
+  el('chat-log').hidden = true;
+  el('chat-context').textContent = 'Open report · ' + title;
+  el('chat-status').textContent = '';
+  el('chat-question').value = '';
+  el('chat-question').disabled = false;
+  el('chat-question').readOnly = false;
+  el('chat-send').disabled = false;
+  showChatError();
+}
+function appendChatMessage(label, text, evidence = []) {
+  const log = el('chat-log');
+  const message = document.createElement('article');
+  message.className = label === 'You' ? 'chat-message reader' : 'chat-message';
+  const author = document.createElement('strong');
+  author.textContent = label;
+  const body = document.createElement('p');
+  body.textContent = text;
+  message.append(author, body);
+  if (evidence.length) {
+    const details = document.createElement('details');
+    const heading = document.createElement('summary');
+    heading.textContent = 'Report excerpts';
+    details.append(heading);
+    for (const quote of evidence) {
+      const excerpt = document.createElement('blockquote');
+      excerpt.textContent = quote;
+      details.append(excerpt);
+    }
+    message.append(details);
+  }
+  log.hidden = false;
+  log.append(message);
+  log.scrollTop = log.scrollHeight;
+}
+el('chat-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const field = el('chat-question');
+  const question = field.value.trim();
+  if (!chatReport || chatRequest || !question) return;
+  const request = new AbortController();
+  chatRequest = request;
+  el('chat-send').disabled = true;
+  field.readOnly = true;
+  showChatError();
+  el('chat-status').textContent = 'Reading the report…';
+  try {
+    const result = await jsonRequest('/api/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'}, signal:request.signal,
+      body:JSON.stringify({report_id:chatReport, question, history:chatHistory.slice(-6)})
+    });
+    if (chatRequest !== request) return;
+    appendChatMessage('You', question);
+    appendChatMessage('Report assistant', result.answer, result.evidence);
+    chatHistory.push({question, answer:result.answer});
+    chatHistory = chatHistory.slice(-6);
+    field.value = '';
+  } catch (error) {
+    if (chatRequest === request) showChatError(error.message);
+  } finally {
+    if (chatRequest === request) {
+      chatRequest = undefined;
+      el('chat-status').textContent = '';
+      el('chat-send').disabled = false;
+      field.readOnly = false;
+    }
+  }
+});
+function showReport(text, name, id) {
+  el('report').innerHTML = markdown(text);
+  bindChatReport(id, el('case-title').textContent);
+  if (reportUrl) URL.revokeObjectURL(reportUrl);
+  reportUrl = URL.createObjectURL(new Blob([text], {type:'text/markdown'}));
+  el('download').href = reportUrl;
+  el('download').download = name;
+  el('download').hidden = false;
+  el('pdf-export').hidden = false;
+}
+function printReportAsPdf() {
+  const printWindow = window.open('', '_blank');
+  if (!printWindow) {
+    thresholdRunStatus('Allow pop-ups for this page, then choose Print / Save as PDF again.');
+    return;
+  }
+  const title = el('case-title').textContent || 'Equity Research Report';
+  const runLabel = el('run-label').textContent || 'Report status unavailable';
+  const rating = advisorRating || 'Unavailable';
+  const closeDate = scenarioPriceEdited ? 'Not applicable to edited scenario price'
+    : savedReferenceClose?.trading_date || 'Unavailable';
+  const priceLabel = scenarioPriceEdited ? 'Edited scenario price'
+    : savedReferenceClose?.trading_date ? 'Dated reference close' : 'User-supplied scenario price';
+  const closeSource = scenarioPriceEdited ? 'User-edited scenario input; not a dated close.'
+    : savedReferenceClose?.source || 'No dated receipt saved.';
+  const valuationBasis = scenarioValuationEdited ? 'User-edited scenario values.' : 'Saved worksheet valuation values.';
+  const assumptions = [...el('valuation-assumptions').querySelectorAll('li')]
+    .map(item => '<li>' + esc(item.textContent) + '</li>').join('');
+  const blockers = [...el('blockers').querySelectorAll('li')]
+    .map(item => '<li>' + esc(item.textContent) + '</li>').join('');
+  const reportHtml = el('report').innerHTML;
+  const css = `
+    @page{size:A4;margin:16mm}*{box-sizing:border-box}body{font:10.5pt/1.5 Arial,sans-serif;color:#17262a;margin:0}
+    header{border-bottom:2px solid #095b46;padding-bottom:10px;margin-bottom:16px}h1{font-size:23pt;margin:0 0 4px}
+    h2{font-size:16pt;margin:22px 0 8px;border-bottom:1px solid #dce6e3;padding-bottom:5px}
+    h3{font-size:13pt;margin:18px 0 6px}p,ul,ol,blockquote{margin:0 0 9px}a{color:#095b46;text-decoration:underline;overflow-wrap:anywhere}
+    .summary{padding:12px;background:#edf3f1;border:1px solid #dce6e3;border-radius:6px;margin-bottom:14px}
+    .summary p{margin:2px 0}.warning{font-weight:bold;color:#842c15}table{width:100%;border-collapse:collapse;font-size:9pt;table-layout:fixed;overflow-wrap:anywhere}
+    th,td{border:1px solid #cbd6d2;padding:5px;text-align:left;vertical-align:top}th{background:#edf3f1}
+    blockquote{border-left:3px solid #bbd8ca;padding:7px 10px;background:#f4f8f6}
+    tr{break-inside:avoid}h2,h3{break-after:avoid}footer{margin-top:22px;border-top:1px solid #dce6e3;padding-top:7px;font-size:8pt;color:#54666d}
+    `;
+  printWindow.document.open();
+  printWindow.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + ' — Research</title><style>' + css + '</style></head><body>' +
+    '<header><h1>' + esc(title) + '</h1><div>Equity Research Desk · ' + esc(runLabel) + '</div></header>' +
+    '<section class="summary"><h2>Decision snapshot</h2><p><b>Advisor rating:</b> ' + esc(rating) + '</p>' +
+    '<p><b>Threshold alignment:</b> ' + esc(el('rating-context').textContent) + '</p>' +
+    '<p><b>Maximum purchase price:</b> ' + esc(el('maximum-price').textContent) + ' · <b>Required margin:</b> ' + esc(el('required-margin').textContent) + '</p>' +
+    '<p><b>Valuation basis:</b> ' + esc(valuationBasis) + '</p>' +
+    '<p><b>' + esc(priceLabel) + ':</b> ' + esc(el('scenario-price').value || 'Unavailable') + ' USD/share · <b>Trading date:</b> ' + esc(closeDate) + ' · <b>Source:</b> ' + esc(closeSource) + '</p>' +
+    '<p><b>Scenario status:</b> ' + esc(el('scenario-status').textContent) + '</p>' +
+    (assumptions ? '<h3>Valuation assumptions and sources</h3><ul>' + assumptions + '</ul>' : '') +
+    '<h3>Decision blockers and limitations</h3><ul>' + (blockers || '<li>None listed in the saved status; human review is still required.</li>') + '</ul></section>' +
+    '<main>' + reportHtml + '</main><footer>Generated from the currently open saved desk report. Scenario controls are illustrative and do not change the saved advisor recommendation or place a trade. Verify citations and report status before client use.</footer>' +
+    '</body></html>');
+  printWindow.document.close();
+  printWindow.focus();
+  setTimeout(() => printWindow.print(), 250);
+}
+el('pdf-export').addEventListener('click', printReportAsPdf);
+function showSummary(summary, report) {
+  thresholdRunStatus();
+  el('report-context').hidden = true;
+  const provisional = report.match(/^\*\*Provisional rating: (Buy|Hold|Sell)\*\*\s*$/m);
+  const approved = report.match(/^## Investment Recommendation\r?\n\s*\*\*(Buy|Hold|Sell)\*\*/m);
+  const rating = provisional ? 'Provisional ' + provisional[1] : approved?.[1];
+  const growth = summary.revenue_growth;
+  el('growth').textContent = growth
+    ? new Intl.NumberFormat('en-US', {style: 'percent', signDisplay: 'exceptZero', maximumFractionDigits: 1})
+      .format(Number(growth.percent) / 100) + ' YoY (' + growth.period + ')'
+    : 'Unavailable';
+  el('checks').textContent = Number.isInteger(summary.number_count)
+    ? summary.verified_count + ' / ' + summary.number_count : 'Unavailable';
+  el('report-rating').textContent = rating || 'Unavailable';
+  el('stats').hidden = false;
+  const saved = Object.values(summary.decision_blockers || {});
+  resetScenario(summary.price, summary.valuations, rating,
+    summary.reference_close, summary.status, saved);
+  el('price-source').textContent = summary.reference_close?.trading_date
+    ? 'Saved regular close on ' + summary.reference_close.trading_date + ' · ' + summary.reference_close.source
+    : summary.price ? 'Saved user-entered price. A dated closing-price receipt is unavailable.'
+    : 'Scenario input. Enter a price to explore a decision threshold.';
+  el('case-title').textContent = summary.ticker || 'Research report';
+  const limited = summary.status === 'completed_with_limitations';
+  el('run-label').textContent = limited ? 'Completed with limitations' : summary.status === 'empty_screen' ? 'Empty screen' : 'Completed report';
+  el('case-description').textContent = limited ? 'See the report for the advisor assessment, review findings, and unavailable inputs.' : 'Saved research report and worksheet.';
+  blocks(saved.length ? saved : ['No saved decision blockers; human client review is still required.']);
+}
+async function openSaved(job, version) {
+  const state = await jsonRequest('/api/status/' + job.id);
+  if (!state.summary) throw new Error('The saved report did not pass the file integrity check.');
+  const response = await fetch('/api/report/' + job.id);
+  if (!response.ok) throw new Error('The report could not be opened.');
+  const text = await response.text();
+  if (version !== requestVersion) return;
+  showSummary(state.summary, text);
+  showReport(text, (state.summary.ticker || 'desk') + '-report.md', job.id);
+  announce(state.summary.status === 'completed_with_limitations' ? 'Report ready with limitations. See decision evidence.' : 'Report ready.', state.lines);
+}
+el('prepared').addEventListener('click', async () => {
+  const version = ++requestVersion;
+  try {
+    const data = await jsonRequest('/api/prepared');
+    if (version !== requestVersion) return;
+    showSummary(data, data.report);
+    el('case-description').textContent = 'Hold. Defer opening a new Kroger position until there is a dated closing price and a supported per-share valuation.';
+    el('run-label').textContent = 'Prepared KR case · Dec. 9, 2:50 p.m. ET · Completed with limitations';
+    el('case-title').textContent = 'Kroger (KR)';
+    el('report-context').textContent = 'Run ' + data.run_id + '. All numeric checks passed. Source-quote findings remain open and client action was withheld.';
+    el('report-context').hidden = false;
+    showReport(data.report, data.run_id + '-report.md', 'prepared');
+    announce('Opened the saved 2:50 p.m. KR report.');
+    el('activity').open = false;
+  } catch (error) {
+    if (version === requestVersion) announce(error.message === 'Failed to fetch' ? 'Start the local Desk server and reopen this page.' : error.message);
+  }
+});
+el('latest').addEventListener('click', async () => {
+  const version = ++requestVersion;
+  try { await openSaved(await jsonRequest('/api/latest'), version); }
+  catch (error) { if (version === requestVersion) announce(error.message === 'Failed to fetch' ? 'Start the local Desk server and reopen this page.' : error.message); }
+});
+async function showLive(job, state, version) {
+  if (version !== requestVersion) return;
+  if (!state || state.status === 'running') {
+    thresholdRunStatus('Research is running. This panel shows the open report until the run finishes.');
+    announce('Research is running.', state?.lines);
+  }
+  else if (state.status === 'completed') await openSaved(job, version);
+  else {
+    const error = state.error || 'Research stopped. Saved files are kept.';
+    thresholdRunStatus('The run produced no valuations. ' + error);
+    announce(error, state.lines);
+  }
+}
+async function watchLive(job) {
+  while (true) {
+    liveState = await jsonRequest('/api/status/' + job.id);
+    if (liveState.status !== 'running') el('run').disabled = false;
+    await showLive(job, liveState, liveVersion);
+    if (liveState.status !== 'running') return;
+    await new Promise(resolve => setTimeout(resolve, 1500));
+  }
+}
+el('return-live').addEventListener('click', async () => {
+  liveVersion = ++requestVersion;
+  try { await showLive(liveJob, liveState, liveVersion); }
+  catch (error) { if (liveVersion === requestVersion) announce(error.message); }
+});
+el('form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const version = ++requestVersion;
+  el('run').disabled = true;
+  thresholdRunStatus('Starting research. This panel shows the open report until the run finishes.');
+  announce('Starting research…');
+  try {
+    const body = {target:el('target').value.trim(), mode:el('mode').value};
+    if (el('price').value) body.price = el('price').valueAsNumber;
+    if (el('peers').value.trim()) body.peers = el('peers').value.trim();
+    liveJob = await jsonRequest('/api/run', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    liveVersion = version;
+    liveState = undefined;
+    el('return-live').hidden = false;
+    await watchLive(liveJob);
+  } catch (error) {
+    el('run').disabled = false;
+    if (version === requestVersion) {
+      const message = error.message === 'Failed to fetch' ? 'Start the local Desk server and reopen this page.' : error.message;
+      thresholdRunStatus('The run produced no valuations. ' + message);
+      announce(message);
+    }
+  }
+});
+selectMethod(activeMethod);
+el('prepared').click();
+</script>
+</body>
+</html>

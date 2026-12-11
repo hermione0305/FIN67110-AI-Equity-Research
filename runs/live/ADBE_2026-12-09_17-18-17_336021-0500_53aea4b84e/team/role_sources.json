@@ -1,0 +1,4158 @@
+{
+  "identity:subject": {
+    "source_id": "identity:subject",
+    "kind": "identity",
+    "quote": "Subject: ADOBE INC.; ticker=ADBE; mode=quarterly; selected filing=0000796343-26-000156"
+  },
+  "10-Q:L307": {
+    "source_id": "10-Q:L307",
+    "kind": "line",
+    "quote": "NOTE 1. BASIS OF PRESENTATION AND SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES",
+    "document": "10-Q",
+    "line": 307,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L308": {
+    "source_id": "10-Q:L308",
+    "kind": "line",
+    "quote": "We have prepared the accompanying unaudited condensed consolidated financial statements pursuant to the rules and regulations of the U.S. Securities and Exchange Commission (the “SEC”). Pursuant to these rules and regulations, we have condensed or omitted certain information and footnote disclosures we normally include in our annual consolidated financial statements prepared in accordance with generally accepted accounting principles in the United States (“GAAP”). In management’s opinion, we have made all adjustments (consisting only of normal, recurring adjustments, except as otherwise indicated) necessary to fairly present our financial position, results of operations and cash flows. Our interim period operating results do not necessarily indicate the results that may be expected for any other interim period or for the full fiscal year. These financial statements and accompanying notes should be read in conjunction with the consolidated financial statements and notes thereto in our Annual Report on Form 10-K for the fiscal year ended November 28, 2025 on file with the SEC (our “Annual Report”).",
+    "document": "10-Q",
+    "line": 308,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L309": {
+    "source_id": "10-Q:L309",
+    "kind": "line",
+    "quote": "Use of Estimates",
+    "document": "10-Q",
+    "line": 309,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L310": {
+    "source_id": "10-Q:L310",
+    "kind": "line",
+    "quote": "In preparing the condensed consolidated financial statements and related disclosures in conformity with GAAP and pursuant to the rules and regulations of the SEC, we must make estimates and judgments that affect the amounts reported in the condensed consolidated financial statements and accompanying notes. Actual results may differ materially from these estimates.",
+    "document": "10-Q",
+    "line": 310,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L311": {
+    "source_id": "10-Q:L311",
+    "kind": "line",
+    "quote": "Significant Accounting Policies",
+    "document": "10-Q",
+    "line": 311,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L312": {
+    "source_id": "10-Q:L312",
+    "kind": "line",
+    "quote": "There have been no material changes to our significant accounting policies as compared to the significant accounting policies described in our Annual Report.",
+    "document": "10-Q",
+    "line": 312,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L313": {
+    "source_id": "10-Q:L313",
+    "kind": "line",
+    "quote": "Recent Accounting Pronouncements Not Yet Effective",
+    "document": "10-Q",
+    "line": 313,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L314": {
+    "source_id": "10-Q:L314",
+    "kind": "line",
+    "quote": "In December 2023, the Financial Accounting Standards Board (the “FASB”) issued Accounting Standards Update (“ASU”) No. 2023-09, Income Taxes, which prescribes standardized categories and disaggregation of information in the reconciliation of provision for income taxes, requires disclosure of disaggregated income taxes paid, and modifies other income tax-related disclosure requirements. The updated standard is effective for our annual report for fiscal 2026 and we will adopt the standard on a prospective basis.",
+    "document": "10-Q",
+    "line": 314,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L315": {
+    "source_id": "10-Q:L315",
+    "kind": "line",
+    "quote": "In November 2024, the FASB issued ASU No. 2024-03, Income Statement—Reporting Comprehensive Income—Expense Disaggregation Disclosures, which requires additional disclosure of certain costs and expenses within the notes to the financial statements. The updated standard is effective for our annual periods beginning in fiscal 2028 and interim periods beginning in the first quarter of fiscal 2029. Early adoption is permitted. We are currently evaluating the impact that the updated standard will have on our financial statement disclosures.",
+    "document": "10-Q",
+    "line": 315,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L316": {
+    "source_id": "10-Q:L316",
+    "kind": "line",
+    "quote": "In September 2025, the FASB issued ASU No. 2025-06, Intangibles—Goodwill and Other—Internal-Use Software, which modernizes the accounting for internal-use software and clarifies capitalization criteria. The updated standard is effective for us beginning with our interim and annual reporting periods of fiscal 2029. Early adoption is permitted. We are currently evaluating the impact that the updated standard will have on our consolidated financial statements.",
+    "document": "10-Q",
+    "line": 316,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L317": {
+    "source_id": "10-Q:L317",
+    "kind": "line",
+    "quote": "There have been no other recent accounting pronouncements or changes in accounting pronouncements that are of significance or potential significance to us.",
+    "document": "10-Q",
+    "line": 317,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L318": {
+    "source_id": "10-Q:L318",
+    "kind": "line",
+    "quote": "9",
+    "document": "10-Q",
+    "line": 318,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L319": {
+    "source_id": "10-Q:L319",
+    "kind": "line",
+    "quote": "Table of Contents",
+    "document": "10-Q",
+    "line": 319,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L320": {
+    "source_id": "10-Q:L320",
+    "kind": "line",
+    "quote": "ADOBE INC.",
+    "document": "10-Q",
+    "line": 320,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L321": {
+    "source_id": "10-Q:L321",
+    "kind": "line",
+    "quote": "NOTES TO CONDENSED CONSOLIDATED FINANCIAL STATEMENTS (Continued)",
+    "document": "10-Q",
+    "line": 321,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L322": {
+    "source_id": "10-Q:L322",
+    "kind": "line",
+    "quote": "(Unaudited)",
+    "document": "10-Q",
+    "line": 322,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L828": {
+    "source_id": "10-Q:L828",
+    "kind": "line",
+    "quote": "ITEM 2. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+    "document": "10-Q",
+    "line": 828,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L829": {
+    "source_id": "10-Q:L829",
+    "kind": "line",
+    "quote": "The following discussion should be read in conjunction with the condensed consolidated financial statements and notes thereto.",
+    "document": "10-Q",
+    "line": 829,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L830": {
+    "source_id": "10-Q:L830",
+    "kind": "line",
+    "quote": "In addition to historical information, this Quarterly Report on Form 10-Q contains forward-looking statements, including statements regarding product plans, future growth, market opportunities, including artificial intelligence (“AI”) opportunities, customer needs, business and finance strategies, macroeconomic conditions, fluctuations in foreign currency exchange rates, strategic investments, industry positioning, customer acquisition and retention, the amount of annualized recurring revenue and revenue growth. In addition, when used in this report, the words “will,” “expects,” “could,” “would,” “may,” “anticipates,” “intends,” “plans,” “believes,” “seeks,” “targets,” “estimates,” “continues” and similar expressions, as well as statements regarding our focus for the future, are generally intended to identify forward-looking statements. Each of the forward-looking statements we make in this report involves risks and uncertainties that could cause actual results to differ materially from these forward-looking statements. Factors that might cause or contribute to such differences include, but are not limited to, those discussed in the section titled “Risk Factors” in Part II, Item 1A of this report. The risks described herein and in other documents we file from time to time with the U.S. Securities and Exchange Commission (the “SEC”), including our Annual Report on Form 10-K for fiscal 2025, should be carefully reviewed. Undue reliance should not be placed on these forward-looking statements, which speak only as of the date of this Quarterly Report on Form 10-Q. We undertake no obligation to publicly release any revisions to the forward-looking statements or reflect events or circumstances after the date of this document, except as required by law.",
+    "document": "10-Q",
+    "line": 830,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L831": {
+    "source_id": "10-Q:L831",
+    "kind": "line",
+    "quote": "“Adobe,” “Acrobat,” “Photoshop,” “Adobe Firefly,” “Adobe GenStudio” and other trademarks of ours appearing in this report are our property. All other trademarks are the property of their respective owners.",
+    "document": "10-Q",
+    "line": 831,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L832": {
+    "source_id": "10-Q:L832",
+    "kind": "line",
+    "quote": "BUSINESS OVERVIEW",
+    "document": "10-Q",
+    "line": 832,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L833": {
+    "source_id": "10-Q:L833",
+    "kind": "line",
+    "quote": "Adobe’s mission is to empower everyone to create. We build innovative platforms and tools that unleash creativity, productivity and personalized customer experiences. For over four decades, our innovations have transformed how people everywhere engage across all types of media. Adobe’s solutions are the foundation of digital experiences, starting with the first creative spark, to the creation and development of all content and media, to the personalized delivery across every channel. We have operations in the Americas; Europe, Middle East and Africa (“EMEA”); and Asia-Pacific (“APAC”).",
+    "document": "10-Q",
+    "line": 833,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L834": {
+    "source_id": "10-Q:L834",
+    "kind": "line",
+    "quote": "Our focus revolves around serving our customer audiences: business professionals, consumers, creators, creative professionals and marketing professionals. The massive opportunity and evolving role of creativity across roles and industries have driven Adobe’s growth over the past four decades and are expected to continue to drive our growth going forward as we evolve our solutions and routes to market to anticipate the growing needs of our customers. In the AI era, we are harnessing the power of AI across our solutions by bringing together our commercially safe first-party and leading partner AI models best suited for the job; deploying conversational and agentic capabilities across offerings; ensuring ubiquity on all surfaces; delivering trusted and secure solutions; and expanding our global presence.",
+    "document": "10-Q",
+    "line": 834,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L835": {
+    "source_id": "10-Q:L835",
+    "kind": "line",
+    "quote": "Adobe’s value proposition is to empower creative expression across multiple media types and channels, at scale, in a collaborative and secure environment, with an end-to-end integrated platform spanning ideation, creation, production and activation. We power the entire content workflow with Adobe’s AI platform, which offers customers brand safety, compliance, intellectual property protection, and reliability.",
+    "document": "10-Q",
+    "line": 835,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L836": {
+    "source_id": "10-Q:L836",
+    "kind": "line",
+    "quote": "In the first quarter of fiscal 2026, we combined our former segments—Digital Media, Digital Experience and Publishing and Advertising—into a single operating and reportable segment due to changes in how management evaluates results and allocates resources, reflecting the Company’s shift to unified selling motions and integrated product innovation.",
+    "document": "10-Q",
+    "line": 836,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L837": {
+    "source_id": "10-Q:L837",
+    "kind": "line",
+    "quote": "OPERATIONS OVERVIEW",
+    "document": "10-Q",
+    "line": 837,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L838": {
+    "source_id": "10-Q:L838",
+    "kind": "line",
+    "quote": "In our third quarter of fiscal 2026, we experienced strong demand across our portfolio of subscription-based solutions, driven by transformative and customer-focused product innovation. As we execute on our long-term growth initiatives, with emphasis on delivering value through AI-powered and highly differentiated solutions to meet the needs of our diverse and expanding customer base, we have continued to experience growth in software-based subscription revenue.",
+    "document": "10-Q",
+    "line": 838,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L839": {
+    "source_id": "10-Q:L839",
+    "kind": "line",
+    "quote": "Our offerings help our customers—spanning business professionals, consumers, creators, creative professionals and marketing professionals—to be more creative, productive and successful. We are driving continued business success through audience-specific product innovation and go-to-market strategy focused on two customer groups: Creative & Marketing Professionals and Business Professionals & Consumers.",
+    "document": "10-Q",
+    "line": 839,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L840": {
+    "source_id": "10-Q:L840",
+    "kind": "line",
+    "quote": "26",
+    "document": "10-Q",
+    "line": 840,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L841": {
+    "source_id": "10-Q:L841",
+    "kind": "line",
+    "quote": "Table of Contents",
+    "document": "10-Q",
+    "line": 841,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L842": {
+    "source_id": "10-Q:L842",
+    "kind": "line",
+    "quote": "Creative & Marketing Professionals",
+    "document": "10-Q",
+    "line": 842,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L843": {
+    "source_id": "10-Q:L843",
+    "kind": "line",
+    "quote": "Our solutions targeted toward the Creative & Marketing Professionals customer group consist of our customer experience orchestration offerings as well as Creative Cloud flagship apps such as Photoshop, Lightroom, Illustrator and Premiere. Creators, creative professionals and marketing professionals require agile and comprehensive solutions to create high volumes of compelling content, infused with commercially safe AI capabilities. For creators and creative professionals, we offer an end-to-end, ideation-to-creation platform powered by our commercially safe Adobe Firefly models and an expansive partner model ecosystem, offering customers choice and flexibility. For marketing professionals, we unify creative production and marketing execution with content supply chain solutions that deliver end-to-end customer experience orchestration solutions, automate workflows and personalize experiences and engagement at scale across channels. Our customer experience orchestration solutions deliver actionable data, with products such as Adobe Analytics and Adobe Real-Time Customer Data Platform; optimize personalized content delivery, with products such as Adobe Experience Manager, Adobe Commerce and Adobe GenStudio for Performance Marketing; and manage customer journeys, with products such as Adobe Marketo Engage and Adobe Campaign. Adobe Experience Platform is a customer data platform that serves as a foundation in enterprises for digital customer engagement by unifying our comprehensive set of AI-powered apps and agents to build, deliver, and optimize marketing campaigns and customer experiences. Adobe’s integrated solutions, such as GenStudio and Firefly Services, bridge the gap between content creation and marketing execution, enabling seamless collaboration and efficiency across the entire content lifecycle spanning content ideation, creation, production and activation. In addition, our acquisition of Semrush in April 2026 enhances our Adobe Experience Manager offerings with search engine optimization and generative engine optimization solutions.",
+    "document": "10-Q",
+    "line": 843,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L844": {
+    "source_id": "10-Q:L844",
+    "kind": "line",
+    "quote": "Creative & Marketing Professionals customer group subscription revenue was $4.65 billion in the third quarter of fiscal 2026, up from $4.12 billion in the third quarter of fiscal 2025, representing 13% year-over-year growth.",
+    "document": "10-Q",
+    "line": 844,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L845": {
+    "source_id": "10-Q:L845",
+    "kind": "line",
+    "quote": "Business Professionals & Consumers",
+    "document": "10-Q",
+    "line": 845,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L846": {
+    "source_id": "10-Q:L846",
+    "kind": "line",
+    "quote": "Our solutions targeted toward the Business Professionals & Consumers customer group consist of Adobe Acrobat offerings and Adobe Express. Business professionals and consumers desire web and mobile apps with easy-to-use AI capabilities that enable them to create, collaborate and derive insights across multiple media types and channels. Our Adobe Acrobat offerings fuel document productivity, enabling users to create, collaborate, review, approve, sign and track documents at home, in the office and across devices. Acrobat AI Assistant provides users with conversational experiences to quickly and accurately derive insights within individual documents, or across documents in PDF Spaces. Adobe Express is our web and mobile app designed to enable a broad spectrum of users, including novice content creators and communicators, to create, edit and customize content quickly and easily with content-first, task-based solutions. Acrobat Studio is an all-in-one platform for productivity and creation that unites Adobe Acrobat, Adobe Express and AI agents to enable users to quickly, easily and intuitively work.",
+    "document": "10-Q",
+    "line": 846,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L847": {
+    "source_id": "10-Q:L847",
+    "kind": "line",
+    "quote": "Business Professionals & Consumers customer group subscription revenue was $1.91 billion in the third quarter of fiscal 2026, up from $1.65 billion in the third quarter of fiscal 2025, representing 16% year-over-year growth.",
+    "document": "10-Q",
+    "line": 847,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L848": {
+    "source_id": "10-Q:L848",
+    "kind": "line",
+    "quote": "Customer-Focused Strategy",
+    "document": "10-Q",
+    "line": 848,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L849": {
+    "source_id": "10-Q:L849",
+    "kind": "line",
+    "quote": "Our success will be achieved through continued customer acquisition and retention by delivering valuable new features and technologies to customers with our latest releases, including generative AI capabilities to enhance creativity, productivity and marketing, and expanding availability of our offerings across an increasing number of surfaces. As part of our customer-focused strategy, we utilize a data-driven operating model and tailored go-to-market motion to raise awareness of our products and drive customer acquisition, engagement and retention. Overall, our strategy is designed to increase our revenue with existing users, continue to attract new customers, and grow our recurring and predictable revenue stream that is recognized ratably. Due to the nature of certain offerings which contain cross-product integrations or benefits, revenue attributable to certain product entitlements may be recognized in either customer group.",
+    "document": "10-Q",
+    "line": 849,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L850": {
+    "source_id": "10-Q:L850",
+    "kind": "line",
+    "quote": "The key performance metric used by management to evaluate progress against our customer-focused strategy is Total Adobe Annualized Recurring Revenue (“ARR”), which represents the annual value of subscription contracts in the Creative & Marketing Professionals and Business Professionals & Consumers customer groups. We adjust our reported ARR on an annual basis, primarily to reflect any exchange rate changes. Our reported ARR results in the current fiscal year are based on currency rates set at the beginning of the year and held constant throughout the year for measurement purposes. Prior year ARR balances are also revalued at the new currency rates for comparative purposes.",
+    "document": "10-Q",
+    "line": 850,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L851": {
+    "source_id": "10-Q:L851",
+    "kind": "line",
+    "quote": "Total Adobe ARR grew to $27.50 billion at the end of the third quarter of fiscal 2026, representing 11.2% year-over-year growth, driven by strength in Creative Cloud flagship apps, Acrobat, and Adobe Experience Manager and agentic web apps, including the contribution from Semrush. Our success in driving growth in ARR has positively affected our revenue growth.",
+    "document": "10-Q",
+    "line": 851,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L852": {
+    "source_id": "10-Q:L852",
+    "kind": "line",
+    "quote": "27",
+    "document": "10-Q",
+    "line": 852,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L853": {
+    "source_id": "10-Q:L853",
+    "kind": "line",
+    "quote": "Table of Contents",
+    "document": "10-Q",
+    "line": 853,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L854": {
+    "source_id": "10-Q:L854",
+    "kind": "line",
+    "quote": "Total customer group subscription revenue grew to $6.56 billion in the third quarter of fiscal 2026, up from $5.77 billion in the third quarter of fiscal 2025, representing 14% year-over-year growth.",
+    "document": "10-Q",
+    "line": 854,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L855": {
+    "source_id": "10-Q:L855",
+    "kind": "line",
+    "quote": "Macroeconomic Conditions",
+    "document": "10-Q",
+    "line": 855,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L856": {
+    "source_id": "10-Q:L856",
+    "kind": "line",
+    "quote": "As a corporation with an extensive global footprint, we are subject to risks and exposures from the evolving macroeconomic environment, including the effects of increased global inflationary pressures and interest rates, fluctuations in foreign currency exchange rates, potential economic slowdowns or recessions and geopolitical pressures, including the unknown impacts of current and future trade regulations. We continuously monitor the direct and indirect impacts of these circumstances on our business and financial results.",
+    "document": "10-Q",
+    "line": 856,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L857": {
+    "source_id": "10-Q:L857",
+    "kind": "line",
+    "quote": "While our revenue and earnings are relatively predictable as a result of our subscription-based business model, the broader implications of these macroeconomic events on our business, results of operations and overall financial position, particularly in the long term, remain uncertain. See the section titled “Risk Factors” in Part II, Item 1A of this report for further discussion of the possible impact of these macroeconomic issues on our business.",
+    "document": "10-Q",
+    "line": 857,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L858": {
+    "source_id": "10-Q:L858",
+    "kind": "line",
+    "quote": "CRITICAL ACCOUNTING POLICIES AND ESTIMATES",
+    "document": "10-Q",
+    "line": 858,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L859": {
+    "source_id": "10-Q:L859",
+    "kind": "line",
+    "quote": "In preparing our condensed consolidated financial statements in accordance with generally accepted accounting principles in the United States (“GAAP”) and pursuant to the rules and regulations of the SEC, we make assumptions, judgments and estimates that affect the reported amounts of assets, liabilities, revenue and expenses, and related disclosures of contingent assets and liabilities. We base our assumptions, judgments and estimates on historical experience and various other factors that we believe to be reasonable under the circumstances. Actual results could differ materially from these estimates under different assumptions or conditions. We evaluate our assumptions, judgments and estimates on a regular basis. We also discuss our critical accounting policies and estimates with the Audit Committee of the Board of Directors.",
+    "document": "10-Q",
+    "line": 859,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L860": {
+    "source_id": "10-Q:L860",
+    "kind": "line",
+    "quote": "We believe that the assumptions, judgments and estimates involved in the accounting for revenue recognition, business combinations and income taxes have the greatest potential impact on our condensed consolidated financial statements. These areas are key components of our results of operations and are based on complex rules requiring us to make judgments and estimates, and consequently, we consider these to be our critical accounting policies. Historically, our assumptions, judgments and estimates relative to our critical accounting policies have not differed materially from actual results.",
+    "document": "10-Q",
+    "line": 860,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L861": {
+    "source_id": "10-Q:L861",
+    "kind": "line",
+    "quote": "Business Combinations",
+    "document": "10-Q",
+    "line": 861,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L862": {
+    "source_id": "10-Q:L862",
+    "kind": "line",
+    "quote": "We allocate the purchase price of acquired companies to tangible and intangible assets acquired and liabilities assumed based upon their estimated fair values at the acquisition date. The purchase price allocation process requires management to make significant estimates and assumptions with respect to intangible assets. Although we believe the assumptions and estimates we have made are reasonable, they are based in part on historical experience, market conditions and information obtained from management of the acquired companies, and are inherently uncertain. Examples of critical estimates in valuing certain of the intangible assets we have acquired or may acquire in the future include, but are not limited to:",
+    "document": "10-Q",
+    "line": 862,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L863": {
+    "source_id": "10-Q:L863",
+    "kind": "line",
+    "quote": "• future expected cash flows from software license sales, subscriptions, support agreements, consulting contracts and acquired developed technologies and patents;",
+    "document": "10-Q",
+    "line": 863,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L864": {
+    "source_id": "10-Q:L864",
+    "kind": "line",
+    "quote": "• expected costs to develop acquired technologies and patents internally into commercially viable products;",
+    "document": "10-Q",
+    "line": 864,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L865": {
+    "source_id": "10-Q:L865",
+    "kind": "line",
+    "quote": "• historical and expected customer attrition rates and anticipated growth in revenue from acquired customers;",
+    "document": "10-Q",
+    "line": 865,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L866": {
+    "source_id": "10-Q:L866",
+    "kind": "line",
+    "quote": "• the acquired company’s trade name and trademarks as well as assumptions about the period of time the acquired trade name and trademarks will continue to be used in the combined company’s product portfolio;",
+    "document": "10-Q",
+    "line": 866,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L867": {
+    "source_id": "10-Q:L867",
+    "kind": "line",
+    "quote": "• the expected use of the acquired assets; and",
+    "document": "10-Q",
+    "line": 867,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L868": {
+    "source_id": "10-Q:L868",
+    "kind": "line",
+    "quote": "• discount rates.",
+    "document": "10-Q",
+    "line": 868,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L869": {
+    "source_id": "10-Q:L869",
+    "kind": "line",
+    "quote": "Unanticipated events and circumstances may occur which may affect the accuracy or validity of such assumptions, estimates or actual results.",
+    "document": "10-Q",
+    "line": 869,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L870": {
+    "source_id": "10-Q:L870",
+    "kind": "line",
+    "quote": "There have been no other changes in our critical accounting policies and estimates during the nine months ended August 28, 2026, as compared to the critical accounting policies and estimates disclosed in Management’s Discussion and Analysis of Financial Condition and Results of Operations included in our Annual Report on Form 10-K for the year ended November 28, 2025.",
+    "document": "10-Q",
+    "line": 870,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L871": {
+    "source_id": "10-Q:L871",
+    "kind": "line",
+    "quote": "28",
+    "document": "10-Q",
+    "line": 871,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L872": {
+    "source_id": "10-Q:L872",
+    "kind": "line",
+    "quote": "Table of Contents",
+    "document": "10-Q",
+    "line": 872,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L873": {
+    "source_id": "10-Q:L873",
+    "kind": "line",
+    "quote": "Recent Accounting Pronouncements",
+    "document": "10-Q",
+    "line": 873,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L874": {
+    "source_id": "10-Q:L874",
+    "kind": "line",
+    "quote": "See Note 1 of our notes to condensed consolidated financial statements for information regarding recent accounting pronouncements that are of significance or potential significance to us.",
+    "document": "10-Q",
+    "line": 874,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L875": {
+    "source_id": "10-Q:L875",
+    "kind": "line",
+    "quote": "RESULTS OF OPERATIONS",
+    "document": "10-Q",
+    "line": 875,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L876": {
+    "source_id": "10-Q:L876",
+    "kind": "line",
+    "quote": "Financial Performance Summary",
+    "document": "10-Q",
+    "line": 876,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L877": {
+    "source_id": "10-Q:L877",
+    "kind": "line",
+    "quote": "• Total Adobe ARR of $27.50 billion as of August 28, 2026 increased by 11.2% from $24.74 billion as of August 29, 2025 revalued using currency rates determined at the beginning of fiscal 2026.",
+    "document": "10-Q",
+    "line": 877,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L878": {
+    "source_id": "10-Q:L878",
+    "kind": "line",
+    "quote": "• Total revenue of $6.76 billion during the three months ended August 28, 2026 increased by $772 million, or 13%, compared to the year-ago period.",
+    "document": "10-Q",
+    "line": 878,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L879": {
+    "source_id": "10-Q:L879",
+    "kind": "line",
+    "quote": "• Total subscription revenue of $6.58 billion during the three months ended August 28, 2026 increased by $791 million, or 14%, compared to the year-ago period.",
+    "document": "10-Q",
+    "line": 879,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L880": {
+    "source_id": "10-Q:L880",
+    "kind": "line",
+    "quote": "• Cost of revenue of $763 million during the three months ended August 28, 2026 increased by $121 million, or 19%, compared to the year-ago period.",
+    "document": "10-Q",
+    "line": 880,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L881": {
+    "source_id": "10-Q:L881",
+    "kind": "line",
+    "quote": "• Operating expenses of $3.64 billion during the three months ended August 28, 2026 increased by $470 million, or 15%, compared to the year-ago period.",
+    "document": "10-Q",
+    "line": 881,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L882": {
+    "source_id": "10-Q:L882",
+    "kind": "line",
+    "quote": "• Net income of $1.83 billion during the three months ended August 28, 2026 increased by $55 million, or 3%, compared to the year-ago period.",
+    "document": "10-Q",
+    "line": 882,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L883": {
+    "source_id": "10-Q:L883",
+    "kind": "line",
+    "quote": "• Cash flows from operations of $7.65 billion during the nine months ended August 28, 2026 increased by $775 million, or 11%, compared to the year-ago period.",
+    "document": "10-Q",
+    "line": 883,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L884": {
+    "source_id": "10-Q:L884",
+    "kind": "line",
+    "quote": "• Remaining performance obligations of $22.16 billion as of August 28, 2026 increased by 8% from $20.44 billion as of August 29, 2025.",
+    "document": "10-Q",
+    "line": 884,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L885": {
+    "source_id": "10-Q:L885",
+    "kind": "line",
+    "quote": "Revenue for the Three and Nine Months Ended August 28, 2026 and August 29, 2025",
+    "document": "10-Q",
+    "line": 885,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L886": {
+    "source_id": "10-Q:L886",
+    "kind": "line",
+    "quote": "| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 886,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L887": {
+    "source_id": "10-Q:L887",
+    "kind": "line",
+    "quote": "(dollars in millions) | Three Months | | | | Nine Months | |",
+    "document": "10-Q",
+    "line": 887,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L888": {
+    "source_id": "10-Q:L888",
+    "kind": "line",
+    "quote": "| 2026 | | 2025 | | % Change | | 2026 | | 2025 | | % Change",
+    "document": "10-Q",
+    "line": 888,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L889": {
+    "source_id": "10-Q:L889",
+    "kind": "line",
+    "quote": "Subscription | $ | 6,582 | | | $ | 5,791 | | | 14 | % | | $ | 19,196 | | | $ | 16,915 | | | 13 | %",
+    "document": "10-Q",
+    "line": 889,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L890": {
+    "source_id": "10-Q:L890",
+    "kind": "line",
+    "quote": "Percentage of total revenue | 97 | % | | 97 | % | | | | 97 | % | | 96 | % | |",
+    "document": "10-Q",
+    "line": 890,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L891": {
+    "source_id": "10-Q:L891",
+    "kind": "line",
+    "quote": "Product | 67 | | | 68 | | | (1) | % | | 246 | | | 251 | | | (2) | %",
+    "document": "10-Q",
+    "line": 891,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L892": {
+    "source_id": "10-Q:L892",
+    "kind": "line",
+    "quote": "Percentage of total revenue | 1 | % | | 1 | % | | | | 1 | % | | 2 | % | |",
+    "document": "10-Q",
+    "line": 892,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L893": {
+    "source_id": "10-Q:L893",
+    "kind": "line",
+    "quote": "Services and other | 111 | | | 129 | | | (14) | % | | 334 | | | 409 | | | (18) | %",
+    "document": "10-Q",
+    "line": 893,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L894": {
+    "source_id": "10-Q:L894",
+    "kind": "line",
+    "quote": "Percentage of total revenue | 2 | % | | 2 | % | | | | 2 | % | | 2 | % | |",
+    "document": "10-Q",
+    "line": 894,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L895": {
+    "source_id": "10-Q:L895",
+    "kind": "line",
+    "quote": "Total revenue | $ | 6,760 | | | $ | 5,988 | | | 13 | % | | $ | 19,776 | | | $ | 17,575 | | | 13 | %",
+    "document": "10-Q",
+    "line": 895,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L896": {
+    "source_id": "10-Q:L896",
+    "kind": "line",
+    "quote": "Subscription",
+    "document": "10-Q",
+    "line": 896,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L897": {
+    "source_id": "10-Q:L897",
+    "kind": "line",
+    "quote": "Our subscription revenue is comprised primarily of fees we charge for our subscription and hosted service offerings, and also includes subscription-based consulting services. We primarily recognize subscription revenue ratably over the term of agreements with our customers, beginning with commencement of service. Subscription revenue related to certain offerings, where fees are based on a number of transactions and invoicing is aligned to the pattern of performance, customer benefit and consumption, are recognized on a usage basis.",
+    "document": "10-Q",
+    "line": 897,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L898": {
+    "source_id": "10-Q:L898",
+    "kind": "line",
+    "quote": "29",
+    "document": "10-Q",
+    "line": 898,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L899": {
+    "source_id": "10-Q:L899",
+    "kind": "line",
+    "quote": "Table of Contents",
+    "document": "10-Q",
+    "line": 899,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L900": {
+    "source_id": "10-Q:L900",
+    "kind": "line",
+    "quote": "Subscription revenue by customer group for the three and nine months ended August 28, 2026 and August 29, 2025 were as follows:",
+    "document": "10-Q",
+    "line": 900,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L901": {
+    "source_id": "10-Q:L901",
+    "kind": "line",
+    "quote": "| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 901,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L902": {
+    "source_id": "10-Q:L902",
+    "kind": "line",
+    "quote": "(dollars in millions) | Three Months | | | | Nine Months | |",
+    "document": "10-Q",
+    "line": 902,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L903": {
+    "source_id": "10-Q:L903",
+    "kind": "line",
+    "quote": "| 2026 | | 2025 | | % Change | | 2026 | | 2025 | | % Change",
+    "document": "10-Q",
+    "line": 903,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L904": {
+    "source_id": "10-Q:L904",
+    "kind": "line",
+    "quote": "Creative & Marketing Professionals | $ | 4,651 | | | $ | 4,117 | | | 13 | % | | $ | 13,577 | | | $ | 12,058 | | | 13 | %",
+    "document": "10-Q",
+    "line": 904,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L905": {
+    "source_id": "10-Q:L905",
+    "kind": "line",
+    "quote": "Business Professionals & Consumers | 1,905 | | | 1,648 | | | 16 | % | | 5,540 | | | 4,777 | | | 16 | %",
+    "document": "10-Q",
+    "line": 905,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L906": {
+    "source_id": "10-Q:L906",
+    "kind": "line",
+    "quote": "Total customer group subscription revenue | $ | 6,556 | | | $ | 5,765 | | | 14 | % | | $ | 19,117 | | | $ | 16,835 | | | 14 | %",
+    "document": "10-Q",
+    "line": 906,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L907": {
+    "source_id": "10-Q:L907",
+    "kind": "line",
+    "quote": "Increases in subscription revenue for the Creative & Marketing Professionals customer group were driven by strength in Creative Cloud flagship apps and Adobe Experience Manager and agentic web apps, including the contribution from Semrush. Increases in subscription revenue for the Business Professionals & Consumers customer group were driven by strength in Acrobat.",
+    "document": "10-Q",
+    "line": 907,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L908": {
+    "source_id": "10-Q:L908",
+    "kind": "line",
+    "quote": "Product",
+    "document": "10-Q",
+    "line": 908,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L909": {
+    "source_id": "10-Q:L909",
+    "kind": "line",
+    "quote": "Our product revenue is comprised primarily of fees related to licenses for on-premise software purchased on a perpetual basis, for a fixed period of time, or based on usage for certain of our original equipment manufacturer and royalty agreements. We primarily recognize product revenue at the point in time the software is available to the customer, provided all other revenue recognition criteria are met.",
+    "document": "10-Q",
+    "line": 909,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L910": {
+    "source_id": "10-Q:L910",
+    "kind": "line",
+    "quote": "Services and Other",
+    "document": "10-Q",
+    "line": 910,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L911": {
+    "source_id": "10-Q:L911",
+    "kind": "line",
+    "quote": "Our services and other revenue is comprised primarily of fees related to project-based consulting and training, as well as maintenance and support for certain on-premise licenses that are recognized at a point in time and our advertising offerings. We sell our project-based consulting contracts on a time-and-materials or fixed-fee basis. These revenues are recognized as the services are performed for time-and-materials contracts and on a relative performance basis for fixed-fee contracts. Training revenues are recognized as the services are performed. Our maintenance and support offerings, which entitle customers, partners and developers to receive desktop product upgrades and enhancements or technical support, depending on the offering, are generally recognized ratably over the term of the arrangement. Transaction-based advertising revenue is recognized on a usage basis as we satisfy the performance obligations to our customers.",
+    "document": "10-Q",
+    "line": 911,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L912": {
+    "source_id": "10-Q:L912",
+    "kind": "line",
+    "quote": "Geographical Information",
+    "document": "10-Q",
+    "line": 912,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L913": {
+    "source_id": "10-Q:L913",
+    "kind": "line",
+    "quote": "Revenue by geographic area for the three and nine months ended August 28, 2026 and August 29, 2025 were as follows:",
+    "document": "10-Q",
+    "line": 913,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L914": {
+    "source_id": "10-Q:L914",
+    "kind": "line",
+    "quote": "| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 914,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L915": {
+    "source_id": "10-Q:L915",
+    "kind": "line",
+    "quote": "(dollars in millions) | Three Months | | | | Nine Months | |",
+    "document": "10-Q",
+    "line": 915,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L916": {
+    "source_id": "10-Q:L916",
+    "kind": "line",
+    "quote": "| 2026 | | 2025 | | % Change | | 2026 | | 2025 | | % Change",
+    "document": "10-Q",
+    "line": 916,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L917": {
+    "source_id": "10-Q:L917",
+    "kind": "line",
+    "quote": "Americas | $ | 3,974 | | | $ | 3,555 | | | 12 | % | | $ | 11,601 | | | $ | 10,460 | | | 11 | %",
+    "document": "10-Q",
+    "line": 917,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L918": {
+    "source_id": "10-Q:L918",
+    "kind": "line",
+    "quote": "Percentage of total revenue | 59 | % | | 59 | % | | | | 59 | % | | 60 | % | |",
+    "document": "10-Q",
+    "line": 918,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L919": {
+    "source_id": "10-Q:L919",
+    "kind": "line",
+    "quote": "EMEA | 1,852 | | | 1,586 | | | 17 | % | | 5,400 | | | 4,629 | | | 17 | %",
+    "document": "10-Q",
+    "line": 919,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L920": {
+    "source_id": "10-Q:L920",
+    "kind": "line",
+    "quote": "Percentage of total revenue | 27 | % | | 27 | % | | | | 27 | % | | 26 | % | |",
+    "document": "10-Q",
+    "line": 920,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L921": {
+    "source_id": "10-Q:L921",
+    "kind": "line",
+    "quote": "APAC | 934 | | | 847 | | | 10 | % | | 2,775 | | | 2,486 | | | 12 | %",
+    "document": "10-Q",
+    "line": 921,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L922": {
+    "source_id": "10-Q:L922",
+    "kind": "line",
+    "quote": "Percentage of total revenue | 14 | % | | 14 | % | | | | 14 | % | | 14 | % | |",
+    "document": "10-Q",
+    "line": 922,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L923": {
+    "source_id": "10-Q:L923",
+    "kind": "line",
+    "quote": "Total revenue | $ | 6,760 | | | $ | 5,988 | | | 13 | % | | $ | 19,776 | | | $ | 17,575 | | | 13 | %",
+    "document": "10-Q",
+    "line": 923,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L924": {
+    "source_id": "10-Q:L924",
+    "kind": "line",
+    "quote": "Overall revenue during the three and nine months ended August 28, 2026 increased in all geographic regions as compared to the three and nine months ended August 29, 2025. Within each geographic region, the fluctuations in revenue were attributable to the factors noted in the customer group subscription revenue information above.",
+    "document": "10-Q",
+    "line": 924,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L925": {
+    "source_id": "10-Q:L925",
+    "kind": "line",
+    "quote": "Included in the overall change in revenue were impacts associated with foreign currency and our foreign currency hedging program. During the three and nine months ended August 28, 2026 as compared to the three and nine months ended August 29, 2025, the U.S. Dollar primarily weakened against EMEA currencies, which resulted in a net increase in revenue in U.S. Dollar equivalents of approximately $40 million and $280 million in the respective periods. During the three and nine months ended August 28, 2026, our cash flow hedging program resulted in net hedging gains of $10 million and losses of $61 million, respectively, as compared to the year-ago periods.",
+    "document": "10-Q",
+    "line": 925,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L926": {
+    "source_id": "10-Q:L926",
+    "kind": "line",
+    "quote": "30",
+    "document": "10-Q",
+    "line": 926,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L927": {
+    "source_id": "10-Q:L927",
+    "kind": "line",
+    "quote": "Table of Contents",
+    "document": "10-Q",
+    "line": 927,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L928": {
+    "source_id": "10-Q:L928",
+    "kind": "line",
+    "quote": "Cost of Revenue for the Three and Nine Months Ended August 28, 2026 and August 29, 2025",
+    "document": "10-Q",
+    "line": 928,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L929": {
+    "source_id": "10-Q:L929",
+    "kind": "line",
+    "quote": "| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 929,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L930": {
+    "source_id": "10-Q:L930",
+    "kind": "line",
+    "quote": "(dollars in millions) | Three Months | | | | Nine Months | |",
+    "document": "10-Q",
+    "line": 930,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L931": {
+    "source_id": "10-Q:L931",
+    "kind": "line",
+    "quote": "| 2026 | | 2025 | | % Change | | 2026 | | 2025 | | % Change",
+    "document": "10-Q",
+    "line": 931,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L932": {
+    "source_id": "10-Q:L932",
+    "kind": "line",
+    "quote": "Subscription | $ | 633 | | | $ | 510 | | | 24 | % | | $ | 1,759 | | | $ | 1,505 | | | 17 | %",
+    "document": "10-Q",
+    "line": 932,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L933": {
+    "source_id": "10-Q:L933",
+    "kind": "line",
+    "quote": "Percentage of total revenue | 9 | % | | 9 | % | | | | 9 | % | | 9 | % | |",
+    "document": "10-Q",
+    "line": 933,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L934": {
+    "source_id": "10-Q:L934",
+    "kind": "line",
+    "quote": "Product | 5 | | | 5 | | | — | % | | 16 | | | 17 | | | (6) | %",
+    "document": "10-Q",
+    "line": 934,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L935": {
+    "source_id": "10-Q:L935",
+    "kind": "line",
+    "quote": "Percentage of total revenue | * | | * | | | | * | | * | |",
+    "document": "10-Q",
+    "line": 935,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L936": {
+    "source_id": "10-Q:L936",
+    "kind": "line",
+    "quote": "Services and other | 125 | | | 127 | | | (2) | % | | 367 | | | 380 | | | (3) | %",
+    "document": "10-Q",
+    "line": 936,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L937": {
+    "source_id": "10-Q:L937",
+    "kind": "line",
+    "quote": "Percentage of total revenue | 2 | % | | 2 | % | | | | 2 | % | | 2 | % | |",
+    "document": "10-Q",
+    "line": 937,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L938": {
+    "source_id": "10-Q:L938",
+    "kind": "line",
+    "quote": "Total cost of revenue | $ | 763 | | | $ | 642 | | | 19 | % | | $ | 2,142 | | | $ | 1,902 | | | 13 | %",
+    "document": "10-Q",
+    "line": 938,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L939": {
+    "source_id": "10-Q:L939",
+    "kind": "line",
+    "quote": "_________________________________________",
+    "document": "10-Q",
+    "line": 939,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L940": {
+    "source_id": "10-Q:L940",
+    "kind": "line",
+    "quote": "(*) Percentage is less than 1%.",
+    "document": "10-Q",
+    "line": 940,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L941": {
+    "source_id": "10-Q:L941",
+    "kind": "line",
+    "quote": "Subscription",
+    "document": "10-Q",
+    "line": 941,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L942": {
+    "source_id": "10-Q:L942",
+    "kind": "line",
+    "quote": "Cost of subscription revenue consists primarily of third-party hosting services and data center costs, including expenses related to operating our network infrastructure and AI inferencing costs. Cost of subscription revenue also includes compensation costs associated with network operations, implementation, account management and technical support personnel, royalty fees, software costs and amortization of certain intangible assets.",
+    "document": "10-Q",
+    "line": 942,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L943": {
+    "source_id": "10-Q:L943",
+    "kind": "line",
+    "quote": "Cost of subscription revenue increased during the three and nine months ended August 28, 2026 as compared to the three and nine months ended August 29, 2025 primarily due to the following:",
+    "document": "10-Q",
+    "line": 943,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L944": {
+    "source_id": "10-Q:L944",
+    "kind": "line",
+    "quote": "| | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 944,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L945": {
+    "source_id": "10-Q:L945",
+    "kind": "line",
+    "quote": "| Components of % Change 2026-2025 QTD | | Components of % Change 2026-2025 YTD",
+    "document": "10-Q",
+    "line": 945,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L946": {
+    "source_id": "10-Q:L946",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 946,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L947": {
+    "source_id": "10-Q:L947",
+    "kind": "line",
+    "quote": "Hosting services and data center costs | 22 | % | | 17 | %",
+    "document": "10-Q",
+    "line": 947,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L948": {
+    "source_id": "10-Q:L948",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 948,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L949": {
+    "source_id": "10-Q:L949",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 949,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L950": {
+    "source_id": "10-Q:L950",
+    "kind": "line",
+    "quote": "Compensation costs | 5 | | | 4 |",
+    "document": "10-Q",
+    "line": 950,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L951": {
+    "source_id": "10-Q:L951",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 951,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L952": {
+    "source_id": "10-Q:L952",
+    "kind": "line",
+    "quote": "Amortization of intangibles | (5) | | | (6) |",
+    "document": "10-Q",
+    "line": 952,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L953": {
+    "source_id": "10-Q:L953",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 953,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L954": {
+    "source_id": "10-Q:L954",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 954,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L955": {
+    "source_id": "10-Q:L955",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 955,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L956": {
+    "source_id": "10-Q:L956",
+    "kind": "line",
+    "quote": "Various individually insignificant items | 2 | | | 2 |",
+    "document": "10-Q",
+    "line": 956,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L957": {
+    "source_id": "10-Q:L957",
+    "kind": "line",
+    "quote": "Total change | 24 | % | | 17 | %",
+    "document": "10-Q",
+    "line": 957,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L958": {
+    "source_id": "10-Q:L958",
+    "kind": "line",
+    "quote": "Product",
+    "document": "10-Q",
+    "line": 958,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L959": {
+    "source_id": "10-Q:L959",
+    "kind": "line",
+    "quote": "Cost of product revenue is primarily comprised of third-party royalties, localization costs and costs associated with the manufacturing of our products.",
+    "document": "10-Q",
+    "line": 959,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L960": {
+    "source_id": "10-Q:L960",
+    "kind": "line",
+    "quote": "Services and Other",
+    "document": "10-Q",
+    "line": 960,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L961": {
+    "source_id": "10-Q:L961",
+    "kind": "line",
+    "quote": "Cost of services and other revenue is primarily comprised of compensation and contracted costs incurred to provide consulting services, training and product support, and hosting services and data center costs.",
+    "document": "10-Q",
+    "line": 961,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L962": {
+    "source_id": "10-Q:L962",
+    "kind": "line",
+    "quote": "31",
+    "document": "10-Q",
+    "line": 962,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L963": {
+    "source_id": "10-Q:L963",
+    "kind": "line",
+    "quote": "Table of Contents",
+    "document": "10-Q",
+    "line": 963,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L964": {
+    "source_id": "10-Q:L964",
+    "kind": "line",
+    "quote": "Operating Expenses for the Three and Nine Months Ended August 28, 2026 and August 29, 2025",
+    "document": "10-Q",
+    "line": 964,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L965": {
+    "source_id": "10-Q:L965",
+    "kind": "line",
+    "quote": "| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 965,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L966": {
+    "source_id": "10-Q:L966",
+    "kind": "line",
+    "quote": "(dollars in millions) | Three Months | | | | Nine Months | |",
+    "document": "10-Q",
+    "line": 966,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L967": {
+    "source_id": "10-Q:L967",
+    "kind": "line",
+    "quote": "| 2026 | | 2025 | | % Change | | 2026 | | 2025 | | % Change",
+    "document": "10-Q",
+    "line": 967,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L968": {
+    "source_id": "10-Q:L968",
+    "kind": "line",
+    "quote": "Research and development | $ | 1,288 | | | $ | 1,088 | | | 18 | % | | $ | 3,596 | | | $ | 3,196 | | | 13 | %",
+    "document": "10-Q",
+    "line": 968,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L969": {
+    "source_id": "10-Q:L969",
+    "kind": "line",
+    "quote": "Percentage of total revenue | 19 | % | | 18 | % | | | | 18 | % | | 18 | % | |",
+    "document": "10-Q",
+    "line": 969,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L970": {
+    "source_id": "10-Q:L970",
+    "kind": "line",
+    "quote": "Sales and marketing | 1,827 | | | 1,639 | | | 11 | % | | 5,419 | | | 4,760 | | | 14 | %",
+    "document": "10-Q",
+    "line": 970,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L971": {
+    "source_id": "10-Q:L971",
+    "kind": "line",
+    "quote": "Percentage of total revenue | 27 | % | | 27 | % | | | | 27 | % | | 27 | % | |",
+    "document": "10-Q",
+    "line": 971,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L972": {
+    "source_id": "10-Q:L972",
+    "kind": "line",
+    "quote": "General and administrative | 488 | | | 408 | | | 20 | % | | 1,497 | | | 1,152 | | | 30 | %",
+    "document": "10-Q",
+    "line": 972,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L973": {
+    "source_id": "10-Q:L973",
+    "kind": "line",
+    "quote": "Percentage of total revenue | 7 | % | | 7 | % | | | | 8 | % | | 7 | % | |",
+    "document": "10-Q",
+    "line": 973,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L974": {
+    "source_id": "10-Q:L974",
+    "kind": "line",
+    "quote": "| | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 974,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L975": {
+    "source_id": "10-Q:L975",
+    "kind": "line",
+    "quote": "| | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 975,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L976": {
+    "source_id": "10-Q:L976",
+    "kind": "line",
+    "quote": "| | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 976,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L977": {
+    "source_id": "10-Q:L977",
+    "kind": "line",
+    "quote": "| | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 977,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L978": {
+    "source_id": "10-Q:L978",
+    "kind": "line",
+    "quote": "Amortization of intangibles | 40 | | | 38 | | | 5 | % | | 112 | | | 120 | | | (7) | %",
+    "document": "10-Q",
+    "line": 978,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L979": {
+    "source_id": "10-Q:L979",
+    "kind": "line",
+    "quote": "Percentage of total revenue | 1 | % | | 1 | % | | | | 1 | % | | 1 | % | |",
+    "document": "10-Q",
+    "line": 979,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L980": {
+    "source_id": "10-Q:L980",
+    "kind": "line",
+    "quote": "Total operating expenses | $ | 3,643 | | | $ | 3,173 | | | 15 | % | | $ | 10,624 | | | $ | 9,228 | | | 15 | %",
+    "document": "10-Q",
+    "line": 980,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L981": {
+    "source_id": "10-Q:L981",
+    "kind": "line",
+    "quote": "Research and Development",
+    "document": "10-Q",
+    "line": 981,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L982": {
+    "source_id": "10-Q:L982",
+    "kind": "line",
+    "quote": "Research and development expenses consist primarily of compensation and contracted costs associated with software development, third-party hosting services and data center costs including AI training costs, related facilities costs and expenses associated with computer equipment and software used in development activities.",
+    "document": "10-Q",
+    "line": 982,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L983": {
+    "source_id": "10-Q:L983",
+    "kind": "line",
+    "quote": "Research and development expenses increased during the three and nine months ended August 28, 2026 as compared to the three and nine months ended August 29, 2025 primarily due to increases in compensation costs and, to a lesser extent, hosting services and data center costs.",
+    "document": "10-Q",
+    "line": 983,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L984": {
+    "source_id": "10-Q:L984",
+    "kind": "line",
+    "quote": "Investments in research and development, including the recruiting and hiring of software developers, are critical to remain competitive in the marketplace and are directly related to continued timely development of new and enhanced offerings and solutions. We will continue to focus on long-term opportunities available in our end markets and make significant investments in the development of our subscription and service offerings, apps and tools.",
+    "document": "10-Q",
+    "line": 984,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L985": {
+    "source_id": "10-Q:L985",
+    "kind": "line",
+    "quote": "Sales and Marketing",
+    "document": "10-Q",
+    "line": 985,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L986": {
+    "source_id": "10-Q:L986",
+    "kind": "line",
+    "quote": "Sales and marketing expenses consist primarily of compensation costs, amortization of contract acquisition costs, including sales commissions, travel expenses and related facilities costs for our sales, marketing, order management and global supply chain management personnel. Sales and marketing expenses also include the costs of programs aimed at increasing revenue, such as advertising, trade shows and events, public relations and other market development programs.",
+    "document": "10-Q",
+    "line": 986,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L987": {
+    "source_id": "10-Q:L987",
+    "kind": "line",
+    "quote": "Sales and marketing expenses increased during the three and nine months ended August 28, 2026 as compared to the three and nine months ended August 29, 2025 primarily due to increases in advertising expenses and compensation costs.",
+    "document": "10-Q",
+    "line": 987,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L988": {
+    "source_id": "10-Q:L988",
+    "kind": "line",
+    "quote": "General and Administrative",
+    "document": "10-Q",
+    "line": 988,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L989": {
+    "source_id": "10-Q:L989",
+    "kind": "line",
+    "quote": "General and administrative expenses consist primarily of compensation and contracted costs, travel expenses and related facilities costs for our finance, facilities, human resources, legal, information services and executive personnel. General and administrative expenses also include outside legal and accounting fees, expenses associated with computer equipment and software used in the administration of the business, impairment of goodwill, charitable contributions, provision for bad debts and various forms of insurance.",
+    "document": "10-Q",
+    "line": 989,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L990": {
+    "source_id": "10-Q:L990",
+    "kind": "line",
+    "quote": "32",
+    "document": "10-Q",
+    "line": 990,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L991": {
+    "source_id": "10-Q:L991",
+    "kind": "line",
+    "quote": "Table of Contents",
+    "document": "10-Q",
+    "line": 991,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L992": {
+    "source_id": "10-Q:L992",
+    "kind": "line",
+    "quote": "General and administrative expenses increased during the three and nine months ended August 28, 2026 as compared to the three and nine months ended August 29, 2025 due to the following:",
+    "document": "10-Q",
+    "line": 992,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L993": {
+    "source_id": "10-Q:L993",
+    "kind": "line",
+    "quote": "| | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 993,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L994": {
+    "source_id": "10-Q:L994",
+    "kind": "line",
+    "quote": "| Components of % Change 2026-2025 QTD | | Components of % Change 2026-2025 YTD",
+    "document": "10-Q",
+    "line": 994,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L995": {
+    "source_id": "10-Q:L995",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 995,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L996": {
+    "source_id": "10-Q:L996",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 996,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L997": {
+    "source_id": "10-Q:L997",
+    "kind": "line",
+    "quote": "Compensation costs | 7 | % | | 7 | %",
+    "document": "10-Q",
+    "line": 997,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L998": {
+    "source_id": "10-Q:L998",
+    "kind": "line",
+    "quote": "Professional and consulting fees | 7 | | | 2 |",
+    "document": "10-Q",
+    "line": 998,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L999": {
+    "source_id": "10-Q:L999",
+    "kind": "line",
+    "quote": "Software licenses | 5 | | | 5 |",
+    "document": "10-Q",
+    "line": 999,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1000": {
+    "source_id": "10-Q:L1000",
+    "kind": "line",
+    "quote": "Loss contingency | — | | | 8 |",
+    "document": "10-Q",
+    "line": 1000,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1001": {
+    "source_id": "10-Q:L1001",
+    "kind": "line",
+    "quote": "Impairment of goodwill | — | | | 6 |",
+    "document": "10-Q",
+    "line": 1001,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1002": {
+    "source_id": "10-Q:L1002",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 1002,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1003": {
+    "source_id": "10-Q:L1003",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 1003,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1004": {
+    "source_id": "10-Q:L1004",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 1004,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1005": {
+    "source_id": "10-Q:L1005",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 1005,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1006": {
+    "source_id": "10-Q:L1006",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 1006,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1007": {
+    "source_id": "10-Q:L1007",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 1007,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1008": {
+    "source_id": "10-Q:L1008",
+    "kind": "line",
+    "quote": "| | |",
+    "document": "10-Q",
+    "line": 1008,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1009": {
+    "source_id": "10-Q:L1009",
+    "kind": "line",
+    "quote": "Various individually insignificant items | 1 | | | 2 |",
+    "document": "10-Q",
+    "line": 1009,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1010": {
+    "source_id": "10-Q:L1010",
+    "kind": "line",
+    "quote": "Total change | 20 | % | | 30 | %",
+    "document": "10-Q",
+    "line": 1010,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1011": {
+    "source_id": "10-Q:L1011",
+    "kind": "line",
+    "quote": "During the nine months ended August 28, 2026, we recorded a goodwill impairment charge related to our Publishing & Advertising reporting unit. During the nine months ended August 28, 2026, we also incurred loss contingencies associated with a legal settlement and other legal matters. See Note 13 for further details regarding the legal s ettlement.",
+    "document": "10-Q",
+    "line": 1011,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1012": {
+    "source_id": "10-Q:L1012",
+    "kind": "line",
+    "quote": "Non-Operating Income (Expense), Net for the Three and Nine Months Ended August 28, 2026 and August 29, 2025",
+    "document": "10-Q",
+    "line": 1012,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1013": {
+    "source_id": "10-Q:L1013",
+    "kind": "line",
+    "quote": "| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 1013,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1014": {
+    "source_id": "10-Q:L1014",
+    "kind": "line",
+    "quote": "(dollars in millions) | Three Months | | | | Nine Months | |",
+    "document": "10-Q",
+    "line": 1014,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1015": {
+    "source_id": "10-Q:L1015",
+    "kind": "line",
+    "quote": "| 2026 | | 2025 | | % Change | | 2026 | | 2025 | | % Change",
+    "document": "10-Q",
+    "line": 1015,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1016": {
+    "source_id": "10-Q:L1016",
+    "kind": "line",
+    "quote": "Interest expense | $ | (66) | | | $ | (67) | | | (1) | % | | $ | (194) | | | $ | (197) | | | (2) | %",
+    "document": "10-Q",
+    "line": 1016,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1017": {
+    "source_id": "10-Q:L1017",
+    "kind": "line",
+    "quote": "| | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 1017,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1018": {
+    "source_id": "10-Q:L1018",
+    "kind": "line",
+    "quote": "Investment gains (losses), net | 21 | | | 23 | | | ** | | 44 | | | 31 | | | **",
+    "document": "10-Q",
+    "line": 1018,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1019": {
+    "source_id": "10-Q:L1019",
+    "kind": "line",
+    "quote": "| | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 1019,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1020": {
+    "source_id": "10-Q:L1020",
+    "kind": "line",
+    "quote": "Other income (expense), net | 48 | | | 58 | | | (17) | % | | 157 | | | 191 | | | (18) | %",
+    "document": "10-Q",
+    "line": 1020,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1021": {
+    "source_id": "10-Q:L1021",
+    "kind": "line",
+    "quote": "| | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 1021,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1022": {
+    "source_id": "10-Q:L1022",
+    "kind": "line",
+    "quote": "Total non-operating income (expense), net | $ | 3 | | | $ | 14 | | | ** | | $ | 7 | | | $ | 25 | | | **",
+    "document": "10-Q",
+    "line": 1022,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1023": {
+    "source_id": "10-Q:L1023",
+    "kind": "line",
+    "quote": "_________________________________________",
+    "document": "10-Q",
+    "line": 1023,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1024": {
+    "source_id": "10-Q:L1024",
+    "kind": "line",
+    "quote": "(**) Percentage is not meaningful.",
+    "document": "10-Q",
+    "line": 1024,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1025": {
+    "source_id": "10-Q:L1025",
+    "kind": "line",
+    "quote": "Interest Expense",
+    "document": "10-Q",
+    "line": 1025,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1026": {
+    "source_id": "10-Q:L1026",
+    "kind": "line",
+    "quote": "Interest expense represents interest associated with our debt instruments. Interest on our senior notes is payable semi-annually, in arrears. Floating interest payments on our interest rate swaps are paid quarterly. The fixed-rate interest receivable on the swaps is received semi-annually concurrent with the senior notes interest payments. See Notes 6 and 14 for further details regarding our interest rate swaps and debt, respectively .",
+    "document": "10-Q",
+    "line": 1026,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1027": {
+    "source_id": "10-Q:L1027",
+    "kind": "line",
+    "quote": "Investment Gains (Losses), Net",
+    "document": "10-Q",
+    "line": 1027,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1028": {
+    "source_id": "10-Q:L1028",
+    "kind": "line",
+    "quote": "Investment gains (losses), net consists principally of unrealized holding gains and losses associated with our deferred compensation plan assets, and gains and losses associated with our direct investments in privately held companies.",
+    "document": "10-Q",
+    "line": 1028,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1029": {
+    "source_id": "10-Q:L1029",
+    "kind": "line",
+    "quote": "Other Income (Expense), Net",
+    "document": "10-Q",
+    "line": 1029,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1030": {
+    "source_id": "10-Q:L1030",
+    "kind": "line",
+    "quote": "Other income (expense), net consists primarily of interest earned on cash, cash equivalents and short-term fixed income investments. Other income (expense), net also includes realized gains and losses on fixed income investments and foreign exchange gains and losses.",
+    "document": "10-Q",
+    "line": 1030,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1031": {
+    "source_id": "10-Q:L1031",
+    "kind": "line",
+    "quote": "Other income (expense), net decreased during the three and nine months ended August 28, 2026 as compared to the three and nine months ended August 29, 2025 primarily due to decreases in interest income driven by lower average overall cash balances.",
+    "document": "10-Q",
+    "line": 1031,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1032": {
+    "source_id": "10-Q:L1032",
+    "kind": "line",
+    "quote": "33",
+    "document": "10-Q",
+    "line": 1032,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1033": {
+    "source_id": "10-Q:L1033",
+    "kind": "line",
+    "quote": "Table of Contents",
+    "document": "10-Q",
+    "line": 1033,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1034": {
+    "source_id": "10-Q:L1034",
+    "kind": "line",
+    "quote": "Provision for Income Taxes for the Three and Nine Months Ended August 28, 2026 and August 29, 2025",
+    "document": "10-Q",
+    "line": 1034,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1035": {
+    "source_id": "10-Q:L1035",
+    "kind": "line",
+    "quote": "| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 1035,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1036": {
+    "source_id": "10-Q:L1036",
+    "kind": "line",
+    "quote": "(dollars in millions) | Three Months | | | | Nine Months | |",
+    "document": "10-Q",
+    "line": 1036,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1037": {
+    "source_id": "10-Q:L1037",
+    "kind": "line",
+    "quote": "| 2026 | | 2025 | | % Change | | 2026 | | 2025 | | % Change",
+    "document": "10-Q",
+    "line": 1037,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1038": {
+    "source_id": "10-Q:L1038",
+    "kind": "line",
+    "quote": "Provision for income taxes | $ | 530 | | | $ | 415 | | | 28 | % | | $ | 1,589 | | | $ | 1,196 | | | 33 | %",
+    "document": "10-Q",
+    "line": 1038,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1039": {
+    "source_id": "10-Q:L1039",
+    "kind": "line",
+    "quote": "| | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 1039,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1040": {
+    "source_id": "10-Q:L1040",
+    "kind": "line",
+    "quote": "Effective tax rate | 22 | % | | 19 | % | | | | 23 | % | | 18 | % | |",
+    "document": "10-Q",
+    "line": 1040,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1041": {
+    "source_id": "10-Q:L1041",
+    "kind": "line",
+    "quote": "Our effective tax rate increased by approximately three percentage points for the three months ended August 28, 2026, as compared to the three months ended August 29, 2025, primarily due to a decrease in the net tax benefit from effects of non-U.S. operations and an increase in the net tax expense related to stock-based compensation. Our effective tax rate increased by approximately five percentage points for the nine months ended August 28, 2026, as compared to the nine months ended August 29, 2025, primarily due to a decrease in the net tax benefit from effects of non-U.S. operations, an increase in the net tax expense related to stock-based compensation in the current year, and an increase in the anticipated benefit from a foreign tax asset in the prior year.",
+    "document": "10-Q",
+    "line": 1041,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1042": {
+    "source_id": "10-Q:L1042",
+    "kind": "line",
+    "quote": "Our effective tax rates for the three and nine months ended August 28, 2026 were higher than the U.S. federal statutory tax rate of 21% primarily due to state taxes and a net tax expense related to stock-based compensation, partially offset by net tax benefits from the effects of non-U.S. operations and the U.S. federal research tax credit.",
+    "document": "10-Q",
+    "line": 1042,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1043": {
+    "source_id": "10-Q:L1043",
+    "kind": "line",
+    "quote": "We recognize deferred tax assets to the extent that we believe these assets are more likely than not to be realized based on evaluation of all available positive and negative evidence. On the basis of this evaluation, we continue to maintain a valuation allowance to reduce our deferred tax assets to the amount realizable. The total valuation allowance was $799 million as of August 28, 2026, primarily related to certain U.S. state and federal credits and capital loss carryforwards.",
+    "document": "10-Q",
+    "line": 1043,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1044": {
+    "source_id": "10-Q:L1044",
+    "kind": "line",
+    "quote": "We are a U.S.-based multinational company subject to tax in multiple domestic and foreign tax jurisdictions. The current U.S. tax law subjects the earnings of certain foreign subsidiaries to U.S. tax and generally allows an exemption from taxation for distributions from foreign subsidiaries.",
+    "document": "10-Q",
+    "line": 1044,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1045": {
+    "source_id": "10-Q:L1045",
+    "kind": "line",
+    "quote": "In the current global tax policy environment, the domestic and foreign governing bodies continue to consider, and in some cases introduce, changes in regulations applicable to corporate multinationals such as Adobe. As regulations are issued, we account for finalized regulations in the period of enactment.",
+    "document": "10-Q",
+    "line": 1045,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1046": {
+    "source_id": "10-Q:L1046",
+    "kind": "line",
+    "quote": "The Organization for Economic Cooperation and Development introduced an international tax framework that provides for a global minimum tax of 15% for large multinational companies. The framework and guidance do not have a material impact on our effective rates for income taxes or cash taxes paid. We continue to monitor developments and evaluate impacts, if any, of these rules on our results of operations and cash flows.",
+    "document": "10-Q",
+    "line": 1046,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1047": {
+    "source_id": "10-Q:L1047",
+    "kind": "line",
+    "quote": "On July 4, 2025, the One Big Beautiful Bill Act (“2025 U.S. Tax Act”) was enacted in the United States. Among the changes, the 2025 U.S. Tax Act restores immediate expensing of domestic research and development costs and modifies certain international provisions effective for us starting in fiscal 2026 and 2027, respectively. We anticipate a reduction to our effective rates for cash taxes paid for fiscal 2026 and beyond.",
+    "document": "10-Q",
+    "line": 1047,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1048": {
+    "source_id": "10-Q:L1048",
+    "kind": "line",
+    "quote": "Accounting for Uncertainty in Income Taxes",
+    "document": "10-Q",
+    "line": 1048,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1049": {
+    "source_id": "10-Q:L1049",
+    "kind": "line",
+    "quote": "The gross liabilities for unrecognized tax benefits excluding interest and penalties were $755 million and $715 million as of August 28, 2026 and August 29, 2025, respectively. If the total unrecognized tax benefits as of August 28, 2026 and August 29, 2025 were recognized, $576 million and $542 million would decrease the respective effective tax rates.",
+    "document": "10-Q",
+    "line": 1049,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1050": {
+    "source_id": "10-Q:L1050",
+    "kind": "line",
+    "quote": "As of August 28, 2026 and August 29, 2025, the combined amounts of accrued interest and penalties included in long-term income taxes payable related to tax positions taken on our tax returns were not material.",
+    "document": "10-Q",
+    "line": 1050,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1051": {
+    "source_id": "10-Q:L1051",
+    "kind": "line",
+    "quote": "The timing of the resolution of income tax examinations is highly uncertain as are the amounts and timing of tax payments that are part of any audit settlement process. These events could cause large fluctuations in the balance sheet classification of our tax assets and liabilities. We believe that within the next 12 months, it is reasonably possible that either certain audits will conclude or statutes of limitations on certain income tax examination periods will expire, or both.",
+    "document": "10-Q",
+    "line": 1051,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1052": {
+    "source_id": "10-Q:L1052",
+    "kind": "line",
+    "quote": "Our future effective tax rates may be materially affected by changes in the tax rates in jurisdictions where our income is earned, changes in jurisdictions in which our profits are determined to be earned and taxed, changes in the valuation of our deferred tax assets and liabilities, changes in or interpretation of tax rules and regulations in the jurisdictions in which we do business, or unexpected changes in business and market conditions that could reduce certain tax benefits.",
+    "document": "10-Q",
+    "line": 1052,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1053": {
+    "source_id": "10-Q:L1053",
+    "kind": "line",
+    "quote": "34",
+    "document": "10-Q",
+    "line": 1053,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1054": {
+    "source_id": "10-Q:L1054",
+    "kind": "line",
+    "quote": "Table of Contents",
+    "document": "10-Q",
+    "line": 1054,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1055": {
+    "source_id": "10-Q:L1055",
+    "kind": "line",
+    "quote": "In addition, tax laws in the United States as well as other countries and jurisdictions in which we conduct business are subject to change as new laws are passed and/or new interpretations are made available. These countries, governmental bodies, such as the European Commission of the European Union, and intergovernmental economic organizations, such as the Organization for Economic Cooperation and Development, have made and/or could make other unprecedented assertions about how taxation is determined and, in some cases, have proposed or enacted new laws that are contrary to the way in which rules and regulations have historically been interpreted and applied. Changes in our operating landscape, such as changes in laws or interpretations of tax rules, have in the past and may in the future adversely affect our effective tax rates and/or cause us to respond by making changes to our business structure, which could adversely affect our operations and financial results.",
+    "document": "10-Q",
+    "line": 1055,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1056": {
+    "source_id": "10-Q:L1056",
+    "kind": "line",
+    "quote": "Moreover, we are subject to the examination of our income tax returns by domestic and foreign tax authorities. We regularly assess the likelihood of outcomes resulting from these examinations to determine the adequacy of our provision for income taxes and have reserved for potential adjustments that may result from these examinations. Our policy is to record interest and penalties related to unrecognized tax benefits in income tax expense. While we believe our tax estimates are reasonable, we cannot provide assurance that the final determination of any of these examinations will not have an adverse effect on our financial position and results of operations.",
+    "document": "10-Q",
+    "line": 1056,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1057": {
+    "source_id": "10-Q:L1057",
+    "kind": "line",
+    "quote": "LIQUIDITY AND CAPITAL RESOURCES",
+    "document": "10-Q",
+    "line": 1057,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1058": {
+    "source_id": "10-Q:L1058",
+    "kind": "line",
+    "quote": "Cash Flows",
+    "document": "10-Q",
+    "line": 1058,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1059": {
+    "source_id": "10-Q:L1059",
+    "kind": "line",
+    "quote": "Our primary source of cash is receipts from revenue. Other customary sources of cash include proceeds from maturities and sales of short-term investments and issuance of debt instruments. Our primary uses of cash are general business expenses including payroll and related benefits costs, income taxes, marketing and third-party hosting services, as well as our stock repurchase program as described below. Other customary uses of cash include purchases of short-term investments, property and equipment, payments for taxes related to net share settlement of equity awards, repayment of debt instruments and business acquisitions.",
+    "document": "10-Q",
+    "line": 1059,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1060": {
+    "source_id": "10-Q:L1060",
+    "kind": "line",
+    "quote": "This data should be read in conjunction with our condensed consolidated statements of cash flows.",
+    "document": "10-Q",
+    "line": 1060,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1061": {
+    "source_id": "10-Q:L1061",
+    "kind": "line",
+    "quote": "| | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 1061,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1062": {
+    "source_id": "10-Q:L1062",
+    "kind": "line",
+    "quote": "| As of",
+    "document": "10-Q",
+    "line": 1062,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1063": {
+    "source_id": "10-Q:L1063",
+    "kind": "line",
+    "quote": "(in millions) | August 28, 2026 | | November 28, 2025",
+    "document": "10-Q",
+    "line": 1063,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1064": {
+    "source_id": "10-Q:L1064",
+    "kind": "line",
+    "quote": "Cash and cash equivalents | $ | 4,359 | | | $ | 5,431 |",
+    "document": "10-Q",
+    "line": 1064,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1065": {
+    "source_id": "10-Q:L1065",
+    "kind": "line",
+    "quote": "Short-term investments | $ | 1,280 | | | $ | 1,164 |",
+    "document": "10-Q",
+    "line": 1065,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1066": {
+    "source_id": "10-Q:L1066",
+    "kind": "line",
+    "quote": "Working capital | $ | (2,730) | | | $ | (37) |",
+    "document": "10-Q",
+    "line": 1066,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1067": {
+    "source_id": "10-Q:L1067",
+    "kind": "line",
+    "quote": "Stockholders’ equity | $ | 11,764 | | | $ | 11,623 |",
+    "document": "10-Q",
+    "line": 1067,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1068": {
+    "source_id": "10-Q:L1068",
+    "kind": "line",
+    "quote": "A summary of our cash flows is as follows:",
+    "document": "10-Q",
+    "line": 1068,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1069": {
+    "source_id": "10-Q:L1069",
+    "kind": "line",
+    "quote": "| | | | | | | | | | |",
+    "document": "10-Q",
+    "line": 1069,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1070": {
+    "source_id": "10-Q:L1070",
+    "kind": "line",
+    "quote": "| Nine Months Ended",
+    "document": "10-Q",
+    "line": 1070,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1071": {
+    "source_id": "10-Q:L1071",
+    "kind": "line",
+    "quote": "(in millions) | August 28, 2026 | | August 29, 2025",
+    "document": "10-Q",
+    "line": 1071,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1072": {
+    "source_id": "10-Q:L1072",
+    "kind": "line",
+    "quote": "Net cash provided by operating activities | $ | 7,646 | | | $ | 6,871 |",
+    "document": "10-Q",
+    "line": 1072,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1073": {
+    "source_id": "10-Q:L1073",
+    "kind": "line",
+    "quote": "Net cash used for investing activities | (1,908) | | | (1,041) |",
+    "document": "10-Q",
+    "line": 1073,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1074": {
+    "source_id": "10-Q:L1074",
+    "kind": "line",
+    "quote": "Net cash used for financing activities | (6,814) | | | (8,505) |",
+    "document": "10-Q",
+    "line": 1074,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1075": {
+    "source_id": "10-Q:L1075",
+    "kind": "line",
+    "quote": "Effect of foreign currency exchange rates on cash and cash equivalents | 4 | | | 44 |",
+    "document": "10-Q",
+    "line": 1075,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1076": {
+    "source_id": "10-Q:L1076",
+    "kind": "line",
+    "quote": "Net change in cash and cash equivalents | $ | (1,072) | | | $ | (2,631) |",
+    "document": "10-Q",
+    "line": 1076,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1077": {
+    "source_id": "10-Q:L1077",
+    "kind": "line",
+    "quote": "Cash Flows from Operating Activities",
+    "document": "10-Q",
+    "line": 1077,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1078": {
+    "source_id": "10-Q:L1078",
+    "kind": "line",
+    "quote": "Net cash provided by operating activities of $7.65 billion for the nine months ended August 28, 2026 was primarily comprised of net income adjusted for the net effect of non-cash items. Working capital sources of cash included decreases in trade receivables driven by strong cash collections. The primary working capital uses of cash included increases in prepaid expenses and other assets and decreases in accrued expenses and other liabilities.",
+    "document": "10-Q",
+    "line": 1078,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1079": {
+    "source_id": "10-Q:L1079",
+    "kind": "line",
+    "quote": "Cash Flows from Investing Activities",
+    "document": "10-Q",
+    "line": 1079,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1080": {
+    "source_id": "10-Q:L1080",
+    "kind": "line",
+    "quote": "Net cash used for investing activities of $1.91 billion for the nine months ended August 28, 2026 was primarily due to our acquisition of Semrush in the second quarter of fiscal 2026, ongoing capital expenditures and purchases of short-term investments, net of proceeds from maturities of short-term investments. See Note 3 for further details regarding this acquisition.",
+    "document": "10-Q",
+    "line": 1080,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1081": {
+    "source_id": "10-Q:L1081",
+    "kind": "line",
+    "quote": "35",
+    "document": "10-Q",
+    "line": 1081,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1082": {
+    "source_id": "10-Q:L1082",
+    "kind": "line",
+    "quote": "Table of Contents",
+    "document": "10-Q",
+    "line": 1082,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1083": {
+    "source_id": "10-Q:L1083",
+    "kind": "line",
+    "quote": "Cash Flows from Financing Activities",
+    "document": "10-Q",
+    "line": 1083,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1084": {
+    "source_id": "10-Q:L1084",
+    "kind": "line",
+    "quote": "Net cash used for financing activities of $6.81 billion for the nine months ended August 28, 2026 was primarily due to payments for our common stock repurchases. See the section titled “Stock Repurchase Program” below.",
+    "document": "10-Q",
+    "line": 1084,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1085": {
+    "source_id": "10-Q:L1085",
+    "kind": "line",
+    "quote": "Liquidity and Capital Resources Considerations",
+    "document": "10-Q",
+    "line": 1085,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1086": {
+    "source_id": "10-Q:L1086",
+    "kind": "line",
+    "quote": "Our existing cash, cash equivalents and investment balances may fluctuate during fiscal 2026 due to changes in our planned cash outlay.",
+    "document": "10-Q",
+    "line": 1086,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1087": {
+    "source_id": "10-Q:L1087",
+    "kind": "line",
+    "quote": "Cash from operations could also be affected by various risks and uncertainties, including, but not limited to, risks detailed in the section titled “Risk Factors” in Part II, Item 1A of this report. Based on our current business plan and revenue prospects, we believe that our existing cash, cash equivalents and short-term investment balances, our anticipated cash flows from operations and our available revolving credit facility will be sufficient to meet our working capital, operating resource expenditure and capital expenditure requirements for the next twelve months and for the foreseeable future.",
+    "document": "10-Q",
+    "line": 1087,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1088": {
+    "source_id": "10-Q:L1088",
+    "kind": "line",
+    "quote": "Our cash equivalent and short-term investment portfolio as of August 28, 2026 consisted of money market funds, corporate debt securities, U.S. Treasury securities, time deposits and other investments.",
+    "document": "10-Q",
+    "line": 1088,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1089": {
+    "source_id": "10-Q:L1089",
+    "kind": "line",
+    "quote": "We expect to continue our investing activities, including short-term and long-term investments, purchases of computer and server hardware to operate our network infrastructure, sales and marketing, product support and administrative staff. Furthermore, cash reserves may be used to repurchase stock under our stock repurchase program and to strategically acquire companies, products or technologies that are complementary to our business.",
+    "document": "10-Q",
+    "line": 1089,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1090": {
+    "source_id": "10-Q:L1090",
+    "kind": "line",
+    "quote": "On June 24, 2026, we entered into a definitive agreement to acquire Topaz Labs Inc., a privately-held AI company specializing in video and image enhancement models, for approximately $340 million, primarily in cash consideration, subject to customary purchase price adjustments. The transaction is subject to regulatory approvals and customary closing conditions and is expected to close in the fourth quarter of fiscal 2026. We expect to finance the acquisition using cash on hand.",
+    "document": "10-Q",
+    "line": 1090,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1091": {
+    "source_id": "10-Q:L1091",
+    "kind": "line",
+    "quote": "Revolving Credit Agreement",
+    "document": "10-Q",
+    "line": 1091,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1092": {
+    "source_id": "10-Q:L1092",
+    "kind": "line",
+    "quote": "We have a $1.5 billion senior unsecured revolving credit agreement (the “Revolving Credit Agreement”) with a syndicate of lenders, providing for loans to us and certain of our subsidiaries through June 30, 2027. Subject to the agreement of lenders, we may obtain up to an additional $500 million in commitments, for a maximum aggregate commitment of $2 billion. As of August 28, 2026, there were no outstanding borrowings under the Revolving Credit Agreement and the entire $1.5 billion credit line remains available for borrowing. Under the terms of our Revolving Credit Agreement, we are not prohibited from paying cash dividends unless payment would trigger an event of default or if one currently exists.",
+    "document": "10-Q",
+    "line": 1092,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1093": {
+    "source_id": "10-Q:L1093",
+    "kind": "line",
+    "quote": "Commercial Paper Program",
+    "document": "10-Q",
+    "line": 1093,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1094": {
+    "source_id": "10-Q:L1094",
+    "kind": "line",
+    "quote": "We have a commercial paper program under which we may issue unsecured commercial paper up to a total of $3 billion outstanding at any time, with maturities of up to 397 days from the date of issue. The net proceeds from the issuance of commercial paper are used for general corporate purposes, which may include working capital, capital expenditures, acquisitions, stock repurchases, refinancing indebtedness or any other general corporate purposes. As of August 28, 2026, the carrying value of our commercial paper was $248 million, net of the related discount.",
+    "document": "10-Q",
+    "line": 1094,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1095": {
+    "source_id": "10-Q:L1095",
+    "kind": "line",
+    "quote": "Senior Notes",
+    "document": "10-Q",
+    "line": 1095,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1096": {
+    "source_id": "10-Q:L1096",
+    "kind": "line",
+    "quote": "We have $6.15 billion of senior notes outstanding, which rank equally with our other unsecured and unsubordinated indebtedness. As of August 28, 2026, the carrying value of our senior notes was $6.12 billion, net of fair value of the interest rate swaps and unamortized discount and debt issuance costs, and our maximum commitment for interest payments was $941 million for the remaining duration of our outstanding senior notes and interest rate swaps. Interest on the notes is payable semi-annually, in arrears, and interest on the swaps is payable quarterly. Our senior notes do not contain any financial covenants. See Note 14 of our notes to condensed consolidated financial statements for further details regarding our debt.",
+    "document": "10-Q",
+    "line": 1096,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1097": {
+    "source_id": "10-Q:L1097",
+    "kind": "line",
+    "quote": "During the nine months ended August 28, 2026, we reclassified the senior notes due February 1, 2027 and April 4, 2027 as current debt in our condensed consolidated balance sheets. As of August 28, 2026, the carrying value of the current portion of our senior notes was $1.35 billion, net of the related discount and issuance costs. We intend to refinance the current portion of our debt on or before the due date, subject to market conditions.",
+    "document": "10-Q",
+    "line": 1097,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1098": {
+    "source_id": "10-Q:L1098",
+    "kind": "line",
+    "quote": "36",
+    "document": "10-Q",
+    "line": 1098,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1099": {
+    "source_id": "10-Q:L1099",
+    "kind": "line",
+    "quote": "Table of Contents",
+    "document": "10-Q",
+    "line": 1099,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1100": {
+    "source_id": "10-Q:L1100",
+    "kind": "line",
+    "quote": "Contractual Obligations",
+    "document": "10-Q",
+    "line": 1100,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1101": {
+    "source_id": "10-Q:L1101",
+    "kind": "line",
+    "quote": "Our principal commitments as of August 28, 2026 consisted of purchase obligations resulting from agreements to purchase goods and services in the ordinary course of business and obligations under operating lease arrangements. There have been no material changes in those obligations during the nine months ended August 28, 2026.",
+    "document": "10-Q",
+    "line": 1101,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1102": {
+    "source_id": "10-Q:L1102",
+    "kind": "line",
+    "quote": "Stock Repurchase Program",
+    "document": "10-Q",
+    "line": 1102,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1103": {
+    "source_id": "10-Q:L1103",
+    "kind": "line",
+    "quote": "To facilitate our stock repurchase program, designed to return value to our stockholders and minimize dilution from stock issuances, we may repurchase our shares in the open market or enter into structured repurchase agreements with third parties. In March 2024, our Board of Directors granted authority to repurchase up to $25 billion in our common stock, which became fully utilized during the nine months ended August 28, 2026. In April 2026, our Board of Directors granted additional authority to repurchase up to $25 billion in our common stock through April 30, 2030. As of August 28, 2026, a total of $24.55 billion remained under our April 2026 stock repurchase authority.",
+    "document": "10-Q",
+    "line": 1103,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1104": {
+    "source_id": "10-Q:L1104",
+    "kind": "line",
+    "quote": "During the nine months ended August 28, 2026, we entered into stock repurchase arrangements with large financial institutions and made payments totaling $6.82 billion to repurchase shares. See Note 11 of our notes to condensed consolidated financial statements for further details regarding our stock repurchase program.",
+    "document": "10-Q",
+    "line": 1104,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1105": {
+    "source_id": "10-Q:L1105",
+    "kind": "line",
+    "quote": "Indemnifications",
+    "document": "10-Q",
+    "line": 1105,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1106": {
+    "source_id": "10-Q:L1106",
+    "kind": "line",
+    "quote": "In the ordinary course of business, we provide indemnifications of varying scope to our customers and channel partners against claims of intellectual property infringement made by third parties arising from the use of our products and from time to time, we are subject to claims by our customers under these indemnification provisions. Historically, costs related to these indemnification provisions have not been significant and we are unable to estimate the maximum potential impact of these indemnification provisions on our future results of operations.",
+    "document": "10-Q",
+    "line": 1106,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "10-Q:L1107": {
+    "source_id": "10-Q:L1107",
+    "kind": "line",
+    "quote": "To the extent permitted under Delaware law, we have agreements whereby we indemnify our officers and directors for certain events or occurrences while the officer or director is or was serving at our request in such capacity. The indemnification period covers all pertinent events and occurrences during the officer’s or director’s lifetime. The maximum potential amount of future payments we could be required to make under these indemnification agreements is unlimited; however, we have director and officer insurance coverage that reduces our exposure and enables us to recover a portion of any future amounts paid.",
+    "document": "10-Q",
+    "line": 1107,
+    "filing": "0000796343-26-000156",
+    "filing_period_end": "2026-08-28",
+    "period_end": null
+  },
+  "fact:subject:revenue:current": {
+    "source_id": "fact:subject:revenue:current",
+    "kind": "fact",
+    "quote": "quarter current: revenue = 6,760,000,000 USD; us-gaap:Revenues; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 6760000000,
+    "tag": "us-gaap:Revenues",
+    "period_start": "2026-05-30",
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:revenue:prior": {
+    "source_id": "fact:subject:revenue:prior",
+    "kind": "fact",
+    "quote": "quarter prior: revenue = 5,988,000,000 USD; us-gaap:Revenues; start=2025-05-31; end=2025-08-29; filing=0000796343-26-000156",
+    "value": 5988000000,
+    "tag": "us-gaap:Revenues",
+    "period_start": "2025-05-31",
+    "period_end": "2025-08-29",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:revenue:ytd_current": {
+    "source_id": "fact:subject:revenue:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: revenue = 19,776,000,000 USD; us-gaap:Revenues; start=2025-11-29; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 19776000000,
+    "tag": "us-gaap:Revenues",
+    "period_start": "2025-11-29",
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:revenue:ytd_prior": {
+    "source_id": "fact:subject:revenue:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: revenue = 17,575,000,000 USD; us-gaap:Revenues; start=2024-11-30; end=2025-08-29; filing=0000796343-26-000156",
+    "value": 17575000000,
+    "tag": "us-gaap:Revenues",
+    "period_start": "2024-11-30",
+    "period_end": "2025-08-29",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:operating_income:current": {
+    "source_id": "fact:subject:operating_income:current",
+    "kind": "fact",
+    "quote": "quarter current: operating_income = 2,354,000,000 USD; us-gaap:OperatingIncomeLoss; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 2354000000,
+    "tag": "us-gaap:OperatingIncomeLoss",
+    "period_start": "2026-05-30",
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:operating_income:prior": {
+    "source_id": "fact:subject:operating_income:prior",
+    "kind": "fact",
+    "quote": "quarter prior: operating_income = 2,173,000,000 USD; us-gaap:OperatingIncomeLoss; start=2025-05-31; end=2025-08-29; filing=0000796343-26-000156",
+    "value": 2173000000,
+    "tag": "us-gaap:OperatingIncomeLoss",
+    "period_start": "2025-05-31",
+    "period_end": "2025-08-29",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:operating_income:ytd_current": {
+    "source_id": "fact:subject:operating_income:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: operating_income = 7,010,000,000 USD; us-gaap:OperatingIncomeLoss; start=2025-11-29; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 7010000000,
+    "tag": "us-gaap:OperatingIncomeLoss",
+    "period_start": "2025-11-29",
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:operating_income:ytd_prior": {
+    "source_id": "fact:subject:operating_income:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: operating_income = 6,445,000,000 USD; us-gaap:OperatingIncomeLoss; start=2024-11-30; end=2025-08-29; filing=0000796343-26-000156",
+    "value": 6445000000,
+    "tag": "us-gaap:OperatingIncomeLoss",
+    "period_start": "2024-11-30",
+    "period_end": "2025-08-29",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:net_income:current": {
+    "source_id": "fact:subject:net_income:current",
+    "kind": "fact",
+    "quote": "quarter current: net_income = 1,827,000,000 USD; us-gaap:NetIncomeLoss; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 1827000000,
+    "tag": "us-gaap:NetIncomeLoss",
+    "period_start": "2026-05-30",
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:net_income:prior": {
+    "source_id": "fact:subject:net_income:prior",
+    "kind": "fact",
+    "quote": "quarter prior: net_income = 1,772,000,000 USD; us-gaap:NetIncomeLoss; start=2025-05-31; end=2025-08-29; filing=0000796343-26-000156",
+    "value": 1772000000,
+    "tag": "us-gaap:NetIncomeLoss",
+    "period_start": "2025-05-31",
+    "period_end": "2025-08-29",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:net_income:ytd_current": {
+    "source_id": "fact:subject:net_income:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: net_income = 5,428,000,000 USD; us-gaap:NetIncomeLoss; start=2025-11-29; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 5428000000,
+    "tag": "us-gaap:NetIncomeLoss",
+    "period_start": "2025-11-29",
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:net_income:ytd_prior": {
+    "source_id": "fact:subject:net_income:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: net_income = 5,274,000,000 USD; us-gaap:NetIncomeLoss; start=2024-11-30; end=2025-08-29; filing=0000796343-26-000156",
+    "value": 5274000000,
+    "tag": "us-gaap:NetIncomeLoss",
+    "period_start": "2024-11-30",
+    "period_end": "2025-08-29",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:diluted_eps:current": {
+    "source_id": "fact:subject:diluted_eps:current",
+    "kind": "fact",
+    "quote": "quarter current: diluted_eps = 4.62 USD/shares; us-gaap:EarningsPerShareDiluted; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 4.62,
+    "tag": "us-gaap:EarningsPerShareDiluted",
+    "period_start": "2026-05-30",
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD/shares",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:diluted_eps:prior": {
+    "source_id": "fact:subject:diluted_eps:prior",
+    "kind": "fact",
+    "quote": "quarter prior: diluted_eps = 4.18 USD/shares; us-gaap:EarningsPerShareDiluted; start=2025-05-31; end=2025-08-29; filing=0000796343-26-000156",
+    "value": 4.18,
+    "tag": "us-gaap:EarningsPerShareDiluted",
+    "period_start": "2025-05-31",
+    "period_end": "2025-08-29",
+    "filing": "0000796343-26-000156",
+    "unit": "USD/shares",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:diluted_eps:ytd_current": {
+    "source_id": "fact:subject:diluted_eps:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: diluted_eps = 13.47 USD/shares; us-gaap:EarningsPerShareDiluted; start=2025-11-29; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 13.47,
+    "tag": "us-gaap:EarningsPerShareDiluted",
+    "period_start": "2025-11-29",
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD/shares",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:diluted_eps:ytd_prior": {
+    "source_id": "fact:subject:diluted_eps:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: diluted_eps = 12.26 USD/shares; us-gaap:EarningsPerShareDiluted; start=2024-11-30; end=2025-08-29; filing=0000796343-26-000156",
+    "value": 12.26,
+    "tag": "us-gaap:EarningsPerShareDiluted",
+    "period_start": "2024-11-30",
+    "period_end": "2025-08-29",
+    "filing": "0000796343-26-000156",
+    "unit": "USD/shares",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:equity:current": {
+    "source_id": "fact:subject:equity:current",
+    "kind": "fact",
+    "quote": "quarter current: equity = 11,764,000,000 USD; us-gaap:StockholdersEquity; start=instant; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 11764000000,
+    "tag": "us-gaap:StockholdersEquity",
+    "period_start": null,
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:equity:prior": {
+    "source_id": "fact:subject:equity:prior",
+    "kind": "fact",
+    "quote": "quarter prior: equity = 11,770,000,000 USD; us-gaap:StockholdersEquity; start=instant; end=2025-08-29; filing=0000796343-26-000156",
+    "value": 11770000000,
+    "tag": "us-gaap:StockholdersEquity",
+    "period_start": null,
+    "period_end": "2025-08-29",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:equity:ytd_current": {
+    "source_id": "fact:subject:equity:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: equity = 11,764,000,000 USD; us-gaap:StockholdersEquity; start=instant; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 11764000000,
+    "tag": "us-gaap:StockholdersEquity",
+    "period_start": null,
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:equity:ytd_prior": {
+    "source_id": "fact:subject:equity:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: equity = 11,770,000,000 USD; us-gaap:StockholdersEquity; start=instant; end=2025-08-29; filing=0000796343-26-000156",
+    "value": 11770000000,
+    "tag": "us-gaap:StockholdersEquity",
+    "period_start": null,
+    "period_end": "2025-08-29",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:long_term_debt:current": {
+    "source_id": "fact:subject:long_term_debt:current",
+    "kind": "fact",
+    "quote": "quarter current: long_term_debt = 4,766,000,000 USD; us-gaap:LongTermDebt; start=instant; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 4766000000,
+    "tag": "us-gaap:LongTermDebt",
+    "period_start": null,
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:long_term_debt:prior": {
+    "source_id": "fact:subject:long_term_debt:prior",
+    "kind": "missing",
+    "quote": "long_term_debt prior: unavailable",
+    "value": null
+  },
+  "fact:subject:long_term_debt:ytd_current": {
+    "source_id": "fact:subject:long_term_debt:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: long_term_debt = 4,766,000,000 USD; us-gaap:LongTermDebt; start=instant; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 4766000000,
+    "tag": "us-gaap:LongTermDebt",
+    "period_start": null,
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:long_term_debt:ytd_prior": {
+    "source_id": "fact:subject:long_term_debt:ytd_prior",
+    "kind": "missing",
+    "quote": "long_term_debt ytd_prior: unavailable",
+    "value": null
+  },
+  "fact:subject:current_debt:current": {
+    "source_id": "fact:subject:current_debt:current",
+    "kind": "missing",
+    "quote": "current_debt current: unavailable",
+    "value": null
+  },
+  "fact:subject:current_debt:prior": {
+    "source_id": "fact:subject:current_debt:prior",
+    "kind": "missing",
+    "quote": "current_debt prior: unavailable",
+    "value": null
+  },
+  "fact:subject:current_debt:ytd_current": {
+    "source_id": "fact:subject:current_debt:ytd_current",
+    "kind": "missing",
+    "quote": "current_debt ytd_current: unavailable",
+    "value": null
+  },
+  "fact:subject:current_debt:ytd_prior": {
+    "source_id": "fact:subject:current_debt:ytd_prior",
+    "kind": "missing",
+    "quote": "current_debt ytd_prior: unavailable",
+    "value": null
+  },
+  "fact:subject:operating_cash_flow:current": {
+    "source_id": "fact:subject:operating_cash_flow:current",
+    "kind": "missing",
+    "quote": "operating_cash_flow current: unavailable",
+    "value": null
+  },
+  "fact:subject:operating_cash_flow:prior": {
+    "source_id": "fact:subject:operating_cash_flow:prior",
+    "kind": "missing",
+    "quote": "operating_cash_flow prior: unavailable",
+    "value": null
+  },
+  "fact:subject:operating_cash_flow:ytd_current": {
+    "source_id": "fact:subject:operating_cash_flow:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: operating_cash_flow = 7,646,000,000 USD; us-gaap:NetCashProvidedByUsedInOperatingActivities; start=2025-11-29; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 7646000000,
+    "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+    "period_start": "2025-11-29",
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:operating_cash_flow:ytd_prior": {
+    "source_id": "fact:subject:operating_cash_flow:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: operating_cash_flow = 6,871,000,000 USD; us-gaap:NetCashProvidedByUsedInOperatingActivities; start=2024-11-30; end=2025-08-29; filing=0000796343-26-000156",
+    "value": 6871000000,
+    "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+    "period_start": "2024-11-30",
+    "period_end": "2025-08-29",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:capex:current": {
+    "source_id": "fact:subject:capex:current",
+    "kind": "missing",
+    "quote": "capex current: unavailable",
+    "value": null
+  },
+  "fact:subject:capex:prior": {
+    "source_id": "fact:subject:capex:prior",
+    "kind": "missing",
+    "quote": "capex prior: unavailable",
+    "value": null
+  },
+  "fact:subject:capex:ytd_current": {
+    "source_id": "fact:subject:capex:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: capex = 180,000,000 USD; us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; start=2025-11-29; end=2026-08-28; filing=0000796343-26-000156",
+    "value": 180000000,
+    "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+    "period_start": "2025-11-29",
+    "period_end": "2026-08-28",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "fact:subject:capex:ytd_prior": {
+    "source_id": "fact:subject:capex:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: capex = 145,000,000 USD; us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; start=2024-11-30; end=2025-08-29; filing=0000796343-26-000156",
+    "value": 145000000,
+    "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+    "period_start": "2024-11-30",
+    "period_end": "2025-08-29",
+    "filing": "0000796343-26-000156",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+  },
+  "input:price": {
+    "source_id": "input:price",
+    "kind": "price",
+    "value": 208.1,
+    "quote": "User price; quarterly EPS is not an annual or trailing P/E denominator.",
+    "filing": "user input, not an SEC filing",
+    "period_end": "2026-12-09T17:18:17.336021-05:00"
+  },
+  "ratio:subject:revenue_growth_pct": {
+    "source_id": "ratio:subject:revenue_growth_pct",
+    "kind": "ratio",
+    "value": 12.892451569806273,
+    "quote": "revenue_growth_pct: (6,760,000,000 / 5,988,000,000 - 1) * 100 = 12.892452",
+    "arithmetic": "(6,760,000,000 / 5,988,000,000 - 1) * 100 = 12.892452",
+    "period_end": "2026-08-28",
+    "inputs": [
+      {
+        "source_id": "fact:subject:revenue:current",
+        "kind": "fact",
+        "quote": "quarter current: revenue = 6,760,000,000 USD; us-gaap:Revenues; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+        "value": 6760000000,
+        "tag": "us-gaap:Revenues",
+        "period_start": "2026-05-30",
+        "period_end": "2026-08-28",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      },
+      {
+        "source_id": "fact:subject:revenue:prior",
+        "kind": "fact",
+        "quote": "quarter prior: revenue = 5,988,000,000 USD; us-gaap:Revenues; start=2025-05-31; end=2025-08-29; filing=0000796343-26-000156",
+        "value": 5988000000,
+        "tag": "us-gaap:Revenues",
+        "period_start": "2025-05-31",
+        "period_end": "2025-08-29",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      }
+    ]
+  },
+  "ratio:subject:operating_margin_pct": {
+    "source_id": "ratio:subject:operating_margin_pct",
+    "kind": "ratio",
+    "value": 34.82248520710059,
+    "quote": "operating_margin_pct: 2,354,000,000 / 6,760,000,000 * 100 = 34.822485",
+    "arithmetic": "2,354,000,000 / 6,760,000,000 * 100 = 34.822485",
+    "period_end": "2026-08-28",
+    "inputs": [
+      {
+        "source_id": "fact:subject:operating_income:current",
+        "kind": "fact",
+        "quote": "quarter current: operating_income = 2,354,000,000 USD; us-gaap:OperatingIncomeLoss; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+        "value": 2354000000,
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "period_start": "2026-05-30",
+        "period_end": "2026-08-28",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      },
+      {
+        "source_id": "fact:subject:revenue:current",
+        "kind": "fact",
+        "quote": "quarter current: revenue = 6,760,000,000 USD; us-gaap:Revenues; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+        "value": 6760000000,
+        "tag": "us-gaap:Revenues",
+        "period_start": "2026-05-30",
+        "period_end": "2026-08-28",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      }
+    ]
+  },
+  "ratio:subject:return_on_average_equity_pct": {
+    "source_id": "ratio:subject:return_on_average_equity_pct",
+    "kind": "ratio",
+    "value": null,
+    "quote": "return_on_average_equity_pct: unavailable: comparable prior-year equity is not beginning-of-quarter equity; no annualization",
+    "arithmetic": "unavailable: comparable prior-year equity is not beginning-of-quarter equity; no annualization",
+    "period_end": "2026-08-28",
+    "inputs": [
+      {
+        "source_id": "fact:subject:net_income:current",
+        "kind": "fact",
+        "quote": "quarter current: net_income = 1,827,000,000 USD; us-gaap:NetIncomeLoss; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+        "value": 1827000000,
+        "tag": "us-gaap:NetIncomeLoss",
+        "period_start": "2026-05-30",
+        "period_end": "2026-08-28",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      },
+      {
+        "source_id": "fact:subject:equity:current",
+        "kind": "fact",
+        "quote": "quarter current: equity = 11,764,000,000 USD; us-gaap:StockholdersEquity; start=instant; end=2026-08-28; filing=0000796343-26-000156",
+        "value": 11764000000,
+        "tag": "us-gaap:StockholdersEquity",
+        "period_start": null,
+        "period_end": "2026-08-28",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      },
+      {
+        "source_id": "fact:subject:equity:prior",
+        "kind": "fact",
+        "quote": "quarter prior: equity = 11,770,000,000 USD; us-gaap:StockholdersEquity; start=instant; end=2025-08-29; filing=0000796343-26-000156",
+        "value": 11770000000,
+        "tag": "us-gaap:StockholdersEquity",
+        "period_start": null,
+        "period_end": "2025-08-29",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      }
+    ]
+  },
+  "ratio:subject:debt_to_equity": {
+    "source_id": "ratio:subject:debt_to_equity",
+    "kind": "ratio",
+    "value": 0.4051343080584835,
+    "quote": "debt_to_equity: 4,766,000,000 / 11,764,000,000 (current maturities already included) = 0.405134",
+    "arithmetic": "4,766,000,000 / 11,764,000,000 (current maturities already included) = 0.405134",
+    "period_end": "2026-08-28",
+    "inputs": [
+      {
+        "source_id": "fact:subject:long_term_debt:current",
+        "kind": "fact",
+        "quote": "quarter current: long_term_debt = 4,766,000,000 USD; us-gaap:LongTermDebt; start=instant; end=2026-08-28; filing=0000796343-26-000156",
+        "value": 4766000000,
+        "tag": "us-gaap:LongTermDebt",
+        "period_start": null,
+        "period_end": "2026-08-28",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      },
+      {
+        "source_id": "fact:subject:current_debt:current",
+        "kind": "missing",
+        "quote": "current_debt current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:equity:current",
+        "kind": "fact",
+        "quote": "quarter current: equity = 11,764,000,000 USD; us-gaap:StockholdersEquity; start=instant; end=2026-08-28; filing=0000796343-26-000156",
+        "value": 11764000000,
+        "tag": "us-gaap:StockholdersEquity",
+        "period_start": null,
+        "period_end": "2026-08-28",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      }
+    ]
+  },
+  "ratio:subject:free_cash_flow_USD": {
+    "source_id": "ratio:subject:free_cash_flow_USD",
+    "kind": "ratio",
+    "value": null,
+    "quote": "free_cash_flow_USD: unavailable: required fact is missing",
+    "arithmetic": "unavailable: required fact is missing",
+    "period_end": "2026-08-28",
+    "inputs": [
+      {
+        "source_id": "fact:subject:operating_cash_flow:current",
+        "kind": "missing",
+        "quote": "operating_cash_flow current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:capex:current",
+        "kind": "missing",
+        "quote": "capex current: unavailable",
+        "value": null
+      }
+    ]
+  },
+  "ratio:subject:price_to_earnings": {
+    "source_id": "ratio:subject:price_to_earnings",
+    "kind": "ratio",
+    "value": null,
+    "quote": "price_to_earnings: unavailable: quarterly EPS is not annual or trailing-twelve-month EPS; no annualization",
+    "arithmetic": "unavailable: quarterly EPS is not annual or trailing-twelve-month EPS; no annualization",
+    "period_end": "2026-08-28",
+    "inputs": [
+      {
+        "source_id": "fact:subject:diluted_eps:current",
+        "kind": "fact",
+        "quote": "quarter current: diluted_eps = 4.62 USD/shares; us-gaap:EarningsPerShareDiluted; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+        "value": 4.62,
+        "tag": "us-gaap:EarningsPerShareDiluted",
+        "period_start": "2026-05-30",
+        "period_end": "2026-08-28",
+        "filing": "0000796343-26-000156",
+        "unit": "USD/shares",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      },
+      {
+        "source_id": "input:price",
+        "kind": "price",
+        "value": 208.1,
+        "quote": "User price; quarterly EPS is not an annual or trailing P/E denominator.",
+        "filing": "user input, not an SEC filing",
+        "period_end": "2026-12-09T17:18:17.336021-05:00"
+      }
+    ]
+  },
+  "earnings_release_99_1:L57": {
+    "source_id": "earnings_release_99_1:L57",
+    "kind": "line",
+    "quote": "The following table summarizes Adobe’s first quarter FY2027 targets:",
+    "document": "earnings_release_99_1",
+    "line": 57,
+    "filing": "0000796343-26-000177",
+    "filing_period_end": "2026-12-09",
+    "period_end": null
+  },
+  "earnings_release_99_1:L63": {
+    "source_id": "earnings_release_99_1:L63",
+    "kind": "line",
+    "quote": "1 Targets assume non-GAAP operating margin of ~46.5%, GAAP tax rate of ~20.5%, non-GAAP tax rate of ~18.0% and diluted share count of ~380 million for first quarter FY2027.",
+    "document": "earnings_release_99_1",
+    "line": 63,
+    "filing": "0000796343-26-000177",
+    "filing_period_end": "2026-12-09",
+    "period_end": null
+  },
+  "earnings_release_99_1:L76": {
+    "source_id": "earnings_release_99_1:L76",
+    "kind": "line",
+    "quote": "Adobe will webcast its fourth quarter and fiscal year 2026 earnings conference call today at 2:00 p.m. Pacific Time from its investor relations website: http://www.adobe.com/ADBE. Earnings documents, including Adobe management’s prepared conference call remarks with slides and an investor datasheet are posted to Adobe’s Investor Relations Website in advance of the conference call for reference.",
+    "document": "earnings_release_99_1",
+    "line": 76,
+    "filing": "0000796343-26-000177",
+    "filing_period_end": "2026-12-09",
+    "period_end": null
+  },
+  "earnings_release_99_1:L80": {
+    "source_id": "earnings_release_99_1:L80",
+    "kind": "line",
+    "quote": "Undue reliance should not be placed on the financial information set forth in this press release, which reflects estimates based on information available at this time. These amounts could differ from actual reported amounts stated in Adobe’s Annual Report on Form 10-K for our fiscal year ended Nov. 27, 2026, which Adobe expects to file in Jan. 2027.",
+    "document": "earnings_release_99_1",
+    "line": 80,
+    "filing": "0000796343-26-000177",
+    "filing_period_end": "2026-12-09",
+    "period_end": null
+  },
+  "earnings_release_99_1:L95": {
+    "source_id": "earnings_release_99_1:L95",
+    "kind": "line",
+    "quote": "(In millions, except per share data; unaudited)",
+    "document": "earnings_release_99_1",
+    "line": 95,
+    "filing": "0000796343-26-000177",
+    "filing_period_end": "2026-12-09",
+    "period_end": null
+  },
+  "earnings_release_99_1:L97": {
+    "source_id": "earnings_release_99_1:L97",
+    "kind": "line",
+    "quote": "| Three Months Ended | | Twelve Months Ended",
+    "document": "earnings_release_99_1",
+    "line": 97,
+    "filing": "0000796343-26-000177",
+    "filing_period_end": "2026-12-09",
+    "period_end": null
+  },
+  "earnings_release_99_1:L103": {
+    "source_id": "earnings_release_99_1:L103",
+    "kind": "line",
+    "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+    "document": "earnings_release_99_1",
+    "line": 103,
+    "filing": "0000796343-26-000177",
+    "filing_period_end": "2026-12-09",
+    "period_end": null
+  },
+  "earnings_release_99_1:L134": {
+    "source_id": "earnings_release_99_1:L134",
+    "kind": "line",
+    "quote": "Diluted net income per share | $ | 4.80 | | | $ | 4.45 | | | $ | 18.27 | | | $ | 16.70 |",
+    "document": "earnings_release_99_1",
+    "line": 134,
+    "filing": "0000796343-26-000177",
+    "filing_period_end": "2026-12-09",
+    "period_end": null
+  },
+  "quarter:subject:revenue:current": {
+    "source_id": "quarter:subject:revenue:current",
+    "kind": "quarter_fact",
+    "value": "6866",
+    "document": "earnings_release_99_1",
+    "line": 103,
+    "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+    "filing": "0000796343-26-000177",
+    "period_start": null,
+    "period_end": "2026-11-27",
+    "duration": "3 months",
+    "start_basis": "Start date not stated; retain the explicit duration and end date.",
+    "unit": "USD millions",
+    "column": 0,
+    "period_evidence": [
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 94,
+        "quote": "Condensed Consolidated Statements of Income",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 95,
+        "quote": "(In millions, except per share data; unaudited)",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 97,
+        "quote": "| Three Months Ended | | Twelve Months Ended",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 98,
+        "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+        "filing": "0000796343-26-000177"
+      }
+    ],
+    "basis": "GAAP as reported; not adjusted. Unaudited."
+  },
+  "quarter:subject:revenue:prior": {
+    "source_id": "quarter:subject:revenue:prior",
+    "kind": "quarter_fact",
+    "value": "6194",
+    "document": "earnings_release_99_1",
+    "line": 103,
+    "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+    "filing": "0000796343-26-000177",
+    "period_start": null,
+    "period_end": "2025-11-28",
+    "duration": "3 months",
+    "start_basis": "Start date not stated; retain the explicit duration and end date.",
+    "unit": "USD millions",
+    "column": 1,
+    "period_evidence": [
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 94,
+        "quote": "Condensed Consolidated Statements of Income",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 95,
+        "quote": "(In millions, except per share data; unaudited)",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 97,
+        "quote": "| Three Months Ended | | Twelve Months Ended",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 98,
+        "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+        "filing": "0000796343-26-000177"
+      }
+    ],
+    "basis": "GAAP as reported; not adjusted. Unaudited."
+  },
+  "quarter:subject:diluted_eps:current": {
+    "source_id": "quarter:subject:diluted_eps:current",
+    "kind": "quarter_fact",
+    "value": "4.8",
+    "document": "earnings_release_99_1",
+    "line": 134,
+    "quote": "Diluted net income per share | $ | 4.80 | | | $ | 4.45 | | | $ | 18.27 | | | $ | 16.70 |",
+    "filing": "0000796343-26-000177",
+    "period_start": null,
+    "period_end": "2026-11-27",
+    "duration": "3 months",
+    "start_basis": "Start date not stated; retain the explicit duration and end date.",
+    "unit": "USD/share",
+    "column": 0,
+    "period_evidence": [
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 94,
+        "quote": "Condensed Consolidated Statements of Income",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 95,
+        "quote": "(In millions, except per share data; unaudited)",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 97,
+        "quote": "| Three Months Ended | | Twelve Months Ended",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 98,
+        "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+        "filing": "0000796343-26-000177"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 132,
+        "quote": "Basic net income per share | $ | 4.81 | | | $ | 4.45 | | | $ | 18.29 | | | $ | 16.73 |",
+        "filing": "0000796343-26-000177"
+      }
+    ],
+    "basis": "GAAP as reported; not adjusted. Unaudited."
+  },
+  "ratio:subject:quarter_revenue_growth_pct": {
+    "source_id": "ratio:subject:quarter_revenue_growth_pct",
+    "kind": "ratio",
+    "value": "10.849209",
+    "quote": "Comparable prior-year quarter revenue growth: (6866 / 6194 - 1) * 100 = 10.849209",
+    "arithmetic": "(6866 / 6194 - 1) * 100 = 10.849209",
+    "inputs": [
+      {
+        "source_id": "quarter:subject:revenue:current",
+        "kind": "quarter_fact",
+        "value": "6866",
+        "document": "earnings_release_99_1",
+        "line": 103,
+        "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+        "filing": "0000796343-26-000177",
+        "period_start": null,
+        "period_end": "2026-11-27",
+        "duration": "3 months",
+        "start_basis": "Start date not stated; retain the explicit duration and end date.",
+        "unit": "USD millions",
+        "column": 0,
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 94,
+            "quote": "Condensed Consolidated Statements of Income",
+            "filing": "0000796343-26-000177"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 95,
+            "quote": "(In millions, except per share data; unaudited)",
+            "filing": "0000796343-26-000177"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 97,
+            "quote": "| Three Months Ended | | Twelve Months Ended",
+            "filing": "0000796343-26-000177"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 98,
+            "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+            "filing": "0000796343-26-000177"
+          }
+        ],
+        "basis": "GAAP as reported; not adjusted. Unaudited."
+      },
+      {
+        "source_id": "quarter:subject:revenue:prior",
+        "kind": "quarter_fact",
+        "value": "6194",
+        "document": "earnings_release_99_1",
+        "line": 103,
+        "quote": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+        "filing": "0000796343-26-000177",
+        "period_start": null,
+        "period_end": "2025-11-28",
+        "duration": "3 months",
+        "start_basis": "Start date not stated; retain the explicit duration and end date.",
+        "unit": "USD millions",
+        "column": 1,
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 94,
+            "quote": "Condensed Consolidated Statements of Income",
+            "filing": "0000796343-26-000177"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 95,
+            "quote": "(In millions, except per share data; unaudited)",
+            "filing": "0000796343-26-000177"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 97,
+            "quote": "| Three Months Ended | | Twelve Months Ended",
+            "filing": "0000796343-26-000177"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 98,
+            "quote": "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+            "filing": "0000796343-26-000177"
+          }
+        ],
+        "basis": "GAAP as reported; not adjusted. Unaudited."
+      }
+    ],
+    "period_end": "2026-11-27"
+  },
+  "definition:subject:Revenues": {
+    "source_id": "definition:subject:Revenues",
+    "kind": "definition",
+    "tag": "us-gaap:Revenues",
+    "quote": "Amount of revenue recognized from goods sold, services rendered, insurance premiums, or other activities that constitute an earning process. Includes, but is not limited to, investment and interest income before deduction of interest expense when recognized as a component of revenue, and sales and trading gain (loss).",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:OperatingIncomeLoss": {
+    "source_id": "definition:subject:OperatingIncomeLoss",
+    "kind": "definition",
+    "tag": "us-gaap:OperatingIncomeLoss",
+    "quote": "The net result for the period of deducting operating expenses from operating revenues.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:NetIncomeLoss": {
+    "source_id": "definition:subject:NetIncomeLoss",
+    "kind": "definition",
+    "tag": "us-gaap:NetIncomeLoss",
+    "quote": "The portion of profit or loss for the period, net of income taxes, which is attributable to the parent.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:EarningsPerShareDiluted": {
+    "source_id": "definition:subject:EarningsPerShareDiluted",
+    "kind": "definition",
+    "tag": "us-gaap:EarningsPerShareDiluted",
+    "quote": "The amount of net income (loss) for the period available to each share of common stock or common unit outstanding during the reporting period and to each share or unit that would have been outstanding assuming the issuance of common shares or units for all dilutive potential common shares or units outstanding during the reporting period.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:StockholdersEquity": {
+    "source_id": "definition:subject:StockholdersEquity",
+    "kind": "definition",
+    "tag": "us-gaap:StockholdersEquity",
+    "quote": "Total of all stockholders' equity (deficit) items, net of receivables from officers, directors, owners, and affiliates of the entity which are attributable to the parent. The amount of the economic entity's stockholders' equity attributable to the parent excludes the amount of stockholders' equity which is allocable to that ownership interest in subsidiary equity which is not attributable to the parent (noncontrolling interest, minority interest). This excludes temporary equity and is sometimes called permanent equity.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:LongTermDebtNoncurrent": {
+    "source_id": "definition:subject:LongTermDebtNoncurrent",
+    "kind": "definition",
+    "tag": "us-gaap:LongTermDebtNoncurrent",
+    "quote": "Amount after unamortized (discount) premium and debt issuance costs of long-term debt classified as noncurrent and excluding amounts to be repaid within one year or the normal operating cycle, if longer. Includes, but not limited to, notes payable, bonds payable, debentures, mortgage loans and commercial paper. Excludes capital lease obligations.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": false
+  },
+  "definition:subject:LongTermDebt": {
+    "source_id": "definition:subject:LongTermDebt",
+    "kind": "definition",
+    "tag": "us-gaap:LongTermDebt",
+    "quote": "Amount, after unamortized (discount) premium and debt issuance costs, of long-term debt. Includes, but not limited to, notes payable, bonds payable, debentures, mortgage loans and commercial paper. Excludes capital lease obligations.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:LongTermDebtCurrent": {
+    "source_id": "definition:subject:LongTermDebtCurrent",
+    "kind": "definition",
+    "tag": "us-gaap:LongTermDebtCurrent",
+    "quote": "Amount, after unamortized (discount) premium and debt issuance costs, of long-term debt, classified as current. Includes, but not limited to, notes payable, bonds payable, debentures, mortgage loans and commercial paper. Excludes capital lease obligations.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": false
+  },
+  "definition:subject:NetCashProvidedByUsedInOperatingActivities": {
+    "source_id": "definition:subject:NetCashProvidedByUsedInOperatingActivities",
+    "kind": "definition",
+    "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+    "quote": "Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:PaymentsToAcquirePropertyPlantAndEquipment": {
+    "source_id": "definition:subject:PaymentsToAcquirePropertyPlantAndEquipment",
+    "kind": "definition",
+    "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+    "quote": "The cash outflow associated with the acquisition of long-lived, physical assets that are used in the normal conduct of business to produce goods and services and not intended for resale; includes cash outflows to pay for construction of self-constructed assets.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "ratio:subject:net_margin_pct:current": {
+    "source_id": "ratio:subject:net_margin_pct:current",
+    "kind": "ratio",
+    "value": 27.026627218934912,
+    "quote": "net_margin_pct:current: 1,827,000,000 / 6,760,000,000 * 100 = 27.026627",
+    "arithmetic": "1,827,000,000 / 6,760,000,000 * 100 = 27.026627",
+    "period_end": "2026-08-28",
+    "inputs": [
+      {
+        "source_id": "fact:subject:net_income:current",
+        "kind": "fact",
+        "quote": "quarter current: net_income = 1,827,000,000 USD; us-gaap:NetIncomeLoss; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+        "value": 1827000000,
+        "tag": "us-gaap:NetIncomeLoss",
+        "period_start": "2026-05-30",
+        "period_end": "2026-08-28",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      },
+      {
+        "source_id": "fact:subject:revenue:current",
+        "kind": "fact",
+        "quote": "quarter current: revenue = 6,760,000,000 USD; us-gaap:Revenues; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+        "value": 6760000000,
+        "tag": "us-gaap:Revenues",
+        "period_start": "2026-05-30",
+        "period_end": "2026-08-28",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      }
+    ]
+  },
+  "ratio:subject:cash_conversion_pct:current": {
+    "source_id": "ratio:subject:cash_conversion_pct:current",
+    "kind": "ratio",
+    "value": null,
+    "quote": "cash_conversion_pct:current: unavailable: missing operand or zero denominator",
+    "arithmetic": "unavailable: missing operand or zero denominator",
+    "period_end": "2026-08-28",
+    "inputs": [
+      {
+        "source_id": "fact:subject:operating_cash_flow:current",
+        "kind": "missing",
+        "quote": "operating_cash_flow current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:net_income:current",
+        "kind": "fact",
+        "quote": "quarter current: net_income = 1,827,000,000 USD; us-gaap:NetIncomeLoss; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+        "value": 1827000000,
+        "tag": "us-gaap:NetIncomeLoss",
+        "period_start": "2026-05-30",
+        "period_end": "2026-08-28",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      }
+    ]
+  },
+  "ratio:subject:capex_to_revenue_pct:current": {
+    "source_id": "ratio:subject:capex_to_revenue_pct:current",
+    "kind": "ratio",
+    "value": null,
+    "quote": "capex_to_revenue_pct:current: unavailable: missing operand or zero denominator",
+    "arithmetic": "unavailable: missing operand or zero denominator",
+    "period_end": "2026-08-28",
+    "inputs": [
+      {
+        "source_id": "fact:subject:capex:current",
+        "kind": "missing",
+        "quote": "capex current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:revenue:current",
+        "kind": "fact",
+        "quote": "quarter current: revenue = 6,760,000,000 USD; us-gaap:Revenues; start=2026-05-30; end=2026-08-28; filing=0000796343-26-000156",
+        "value": 6760000000,
+        "tag": "us-gaap:Revenues",
+        "period_start": "2026-05-30",
+        "period_end": "2026-08-28",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      }
+    ]
+  },
+  "ratio:subject:net_margin_pct:prior": {
+    "source_id": "ratio:subject:net_margin_pct:prior",
+    "kind": "ratio",
+    "value": 29.59251837007348,
+    "quote": "net_margin_pct:prior: 1,772,000,000 / 5,988,000,000 * 100 = 29.592518",
+    "arithmetic": "1,772,000,000 / 5,988,000,000 * 100 = 29.592518",
+    "period_end": "2025-08-29",
+    "inputs": [
+      {
+        "source_id": "fact:subject:net_income:prior",
+        "kind": "fact",
+        "quote": "quarter prior: net_income = 1,772,000,000 USD; us-gaap:NetIncomeLoss; start=2025-05-31; end=2025-08-29; filing=0000796343-26-000156",
+        "value": 1772000000,
+        "tag": "us-gaap:NetIncomeLoss",
+        "period_start": "2025-05-31",
+        "period_end": "2025-08-29",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      },
+      {
+        "source_id": "fact:subject:revenue:prior",
+        "kind": "fact",
+        "quote": "quarter prior: revenue = 5,988,000,000 USD; us-gaap:Revenues; start=2025-05-31; end=2025-08-29; filing=0000796343-26-000156",
+        "value": 5988000000,
+        "tag": "us-gaap:Revenues",
+        "period_start": "2025-05-31",
+        "period_end": "2025-08-29",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      }
+    ]
+  },
+  "ratio:subject:cash_conversion_pct:prior": {
+    "source_id": "ratio:subject:cash_conversion_pct:prior",
+    "kind": "ratio",
+    "value": null,
+    "quote": "cash_conversion_pct:prior: unavailable: missing operand or zero denominator",
+    "arithmetic": "unavailable: missing operand or zero denominator",
+    "period_end": "2025-08-29",
+    "inputs": [
+      {
+        "source_id": "fact:subject:operating_cash_flow:prior",
+        "kind": "missing",
+        "quote": "operating_cash_flow prior: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:net_income:prior",
+        "kind": "fact",
+        "quote": "quarter prior: net_income = 1,772,000,000 USD; us-gaap:NetIncomeLoss; start=2025-05-31; end=2025-08-29; filing=0000796343-26-000156",
+        "value": 1772000000,
+        "tag": "us-gaap:NetIncomeLoss",
+        "period_start": "2025-05-31",
+        "period_end": "2025-08-29",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      }
+    ]
+  },
+  "ratio:subject:capex_to_revenue_pct:prior": {
+    "source_id": "ratio:subject:capex_to_revenue_pct:prior",
+    "kind": "ratio",
+    "value": null,
+    "quote": "capex_to_revenue_pct:prior: unavailable: missing operand or zero denominator",
+    "arithmetic": "unavailable: missing operand or zero denominator",
+    "period_end": "2025-08-29",
+    "inputs": [
+      {
+        "source_id": "fact:subject:capex:prior",
+        "kind": "missing",
+        "quote": "capex prior: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:revenue:prior",
+        "kind": "fact",
+        "quote": "quarter prior: revenue = 5,988,000,000 USD; us-gaap:Revenues; start=2025-05-31; end=2025-08-29; filing=0000796343-26-000156",
+        "value": 5988000000,
+        "tag": "us-gaap:Revenues",
+        "period_start": "2025-05-31",
+        "period_end": "2025-08-29",
+        "filing": "0000796343-26-000156",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/0000796343-26-000156-index.html"
+      }
+    ]
+  },
+  "skill:spinoff:L1": {
+    "source_id": "skill:spinoff:L1",
+    "kind": "line",
+    "source_class": "skill-output",
+    "document": "seeker_output",
+    "line": 1,
+    "quote": "Seeker skill output. Values below are copied from saved Python output; never recompute them.",
+    "filing": "skill:spinoff"
+  },
+  "skill:spinoff:L2": {
+    "source_id": "skill:spinoff:L2",
+    "kind": "line",
+    "source_class": "skill-output",
+    "document": "seeker_output",
+    "line": 2,
+    "quote": "Spinoff parts: not applicable",
+    "filing": "skill:spinoff"
+  }
+}

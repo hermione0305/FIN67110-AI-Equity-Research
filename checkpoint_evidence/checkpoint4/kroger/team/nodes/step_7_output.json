@@ -1,0 +1,6 @@
+{
+  "step": 7,
+  "name": "Peer facts and operating margins",
+  "error": null,
+  "stdout": "No peers supplied. Use --peers followed by tickers.\n"
+}

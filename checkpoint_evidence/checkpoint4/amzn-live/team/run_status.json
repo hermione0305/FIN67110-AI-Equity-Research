@@ -1,0 +1,88 @@
+{
+  "status": "needs_review",
+  "analyst_claims_by_section": {
+    "Overview": 4,
+    "Market Positioning and Growth Outlook": 9,
+    "Valuation Insights": 2,
+    "Future Developments and Strategic Recommendations": 9
+  },
+  "number_count": 76,
+  "semantic_completed": true,
+  "semantic_batch_count": 7,
+  "unresolved_numbers": 50,
+  "errors": [],
+  "model_calls": {
+    "Research Analyst": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-851502534fc4f803"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-91ced12547f5b223"
+      }
+    ],
+    "Financial Analyst": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-a91a3f90bbdc3fa1"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-90f361685e30883e"
+      }
+    ],
+    "Investment Advisor": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-b5d9e43e1fa3a4cd"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-9142418393cc6f40"
+      }
+    ],
+    "Strategy Manager": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-96504d9e913d7d6a"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-bf085a0724bedd84"
+      }
+    ],
+    "Verifier": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-bed9c3ef76c58eb1"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-859c762bf38fc35f"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-8fb175a821fbf979"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-85eb6f8331bfab85"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-9cf18eb7774fa932"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-80bf83ebc9ed862e"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-811a268c34fef37b"
+      }
+    ]
+  },
+  "report": "/Users/jiangjinghan/Documents/Codex/2026-11-19/new-chat/work/checkpoint4/runs/live/AMZN_2026-12-07_13-50-50_972763-0500_8dd58867c8/team/report.md",
+  "verified_report": "/Users/jiangjinghan/Documents/Codex/2026-11-19/new-chat/work/checkpoint4/runs/live/AMZN_2026-12-07_13-50-50_972763-0500_8dd58867c8/team/verified_report.md"
+}

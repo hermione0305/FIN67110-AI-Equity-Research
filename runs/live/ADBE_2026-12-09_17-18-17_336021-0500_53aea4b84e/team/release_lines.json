@@ -1,0 +1,56 @@
+{
+  "revenue": [
+    {
+      "line": 103,
+      "text": "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+      "score": 85,
+      "period_labels": [
+        "The following table summarizes Adobe’s first quarter FY2027 targets:",
+        "1 Targets assume non-GAAP operating margin of ~46.5%, GAAP tax rate of ~20.5%, non-GAAP tax rate of ~18.0% and diluted share count of ~380 million for first quarter FY2027.",
+        "Adobe will webcast its fourth quarter and fiscal year 2026 earnings conference call today at 2:00 p.m. Pacific Time from its investor relations website: http://www.adobe.com/ADBE. Earnings documents, including Adobe management’s prepared conference call remarks with slides and an investor datasheet are posted to Adobe’s Investor Relations Website in advance of the conference call for reference.",
+        "Undue reliance should not be placed on the financial information set forth in this press release, which reflects estimates based on information available at this time. These amounts could differ from actual reported amounts stated in Adobe’s Annual Report on Form 10-K for our fiscal year ended Nov. 27, 2026, which Adobe expects to file in Jan. 2027.",
+        "(In millions, except per share data; unaudited)",
+        "| Three Months Ended | | Twelve Months Ended"
+      ],
+      "context": [
+        "| November 27, 2026 | | November 28, 2025 | | November 27, 2026 | | November 28, 2025",
+        "Revenue: | | | | | | |",
+        "Subscription | $ | 6,675 | | | $ | 5,989 | | | $ | 25,871 | | | $ | 22,904 |",
+        "Product | 87 | | | 74 | | | 333 | | | 325 |",
+        "Services and other | 104 | | | 131 | | | 438 | | | 540 |",
+        "Total revenue | 6,866 | | | 6,194 | | | 26,642 | | | 23,769 |",
+        "| | | | | | |",
+        "Cost of revenue: | | | | | | |",
+        "Subscription | 681 | | | 522 | | | 2,440 | | | 2,027 |",
+        "Product | 5 | | | 6 | | | 21 | | | 23 |"
+      ]
+    }
+  ],
+  "diluted_eps": [
+    {
+      "line": 134,
+      "text": "Diluted net income per share | $ | 4.80 | | | $ | 4.45 | | | $ | 18.27 | | | $ | 16.70 |",
+      "score": 140,
+      "period_labels": [
+        "The following table summarizes Adobe’s first quarter FY2027 targets:",
+        "1 Targets assume non-GAAP operating margin of ~46.5%, GAAP tax rate of ~20.5%, non-GAAP tax rate of ~18.0% and diluted share count of ~380 million for first quarter FY2027.",
+        "Adobe will webcast its fourth quarter and fiscal year 2026 earnings conference call today at 2:00 p.m. Pacific Time from its investor relations website: http://www.adobe.com/ADBE. Earnings documents, including Adobe management’s prepared conference call remarks with slides and an investor datasheet are posted to Adobe’s Investor Relations Website in advance of the conference call for reference.",
+        "Undue reliance should not be placed on the financial information set forth in this press release, which reflects estimates based on information available at this time. These amounts could differ from actual reported amounts stated in Adobe’s Annual Report on Form 10-K for our fiscal year ended Nov. 27, 2026, which Adobe expects to file in Jan. 2027.",
+        "(In millions, except per share data; unaudited)",
+        "| Three Months Ended | | Twelve Months Ended"
+      ],
+      "context": [
+        "Income before income taxes | 2,376 | | | 2,264 | | | 9,393 | | | 8,734 |",
+        "Provision for income taxes | 511 | | | 408 | | | 2,100 | | | 1,604 |",
+        "Net income | $ | 1,865 | | | $ | 1,856 | | | $ | 7,293 | | | $ | 7,130 |",
+        "Basic net income per share | $ | 4.81 | | | $ | 4.45 | | | $ | 18.29 | | | $ | 16.73 |",
+        "Shares used to compute basic net income per share | 387 | | | 417 | | | 399 | | | 426 |",
+        "Diluted net income per share | $ | 4.80 | | | $ | 4.45 | | | $ | 18.27 | | | $ | 16.70 |",
+        "Shares used to compute diluted net income per share | 388 | | | 417 | | | 399 | | | 427 |",
+        "5",
+        "Condensed Consolidated Balance Sheets",
+        "(In millions; unaudited)"
+      ]
+    }
+  ]
+}

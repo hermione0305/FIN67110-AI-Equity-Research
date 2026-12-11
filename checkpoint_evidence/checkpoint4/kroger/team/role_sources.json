@@ -1,0 +1,2417 @@
+{
+  "identity:subject": {
+    "source_id": "identity:subject",
+    "kind": "identity",
+    "quote": "Subject: KROGER CO; ticker=KR; mode=quarterly; selected filing=0001104659-26-108926"
+  },
+  "earnings_release_99_1:L1": {
+    "source_id": "earnings_release_99_1:L1",
+    "kind": "line",
+    "quote": "EX-99.1",
+    "document": "earnings_release_99_1",
+    "line": 1,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L2": {
+    "source_id": "earnings_release_99_1:L2",
+    "kind": "line",
+    "quote": "2",
+    "document": "earnings_release_99_1",
+    "line": 2,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L3": {
+    "source_id": "earnings_release_99_1:L3",
+    "kind": "line",
+    "quote": "tm2630942d1_ex99-1.htm",
+    "document": "earnings_release_99_1",
+    "line": 3,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L4": {
+    "source_id": "earnings_release_99_1:L4",
+    "kind": "line",
+    "quote": "EXHIBIT 99.1",
+    "document": "earnings_release_99_1",
+    "line": 4,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L5": {
+    "source_id": "earnings_release_99_1:L5",
+    "kind": "line",
+    "quote": "Exhibit 99.1",
+    "document": "earnings_release_99_1",
+    "line": 5,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L6": {
+    "source_id": "earnings_release_99_1:L6",
+    "kind": "line",
+    "quote": "Kroger Reports Third",
+    "document": "earnings_release_99_1",
+    "line": 6,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L7": {
+    "source_id": "earnings_release_99_1:L7",
+    "kind": "line",
+    "quote": "Quarter 2026 Results",
+    "document": "earnings_release_99_1",
+    "line": 7,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L8": {
+    "source_id": "earnings_release_99_1:L8",
+    "kind": "line",
+    "quote": "and Updates Guidance",
+    "document": "earnings_release_99_1",
+    "line": 8,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L9": {
+    "source_id": "earnings_release_99_1:L9",
+    "kind": "line",
+    "quote": "for 2026",
+    "document": "earnings_release_99_1",
+    "line": 9,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L10": {
+    "source_id": "earnings_release_99_1:L10",
+    "kind": "line",
+    "quote": "Third Quarter Highlights",
+    "document": "earnings_release_99_1",
+    "line": 10,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L11": {
+    "source_id": "earnings_release_99_1:L11",
+    "kind": "line",
+    "quote": "| · | Identical Sales without fuel increased 0.1%",
+    "document": "earnings_release_99_1",
+    "line": 11,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L12": {
+    "source_id": "earnings_release_99_1:L12",
+    "kind": "line",
+    "quote": "| · | Operating Profit of $996 million; EPS of $1.11",
+    "document": "earnings_release_99_1",
+    "line": 12,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L13": {
+    "source_id": "earnings_release_99_1:L13",
+    "kind": "line",
+    "quote": "| · | Adjusted FIFO Operating Profit of $1,121 million and",
+    "document": "earnings_release_99_1",
+    "line": 13,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L14": {
+    "source_id": "earnings_release_99_1:L14",
+    "kind": "line",
+    "quote": "Adjusted EPS of $1.23",
+    "document": "earnings_release_99_1",
+    "line": 14,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L15": {
+    "source_id": "earnings_release_99_1:L15",
+    "kind": "line",
+    "quote": "| · | Adjusted eCommerce sales grew 16% 1 ; Retail",
+    "document": "earnings_release_99_1",
+    "line": 15,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L16": {
+    "source_id": "earnings_release_99_1:L16",
+    "kind": "line",
+    "quote": "Media revenue grew 27%",
+    "document": "earnings_release_99_1",
+    "line": 16,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L17": {
+    "source_id": "earnings_release_99_1:L17",
+    "kind": "line",
+    "quote": "| · | Approved a new $2 billion share repurchase authorization",
+    "document": "earnings_release_99_1",
+    "line": 17,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L18": {
+    "source_id": "earnings_release_99_1:L18",
+    "kind": "line",
+    "quote": "CINCINNATI, December 3, 2026 – The Kroger Co. (NYSE: KR)",
+    "document": "earnings_release_99_1",
+    "line": 18,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L19": {
+    "source_id": "earnings_release_99_1:L19",
+    "kind": "line",
+    "quote": "today reported results for its third quarter ended November 7, 2026. Kroger raised its full-year adjusted net earnings per diluted share",
+    "document": "earnings_release_99_1",
+    "line": 19,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L20": {
+    "source_id": "earnings_release_99_1:L20",
+    "kind": "line",
+    "quote": "guidance and reaffirmed its full-year 2026 identical sales without fuel guidance. The Company also reported progress on the three priorities",
+    "document": "earnings_release_99_1",
+    "line": 20,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L21": {
+    "source_id": "earnings_release_99_1:L21",
+    "kind": "line",
+    "quote": "it outlined at its October Investor Update: Win with the Customer, Driving Profitable Digital Growth, and Modernizing How We Operate.",
+    "document": "earnings_release_99_1",
+    "line": 21,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L22": {
+    "source_id": "earnings_release_99_1:L22",
+    "kind": "line",
+    "quote": "Comments from CEO Greg Foran",
+    "document": "earnings_release_99_1",
+    "line": 22,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L23": {
+    "source_id": "earnings_release_99_1:L23",
+    "kind": "line",
+    "quote": "“Kroger delivered a solid third quarter, with adjusted EPS growth",
+    "document": "earnings_release_99_1",
+    "line": 23,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L24": {
+    "source_id": "earnings_release_99_1:L24",
+    "kind": "line",
+    "quote": "of 17 percent, and we made progress on all three priorities from our Investor Update. We sharpened value for customers, grew eCommerce",
+    "document": "earnings_release_99_1",
+    "line": 24,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L25": {
+    "source_id": "earnings_release_99_1:L25",
+    "kind": "line",
+    "quote": "profitably, and our cost savings are ahead of plan and fully funding our investments. Growing sales remains our top priority, and executing",
+    "document": "earnings_release_99_1",
+    "line": 25,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L26": {
+    "source_id": "earnings_release_99_1:L26",
+    "kind": "line",
+    "quote": "our plan is how we deliver that. I am encouraged by our progress and confident we have the right plan to build America's Favorite Grocer.\"",
+    "document": "earnings_release_99_1",
+    "line": 26,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L27": {
+    "source_id": "earnings_release_99_1:L27",
+    "kind": "line",
+    "quote": "1 Adjusted",
+    "document": "earnings_release_99_1",
+    "line": 27,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L28": {
+    "source_id": "earnings_release_99_1:L28",
+    "kind": "line",
+    "quote": "eCommerce sales exclude the effect of fulfillment center exits in markets where Kroger does not operate stores, the sale of Vitacost,",
+    "document": "earnings_release_99_1",
+    "line": 28,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L29": {
+    "source_id": "earnings_release_99_1:L29",
+    "kind": "line",
+    "quote": "and the discontinuation of Ship Marketplace.",
+    "document": "earnings_release_99_1",
+    "line": 29,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L30": {
+    "source_id": "earnings_release_99_1:L30",
+    "kind": "line",
+    "quote": "1",
+    "document": "earnings_release_99_1",
+    "line": 30,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L31": {
+    "source_id": "earnings_release_99_1:L31",
+    "kind": "line",
+    "quote": "Third Quarter Financial Results",
+    "document": "earnings_release_99_1",
+    "line": 31,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L32": {
+    "source_id": "earnings_release_99_1:L32",
+    "kind": "line",
+    "quote": "| | 3Q26 ($ in millions; except EPS) | | | 3Q25 ($ in millions; except EPS) |",
+    "document": "earnings_release_99_1",
+    "line": 32,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L33": {
+    "source_id": "earnings_release_99_1:L33",
+    "kind": "line",
+    "quote": "ID Sales (1) (Table 4) | | | 0.1 | % | | | 2.6 | %",
+    "document": "earnings_release_99_1",
+    "line": 33,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L34": {
+    "source_id": "earnings_release_99_1:L34",
+    "kind": "line",
+    "quote": "Earnings (Loss) Per Share | | $ | 1.11 | | | $ | (2.02 | )",
+    "document": "earnings_release_99_1",
+    "line": 34,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L35": {
+    "source_id": "earnings_release_99_1:L35",
+    "kind": "line",
+    "quote": "Adjusted EPS (Table 6) | | $ | 1.23 | | | $ | 1.05 |",
+    "document": "earnings_release_99_1",
+    "line": 35,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L36": {
+    "source_id": "earnings_release_99_1:L36",
+    "kind": "line",
+    "quote": "Operating Profit (Loss) | | $ | 996 | | | $ | (1,541 | )",
+    "document": "earnings_release_99_1",
+    "line": 36,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L37": {
+    "source_id": "earnings_release_99_1:L37",
+    "kind": "line",
+    "quote": "Adjusted FIFO Operating Profit (Table 7) | | $ | 1,121 | | | $ | 1,089 |",
+    "document": "earnings_release_99_1",
+    "line": 37,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L38": {
+    "source_id": "earnings_release_99_1:L38",
+    "kind": "line",
+    "quote": "Gross Margin (Table 8) | | | 22.7 | % | | | 22.8 | %",
+    "document": "earnings_release_99_1",
+    "line": 38,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L39": {
+    "source_id": "earnings_release_99_1:L39",
+    "kind": "line",
+    "quote": "FIFO Gross Margin Rate (2) | | | Increased 30 basis points |",
+    "document": "earnings_release_99_1",
+    "line": 39,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L40": {
+    "source_id": "earnings_release_99_1:L40",
+    "kind": "line",
+    "quote": "OG&A Rate (3) | | | Increased 32 basis points |",
+    "document": "earnings_release_99_1",
+    "line": 40,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L41": {
+    "source_id": "earnings_release_99_1:L41",
+    "kind": "line",
+    "quote": "(1) Without fuel and includes an",
+    "document": "earnings_release_99_1",
+    "line": 41,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L42": {
+    "source_id": "earnings_release_99_1:L42",
+    "kind": "line",
+    "quote": "unfavorable 143 basis point impact from the Inflation Reduction Act.",
+    "document": "earnings_release_99_1",
+    "line": 42,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L43": {
+    "source_id": "earnings_release_99_1:L43",
+    "kind": "line",
+    "quote": "(2) Without rent, depreciation",
+    "document": "earnings_release_99_1",
+    "line": 43,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L44": {
+    "source_id": "earnings_release_99_1:L44",
+    "kind": "line",
+    "quote": "and amortization, fuel and adjustment items, if applicable.",
+    "document": "earnings_release_99_1",
+    "line": 44,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L45": {
+    "source_id": "earnings_release_99_1:L45",
+    "kind": "line",
+    "quote": "(3) Without fuel and adjustment",
+    "document": "earnings_release_99_1",
+    "line": 45,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L46": {
+    "source_id": "earnings_release_99_1:L46",
+    "kind": "line",
+    "quote": "items, if applicable.",
+    "document": "earnings_release_99_1",
+    "line": 46,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L47": {
+    "source_id": "earnings_release_99_1:L47",
+    "kind": "line",
+    "quote": "Total company sales were $34.9 billion in the third quarter compared",
+    "document": "earnings_release_99_1",
+    "line": 47,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L48": {
+    "source_id": "earnings_release_99_1:L48",
+    "kind": "line",
+    "quote": "to $33.9 billion for the same period last year. Excluding fuel, the sale of Vitacost and the exit of certain fulfillment centers, sales",
+    "document": "earnings_release_99_1",
+    "line": 48,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L49": {
+    "source_id": "earnings_release_99_1:L49",
+    "kind": "line",
+    "quote": "increased 0.5% compared to the same period last year.",
+    "document": "earnings_release_99_1",
+    "line": 49,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L50": {
+    "source_id": "earnings_release_99_1:L50",
+    "kind": "line",
+    "quote": "Gross margin was 22.7% of sales for the third quarter compared to 22.8%",
+    "document": "earnings_release_99_1",
+    "line": 50,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L51": {
+    "source_id": "earnings_release_99_1:L51",
+    "kind": "line",
+    "quote": "for the same period last year. The decrease in rate was primarily driven by the mix effect of higher fuel sales, higher transportation",
+    "document": "earnings_release_99_1",
+    "line": 51,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L52": {
+    "source_id": "earnings_release_99_1:L52",
+    "kind": "line",
+    "quote": "costs and investments in customer value. These pressures were partially offset by improvement in eCommerce profitability and Retail Media,",
+    "document": "earnings_release_99_1",
+    "line": 52,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L53": {
+    "source_id": "earnings_release_99_1:L53",
+    "kind": "line",
+    "quote": "favorable Pharmacy mix, sourcing initiatives, a LIFO credit and lower depreciation and amortization.",
+    "document": "earnings_release_99_1",
+    "line": 53,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L54": {
+    "source_id": "earnings_release_99_1:L54",
+    "kind": "line",
+    "quote": "The FIFO gross margin rate, excluding rent, depreciation and amortization,",
+    "document": "earnings_release_99_1",
+    "line": 54,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L55": {
+    "source_id": "earnings_release_99_1:L55",
+    "kind": "line",
+    "quote": "and fuel increased 30 basis points compared to the same period last year. The improvement was primarily driven by favorable Pharmacy mix,",
+    "document": "earnings_release_99_1",
+    "line": 55,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L56": {
+    "source_id": "earnings_release_99_1:L56",
+    "kind": "line",
+    "quote": "sourcing initiatives, improving eCommerce profitability and growth in Retail Media. These benefits were partially offset by higher transportation",
+    "document": "earnings_release_99_1",
+    "line": 56,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L57": {
+    "source_id": "earnings_release_99_1:L57",
+    "kind": "line",
+    "quote": "costs and investments in customer value.",
+    "document": "earnings_release_99_1",
+    "line": 57,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L58": {
+    "source_id": "earnings_release_99_1:L58",
+    "kind": "line",
+    "quote": "The LIFO credit for the quarter was $3 million, compared to a LIFO",
+    "document": "earnings_release_99_1",
+    "line": 58,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L59": {
+    "source_id": "earnings_release_99_1:L59",
+    "kind": "line",
+    "quote": "charge of $44 million for the same period last year.",
+    "document": "earnings_release_99_1",
+    "line": 59,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L60": {
+    "source_id": "earnings_release_99_1:L60",
+    "kind": "line",
+    "quote": "The Operating, General and Administrative rate, excluding fuel and",
+    "document": "earnings_release_99_1",
+    "line": 60,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L61": {
+    "source_id": "earnings_release_99_1:L61",
+    "kind": "line",
+    "quote": "adjustment items, increased 32 basis points compared to the same period last year. The increase was primarily attributable to planned",
+    "document": "earnings_release_99_1",
+    "line": 61,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L62": {
+    "source_id": "earnings_release_99_1:L62",
+    "kind": "line",
+    "quote": "investments in associate wages and sales deleverage, partially offset by ongoing productivity initiatives, disciplined cost management,",
+    "document": "earnings_release_99_1",
+    "line": 62,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L63": {
+    "source_id": "earnings_release_99_1:L63",
+    "kind": "line",
+    "quote": "and the cycling of an accelerated multi-employer pension plan contribution from the prior-year.",
+    "document": "earnings_release_99_1",
+    "line": 63,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L64": {
+    "source_id": "earnings_release_99_1:L64",
+    "kind": "line",
+    "quote": "Capital Allocation",
+    "document": "earnings_release_99_1",
+    "line": 64,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L65": {
+    "source_id": "earnings_release_99_1:L65",
+    "kind": "line",
+    "quote": "Kroger expects to continue to generate strong",
+    "document": "earnings_release_99_1",
+    "line": 65,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L66": {
+    "source_id": "earnings_release_99_1:L66",
+    "kind": "line",
+    "quote": "free cash flow and remains committed to investing in the business to drive long-term sustainable net earnings growth, as well as maintaining",
+    "document": "earnings_release_99_1",
+    "line": 66,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L67": {
+    "source_id": "earnings_release_99_1:L67",
+    "kind": "line",
+    "quote": "its current investment grade credit rating. The Company expects to continue to pay its quarterly dividend and expects this to increase",
+    "document": "earnings_release_99_1",
+    "line": 67,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L68": {
+    "source_id": "earnings_release_99_1:L68",
+    "kind": "line",
+    "quote": "over time, subject to board approval.",
+    "document": "earnings_release_99_1",
+    "line": 68,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L69": {
+    "source_id": "earnings_release_99_1:L69",
+    "kind": "line",
+    "quote": "1",
+    "document": "earnings_release_99_1",
+    "line": 69,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L70": {
+    "source_id": "earnings_release_99_1:L70",
+    "kind": "line",
+    "quote": "During the quarter, Kroger completed its remaining",
+    "document": "earnings_release_99_1",
+    "line": 70,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L71": {
+    "source_id": "earnings_release_99_1:L71",
+    "kind": "line",
+    "quote": "share repurchases under the previously approved $2 billion share repurchase authorization. Today, Kroger’s Board of Directors approved",
+    "document": "earnings_release_99_1",
+    "line": 71,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L72": {
+    "source_id": "earnings_release_99_1:L72",
+    "kind": "line",
+    "quote": "an additional $2 billion share repurchase authorization. Kroger expects to complete these repurchases by the end of Fiscal Year 2027.",
+    "document": "earnings_release_99_1",
+    "line": 72,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L73": {
+    "source_id": "earnings_release_99_1:L73",
+    "kind": "line",
+    "quote": "Kroger’s net total debt to adjusted",
+    "document": "earnings_release_99_1",
+    "line": 73,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L74": {
+    "source_id": "earnings_release_99_1:L74",
+    "kind": "line",
+    "quote": "EBITDA ratio is 2.06, compared to 1.73 a year ago (Table 5). The company’s net total debt to adjusted EBITDA ratio target range",
+    "document": "earnings_release_99_1",
+    "line": 74,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L75": {
+    "source_id": "earnings_release_99_1:L75",
+    "kind": "line",
+    "quote": "is 2.30 to 2.50. Kroger’s strong balance sheet provides ample opportunities for the Company to invest in the business and enhance",
+    "document": "earnings_release_99_1",
+    "line": 75,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L76": {
+    "source_id": "earnings_release_99_1:L76",
+    "kind": "line",
+    "quote": "shareholder value.",
+    "document": "earnings_release_99_1",
+    "line": 76,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L77": {
+    "source_id": "earnings_release_99_1:L77",
+    "kind": "line",
+    "quote": "Full-Year 2026 Guidance*",
+    "document": "earnings_release_99_1",
+    "line": 77,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L78": {
+    "source_id": "earnings_release_99_1:L78",
+    "kind": "line",
+    "quote": "Adjusted Metric* | | FY26 Guidance as of September 11, 2026 | | | FY26 Guidance as of December 3, 2026 |",
+    "document": "earnings_release_99_1",
+    "line": 78,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L79": {
+    "source_id": "earnings_release_99_1:L79",
+    "kind": "line",
+    "quote": "Identical Sales without fuel** | | | 0.2% - 0.8% | | | | 0.2% - 0.8% |",
+    "document": "earnings_release_99_1",
+    "line": 79,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L80": {
+    "source_id": "earnings_release_99_1:L80",
+    "kind": "line",
+    "quote": "FIFO Operating Profit | | | $5.0 - $5.2 billion | | | | $5.0 - $5.2 billion |",
+    "document": "earnings_release_99_1",
+    "line": 80,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L81": {
+    "source_id": "earnings_release_99_1:L81",
+    "kind": "line",
+    "quote": "EPS | | | $5.10 - $5.30 | | | | $5.20 - $5.35 |",
+    "document": "earnings_release_99_1",
+    "line": 81,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L82": {
+    "source_id": "earnings_release_99_1:L82",
+    "kind": "line",
+    "quote": "Free Cash Flow | | | $2.7 - $2.9 billion | | | | $2.7 - $2.9 billion |",
+    "document": "earnings_release_99_1",
+    "line": 82,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L83": {
+    "source_id": "earnings_release_99_1:L83",
+    "kind": "line",
+    "quote": "Cap Ex | | | $3.8 - $4.0 billion | | | | $3.8 - $4.0 billion |",
+    "document": "earnings_release_99_1",
+    "line": 83,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L84": {
+    "source_id": "earnings_release_99_1:L84",
+    "kind": "line",
+    "quote": "Tax Rate*** | | | 23 | % | | | 23 | %",
+    "document": "earnings_release_99_1",
+    "line": 84,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L85": {
+    "source_id": "earnings_release_99_1:L85",
+    "kind": "line",
+    "quote": "* Without adjusted items, if applicable. Kroger is unable to provide",
+    "document": "earnings_release_99_1",
+    "line": 85,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L86": {
+    "source_id": "earnings_release_99_1:L86",
+    "kind": "line",
+    "quote": "a full reconciliation of the GAAP and non-GAAP measures used in 2026 guidance without unreasonable effort because it is not possible to",
+    "document": "earnings_release_99_1",
+    "line": 86,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L87": {
+    "source_id": "earnings_release_99_1:L87",
+    "kind": "line",
+    "quote": "predict certain of our adjustment items with a reasonable degree of certainty. This information is dependent upon future events and may",
+    "document": "earnings_release_99_1",
+    "line": 87,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L88": {
+    "source_id": "earnings_release_99_1:L88",
+    "kind": "line",
+    "quote": "be outside of our control and its unavailability could have a significant impact on 2026 GAAP financial results.",
+    "document": "earnings_release_99_1",
+    "line": 88,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L89": {
+    "source_id": "earnings_release_99_1:L89",
+    "kind": "line",
+    "quote": "** Includes approximately 130 basis points unfavorable impact from",
+    "document": "earnings_release_99_1",
+    "line": 89,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L90": {
+    "source_id": "earnings_release_99_1:L90",
+    "kind": "line",
+    "quote": "the Inflation Reduction Act.",
+    "document": "earnings_release_99_1",
+    "line": 90,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L91": {
+    "source_id": "earnings_release_99_1:L91",
+    "kind": "line",
+    "quote": "*** The adjusted tax rate reflects typical tax adjustments and does",
+    "document": "earnings_release_99_1",
+    "line": 91,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L92": {
+    "source_id": "earnings_release_99_1:L92",
+    "kind": "line",
+    "quote": "not reflect changes to the rate from the completion of income tax audit examinations and changes in tax laws and policies, which cannot",
+    "document": "earnings_release_99_1",
+    "line": 92,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L93": {
+    "source_id": "earnings_release_99_1:L93",
+    "kind": "line",
+    "quote": "be predicted.",
+    "document": "earnings_release_99_1",
+    "line": 93,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L94": {
+    "source_id": "earnings_release_99_1:L94",
+    "kind": "line",
+    "quote": "Comments from CFO David Kennerley",
+    "document": "earnings_release_99_1",
+    "line": 94,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L95": {
+    "source_id": "earnings_release_99_1:L95",
+    "kind": "line",
+    "quote": "“Our third quarter results reflect the strong execution by our",
+    "document": "earnings_release_99_1",
+    "line": 95,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L96": {
+    "source_id": "earnings_release_99_1:L96",
+    "kind": "line",
+    "quote": "teams and the flexibility of our business model. Adjusted earnings per diluted share grew 17%.",
+    "document": "earnings_release_99_1",
+    "line": 96,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L97": {
+    "source_id": "earnings_release_99_1:L97",
+    "kind": "line",
+    "quote": "Based on our results through three quarters, we now expect identical",
+    "document": "earnings_release_99_1",
+    "line": 97,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L98": {
+    "source_id": "earnings_release_99_1:L98",
+    "kind": "line",
+    "quote": "sales without fuel and adjusted FIFO operating profit to finish toward the low end of their respective ranges. We are increasing our adjusted",
+    "document": "earnings_release_99_1",
+    "line": 98,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L99": {
+    "source_id": "earnings_release_99_1:L99",
+    "kind": "line",
+    "quote": "EPS guidance to $5.20 to $5.35, primarily reflecting lower LIFO expectations. We will continue to invest in value for our customers, manage",
+    "document": "earnings_release_99_1",
+    "line": 99,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L100": {
+    "source_id": "earnings_release_99_1:L100",
+    "kind": "line",
+    "quote": "our margins with discipline, and create long-term shareholder value.”",
+    "document": "earnings_release_99_1",
+    "line": 100,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L107": {
+    "source_id": "earnings_release_99_1:L107",
+    "kind": "line",
+    "quote": "Kroger's third quarter 2026 ended on November",
+    "document": "earnings_release_99_1",
+    "line": 107,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L156": {
+    "source_id": "earnings_release_99_1:L156",
+    "kind": "line",
+    "quote": "Note: Kroger's quarterly conference call with",
+    "document": "earnings_release_99_1",
+    "line": 156,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L159": {
+    "source_id": "earnings_release_99_1:L159",
+    "kind": "line",
+    "quote": "3 rd Quarter 2026 Tables Include:",
+    "document": "earnings_release_99_1",
+    "line": 159,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L176": {
+    "source_id": "earnings_release_99_1:L176",
+    "kind": "line",
+    "quote": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+    "document": "earnings_release_99_1",
+    "line": 176,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L177": {
+    "source_id": "earnings_release_99_1:L177",
+    "kind": "line",
+    "quote": "(in millions, except per share amounts)",
+    "document": "earnings_release_99_1",
+    "line": 177,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L178": {
+    "source_id": "earnings_release_99_1:L178",
+    "kind": "line",
+    "quote": "(unaudited)",
+    "document": "earnings_release_99_1",
+    "line": 178,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L179": {
+    "source_id": "earnings_release_99_1:L179",
+    "kind": "line",
+    "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+    "document": "earnings_release_99_1",
+    "line": 179,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L180": {
+    "source_id": "earnings_release_99_1:L180",
+    "kind": "line",
+    "quote": "| | 2026 | | | 2025 | | | 2026 | | | 2025 |",
+    "document": "earnings_release_99_1",
+    "line": 180,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L181": {
+    "source_id": "earnings_release_99_1:L181",
+    "kind": "line",
+    "quote": "SALES | | $ | 34,874 | | | 100.0 | % | | $ | 33,859 | | | 100.0 | % | | $ | 115,616 | | | 100.0 | % | | $ | 112,917 | | | 100.0 | %",
+    "document": "earnings_release_99_1",
+    "line": 181,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L182": {
+    "source_id": "earnings_release_99_1:L182",
+    "kind": "line",
+    "quote": "| | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "earnings_release_99_1",
+    "line": 182,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L183": {
+    "source_id": "earnings_release_99_1:L183",
+    "kind": "line",
+    "quote": "OPERATING EXPENSES | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "earnings_release_99_1",
+    "line": 183,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L184": {
+    "source_id": "earnings_release_99_1:L184",
+    "kind": "line",
+    "quote": "MERCHANDISE COSTS, INCLUDING ADVERTISING, WAREHOUSING",
+    "document": "earnings_release_99_1",
+    "line": 184,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L185": {
+    "source_id": "earnings_release_99_1:L185",
+    "kind": "line",
+    "quote": "AND TRANSPORTATION (a), AND LIFO CHARGE (b) | | | 26,846 | | | 77.0 | | | | 25,957 | | | 76.7 | | | | 89,101 | | | 77.1 | | | | 86,638 | | | 76.7 |",
+    "document": "earnings_release_99_1",
+    "line": 185,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L186": {
+    "source_id": "earnings_release_99_1:L186",
+    "kind": "line",
+    "quote": "OPERATING, GENERAL AND ADMINISTRATIVE (a) | | | 6,110 | | | 17.5 | | | | 8,467 | | | 25.0 | | | | 20,025 | | | 17.3 | | | | 22,358 | | | 19.8 |",
+    "document": "earnings_release_99_1",
+    "line": 186,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L212": {
+    "source_id": "earnings_release_99_1:L212",
+    "kind": "line",
+    "quote": "PER BASIC COMMON SHARE | | $ | 1.12 | | | | | | $ | (2.02 | ) | | | | | $ | 3.63 | | | | | | $ | 0.23 | | | |",
+    "document": "earnings_release_99_1",
+    "line": 212,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L213": {
+    "source_id": "earnings_release_99_1:L213",
+    "kind": "line",
+    "quote": "| | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "earnings_release_99_1",
+    "line": 213,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L214": {
+    "source_id": "earnings_release_99_1:L214",
+    "kind": "line",
+    "quote": "AVERAGE NUMBER OF COMMON SHARES USED IN BASIC CALCULATION | | | 589 | | | | | | | 655 | | | | | | | 604 | | | | | | | 659 | | | |",
+    "document": "earnings_release_99_1",
+    "line": 214,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L215": {
+    "source_id": "earnings_release_99_1:L215",
+    "kind": "line",
+    "quote": "| | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "earnings_release_99_1",
+    "line": 215,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L216": {
+    "source_id": "earnings_release_99_1:L216",
+    "kind": "line",
+    "quote": "NET EARNINGS (LOSS) ATTRIBUTABLE TO THE KROGER CO.",
+    "document": "earnings_release_99_1",
+    "line": 216,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L217": {
+    "source_id": "earnings_release_99_1:L217",
+    "kind": "line",
+    "quote": "PER DILUTED COMMON SHARE | | $ | 1.11 | | | | | | $ | (2.02 | ) | | | | | $ | 3.62 | | | | | | $ | 0.23 | | | |",
+    "document": "earnings_release_99_1",
+    "line": 217,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L218": {
+    "source_id": "earnings_release_99_1:L218",
+    "kind": "line",
+    "quote": "| | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "earnings_release_99_1",
+    "line": 218,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L219": {
+    "source_id": "earnings_release_99_1:L219",
+    "kind": "line",
+    "quote": "AVERAGE NUMBER OF COMMON SHARES USED IN DILUTED CALCULATION | | | 591 | | | | | | | 655 | | | | | | | 606 | | | | | | | 662 | | | |",
+    "document": "earnings_release_99_1",
+    "line": 219,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L220": {
+    "source_id": "earnings_release_99_1:L220",
+    "kind": "line",
+    "quote": "| | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+    "document": "earnings_release_99_1",
+    "line": 220,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L221": {
+    "source_id": "earnings_release_99_1:L221",
+    "kind": "line",
+    "quote": "DIVIDENDS DECLARED PER COMMON SHARE | | $ | 0.39 | | | | | | $ | 0.35 | | | | | | $ | 1.13 | | | | | | $ | 1.02 | | | |",
+    "document": "earnings_release_99_1",
+    "line": 221,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L222": {
+    "source_id": "earnings_release_99_1:L222",
+    "kind": "line",
+    "quote": "| Note: | Certain percentages may not sum due to rounding.",
+    "document": "earnings_release_99_1",
+    "line": 222,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L244": {
+    "source_id": "earnings_release_99_1:L244",
+    "kind": "line",
+    "quote": "CONSOLIDATED BALANCE SHEETS",
+    "document": "earnings_release_99_1",
+    "line": 244,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L247": {
+    "source_id": "earnings_release_99_1:L247",
+    "kind": "line",
+    "quote": "| | November 7, | | | November 8, |",
+    "document": "earnings_release_99_1",
+    "line": 247,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L248": {
+    "source_id": "earnings_release_99_1:L248",
+    "kind": "line",
+    "quote": "| | 2026 | | | 2025 |",
+    "document": "earnings_release_99_1",
+    "line": 248,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L433": {
+    "source_id": "earnings_release_99_1:L433",
+    "kind": "line",
+    "quote": "(in millions, except per share amounts)",
+    "document": "earnings_release_99_1",
+    "line": 433,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L437": {
+    "source_id": "earnings_release_99_1:L437",
+    "kind": "line",
+    "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+    "document": "earnings_release_99_1",
+    "line": 437,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L480": {
+    "source_id": "earnings_release_99_1:L480",
+    "kind": "line",
+    "quote": "(in millions, except per share amounts)",
+    "document": "earnings_release_99_1",
+    "line": 480,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L519": {
+    "source_id": "earnings_release_99_1:L519",
+    "kind": "line",
+    "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+    "document": "earnings_release_99_1",
+    "line": 519,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "earnings_release_99_1:L548": {
+    "source_id": "earnings_release_99_1:L548",
+    "kind": "line",
+    "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+    "document": "earnings_release_99_1",
+    "line": 548,
+    "filing": "0001104659-26-134087",
+    "filing_period_end": "2026-12-03",
+    "period_end": null
+  },
+  "fact:subject:revenue:current": {
+    "source_id": "fact:subject:revenue:current",
+    "kind": "missing",
+    "quote": "revenue current: unavailable",
+    "value": null
+  },
+  "fact:subject:revenue:prior": {
+    "source_id": "fact:subject:revenue:prior",
+    "kind": "missing",
+    "quote": "revenue prior: unavailable",
+    "value": null
+  },
+  "fact:subject:revenue:ytd_current": {
+    "source_id": "fact:subject:revenue:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: revenue = 80,742,000,000 USD; us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; start=2026-02-01; end=2026-08-15; filing=0001104659-26-108926",
+    "value": 80742000000,
+    "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "period_start": "2026-02-01",
+    "period_end": "2026-08-15",
+    "filing": "0001104659-26-108926",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:revenue:ytd_prior": {
+    "source_id": "fact:subject:revenue:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: revenue = 79,058,000,000 USD; us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; start=2025-02-02; end=2025-08-16; filing=0001104659-26-108926",
+    "value": 79058000000,
+    "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "period_start": "2025-02-02",
+    "period_end": "2025-08-16",
+    "filing": "0001104659-26-108926",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:operating_income:current": {
+    "source_id": "fact:subject:operating_income:current",
+    "kind": "missing",
+    "quote": "operating_income current: unavailable",
+    "value": null
+  },
+  "fact:subject:operating_income:prior": {
+    "source_id": "fact:subject:operating_income:prior",
+    "kind": "missing",
+    "quote": "operating_income prior: unavailable",
+    "value": null
+  },
+  "fact:subject:operating_income:ytd_current": {
+    "source_id": "fact:subject:operating_income:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: operating_income = 2,378,000,000 USD; us-gaap:OperatingIncomeLoss; start=2026-02-01; end=2026-08-15; filing=0001104659-26-108926",
+    "value": 2378000000,
+    "tag": "us-gaap:OperatingIncomeLoss",
+    "period_start": "2026-02-01",
+    "period_end": "2026-08-15",
+    "filing": "0001104659-26-108926",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:operating_income:ytd_prior": {
+    "source_id": "fact:subject:operating_income:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: operating_income = 2,185,000,000 USD; us-gaap:OperatingIncomeLoss; start=2025-02-02; end=2025-08-16; filing=0001104659-26-108926",
+    "value": 2185000000,
+    "tag": "us-gaap:OperatingIncomeLoss",
+    "period_start": "2025-02-02",
+    "period_end": "2025-08-16",
+    "filing": "0001104659-26-108926",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:net_income:current": {
+    "source_id": "fact:subject:net_income:current",
+    "kind": "missing",
+    "quote": "net_income current: unavailable",
+    "value": null
+  },
+  "fact:subject:net_income:prior": {
+    "source_id": "fact:subject:net_income:prior",
+    "kind": "missing",
+    "quote": "net_income prior: unavailable",
+    "value": null
+  },
+  "fact:subject:net_income:ytd_current": {
+    "source_id": "fact:subject:net_income:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: net_income = 1,543,000,000 USD; us-gaap:NetIncomeLoss; start=2026-02-01; end=2026-08-15; filing=0001104659-26-108926",
+    "value": 1543000000,
+    "tag": "us-gaap:NetIncomeLoss",
+    "period_start": "2026-02-01",
+    "period_end": "2026-08-15",
+    "filing": "0001104659-26-108926",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:net_income:ytd_prior": {
+    "source_id": "fact:subject:net_income:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: net_income = 1,475,000,000 USD; us-gaap:NetIncomeLoss; start=2025-02-02; end=2025-08-16; filing=0001104659-26-108926",
+    "value": 1475000000,
+    "tag": "us-gaap:NetIncomeLoss",
+    "period_start": "2025-02-02",
+    "period_end": "2025-08-16",
+    "filing": "0001104659-26-108926",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:diluted_eps:current": {
+    "source_id": "fact:subject:diluted_eps:current",
+    "kind": "missing",
+    "quote": "diluted_eps current: unavailable",
+    "value": null
+  },
+  "fact:subject:diluted_eps:prior": {
+    "source_id": "fact:subject:diluted_eps:prior",
+    "kind": "missing",
+    "quote": "diluted_eps prior: unavailable",
+    "value": null
+  },
+  "fact:subject:diluted_eps:ytd_current": {
+    "source_id": "fact:subject:diluted_eps:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: diluted_eps = 2.51 USD/shares; us-gaap:EarningsPerShareDiluted; start=2026-02-01; end=2026-08-15; filing=0001104659-26-108926",
+    "value": 2.51,
+    "tag": "us-gaap:EarningsPerShareDiluted",
+    "period_start": "2026-02-01",
+    "period_end": "2026-08-15",
+    "filing": "0001104659-26-108926",
+    "unit": "USD/shares",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:diluted_eps:ytd_prior": {
+    "source_id": "fact:subject:diluted_eps:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: diluted_eps = 2.2 USD/shares; us-gaap:EarningsPerShareDiluted; start=2025-02-02; end=2025-08-16; filing=0001104659-26-108926",
+    "value": 2.2,
+    "tag": "us-gaap:EarningsPerShareDiluted",
+    "period_start": "2025-02-02",
+    "period_end": "2025-08-16",
+    "filing": "0001104659-26-108926",
+    "unit": "USD/shares",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:equity:current": {
+    "source_id": "fact:subject:equity:current",
+    "kind": "missing",
+    "quote": "equity current: unavailable",
+    "value": null
+  },
+  "fact:subject:equity:prior": {
+    "source_id": "fact:subject:equity:prior",
+    "kind": "missing",
+    "quote": "equity prior: unavailable",
+    "value": null
+  },
+  "fact:subject:equity:ytd_current": {
+    "source_id": "fact:subject:equity:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: equity = 5,840,000,000 USD; us-gaap:StockholdersEquity; start=instant; end=2026-08-15; filing=0001104659-26-108926",
+    "value": 5840000000,
+    "tag": "us-gaap:StockholdersEquity",
+    "period_start": null,
+    "period_end": "2026-08-15",
+    "filing": "0001104659-26-108926",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:equity:ytd_prior": {
+    "source_id": "fact:subject:equity:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: equity = 9,277,000,000 USD; us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest; start=instant; end=2025-08-16; filing=0001104659-26-108926",
+    "value": 9277000000,
+    "tag": "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    "period_start": null,
+    "period_end": "2025-08-16",
+    "filing": "0001104659-26-108926",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:long_term_debt:current": {
+    "source_id": "fact:subject:long_term_debt:current",
+    "kind": "missing",
+    "quote": "long_term_debt current: unavailable",
+    "value": null
+  },
+  "fact:subject:long_term_debt:prior": {
+    "source_id": "fact:subject:long_term_debt:prior",
+    "kind": "missing",
+    "quote": "long_term_debt prior: unavailable",
+    "value": null
+  },
+  "fact:subject:long_term_debt:ytd_current": {
+    "source_id": "fact:subject:long_term_debt:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: long_term_debt = 13,915,000,000 USD; us-gaap:LongTermDebtNoncurrent; start=instant; end=2026-08-15; filing=0001104659-26-108926",
+    "value": 13915000000,
+    "tag": "us-gaap:LongTermDebtNoncurrent",
+    "period_start": null,
+    "period_end": "2026-08-15",
+    "filing": "0001104659-26-108926",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:long_term_debt:ytd_prior": {
+    "source_id": "fact:subject:long_term_debt:ytd_prior",
+    "kind": "missing",
+    "quote": "long_term_debt ytd_prior: unavailable",
+    "value": null
+  },
+  "fact:subject:current_debt:current": {
+    "source_id": "fact:subject:current_debt:current",
+    "kind": "missing",
+    "quote": "current_debt current: unavailable",
+    "value": null
+  },
+  "fact:subject:current_debt:prior": {
+    "source_id": "fact:subject:current_debt:prior",
+    "kind": "missing",
+    "quote": "current_debt prior: unavailable",
+    "value": null
+  },
+  "fact:subject:current_debt:ytd_current": {
+    "source_id": "fact:subject:current_debt:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: current_debt = 1,452,000,000 USD; us-gaap:LongTermDebtCurrent; start=instant; end=2026-08-15; filing=0001104659-26-108926",
+    "value": 1452000000,
+    "tag": "us-gaap:LongTermDebtCurrent",
+    "period_start": null,
+    "period_end": "2026-08-15",
+    "filing": "0001104659-26-108926",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:current_debt:ytd_prior": {
+    "source_id": "fact:subject:current_debt:ytd_prior",
+    "kind": "missing",
+    "quote": "current_debt ytd_prior: unavailable",
+    "value": null
+  },
+  "fact:subject:operating_cash_flow:current": {
+    "source_id": "fact:subject:operating_cash_flow:current",
+    "kind": "missing",
+    "quote": "operating_cash_flow current: unavailable",
+    "value": null
+  },
+  "fact:subject:operating_cash_flow:prior": {
+    "source_id": "fact:subject:operating_cash_flow:prior",
+    "kind": "missing",
+    "quote": "operating_cash_flow prior: unavailable",
+    "value": null
+  },
+  "fact:subject:operating_cash_flow:ytd_current": {
+    "source_id": "fact:subject:operating_cash_flow:ytd_current",
+    "kind": "fact",
+    "quote": "year-to-date ytd_current: operating_cash_flow = 3,085,000,000 USD; us-gaap:NetCashProvidedByUsedInOperatingActivities; start=2026-02-01; end=2026-08-15; filing=0001104659-26-108926",
+    "value": 3085000000,
+    "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+    "period_start": "2026-02-01",
+    "period_end": "2026-08-15",
+    "filing": "0001104659-26-108926",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:operating_cash_flow:ytd_prior": {
+    "source_id": "fact:subject:operating_cash_flow:ytd_prior",
+    "kind": "fact",
+    "quote": "year-to-date ytd_prior: operating_cash_flow = 3,688,000,000 USD; us-gaap:NetCashProvidedByUsedInOperatingActivities; start=2025-02-02; end=2025-08-16; filing=0001104659-26-108926",
+    "value": 3688000000,
+    "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+    "period_start": "2025-02-02",
+    "period_end": "2025-08-16",
+    "filing": "0001104659-26-108926",
+    "unit": "USD",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926108926/0001104659-26-108926-index.html"
+  },
+  "fact:subject:capex:current": {
+    "source_id": "fact:subject:capex:current",
+    "kind": "missing",
+    "quote": "capex current: unavailable",
+    "value": null
+  },
+  "fact:subject:capex:prior": {
+    "source_id": "fact:subject:capex:prior",
+    "kind": "missing",
+    "quote": "capex prior: unavailable",
+    "value": null
+  },
+  "fact:subject:capex:ytd_current": {
+    "source_id": "fact:subject:capex:ytd_current",
+    "kind": "missing",
+    "quote": "capex ytd_current: unavailable",
+    "value": null
+  },
+  "fact:subject:capex:ytd_prior": {
+    "source_id": "fact:subject:capex:ytd_prior",
+    "kind": "missing",
+    "quote": "capex ytd_prior: unavailable",
+    "value": null
+  },
+  "input:price": {
+    "source_id": "input:price",
+    "kind": "price",
+    "value": 66.94,
+    "quote": "User price; quarterly EPS is not an annual or trailing P/E denominator.",
+    "filing": "user input, not an SEC filing",
+    "period_end": "2026-12-03T10:33:46.460344-05:00"
+  },
+  "ratio:subject:revenue_growth_pct": {
+    "source_id": "ratio:subject:revenue_growth_pct",
+    "kind": "ratio",
+    "value": null,
+    "quote": "revenue_growth_pct: unavailable: required fact is missing",
+    "arithmetic": "unavailable: required fact is missing",
+    "period_end": "2026-08-15",
+    "inputs": [
+      {
+        "source_id": "fact:subject:revenue:current",
+        "kind": "missing",
+        "quote": "revenue current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:revenue:prior",
+        "kind": "missing",
+        "quote": "revenue prior: unavailable",
+        "value": null
+      }
+    ]
+  },
+  "ratio:subject:operating_margin_pct": {
+    "source_id": "ratio:subject:operating_margin_pct",
+    "kind": "ratio",
+    "value": null,
+    "quote": "operating_margin_pct: unavailable: required fact is missing",
+    "arithmetic": "unavailable: required fact is missing",
+    "period_end": "2026-08-15",
+    "inputs": [
+      {
+        "source_id": "fact:subject:operating_income:current",
+        "kind": "missing",
+        "quote": "operating_income current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:revenue:current",
+        "kind": "missing",
+        "quote": "revenue current: unavailable",
+        "value": null
+      }
+    ]
+  },
+  "ratio:subject:return_on_average_equity_pct": {
+    "source_id": "ratio:subject:return_on_average_equity_pct",
+    "kind": "ratio",
+    "value": null,
+    "quote": "return_on_average_equity_pct: unavailable: comparable prior-year equity is not beginning-of-quarter equity; no annualization",
+    "arithmetic": "unavailable: comparable prior-year equity is not beginning-of-quarter equity; no annualization",
+    "period_end": "2026-08-15",
+    "inputs": [
+      {
+        "source_id": "fact:subject:net_income:current",
+        "kind": "missing",
+        "quote": "net_income current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:equity:current",
+        "kind": "missing",
+        "quote": "equity current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:equity:prior",
+        "kind": "missing",
+        "quote": "equity prior: unavailable",
+        "value": null
+      }
+    ]
+  },
+  "ratio:subject:debt_to_equity": {
+    "source_id": "ratio:subject:debt_to_equity",
+    "kind": "ratio",
+    "value": null,
+    "quote": "debt_to_equity: unavailable: required fact is missing",
+    "arithmetic": "unavailable: required fact is missing",
+    "period_end": "2026-08-15",
+    "inputs": [
+      {
+        "source_id": "fact:subject:long_term_debt:current",
+        "kind": "missing",
+        "quote": "long_term_debt current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:current_debt:current",
+        "kind": "missing",
+        "quote": "current_debt current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:equity:current",
+        "kind": "missing",
+        "quote": "equity current: unavailable",
+        "value": null
+      }
+    ]
+  },
+  "ratio:subject:free_cash_flow_USD": {
+    "source_id": "ratio:subject:free_cash_flow_USD",
+    "kind": "ratio",
+    "value": null,
+    "quote": "free_cash_flow_USD: unavailable: required fact is missing",
+    "arithmetic": "unavailable: required fact is missing",
+    "period_end": "2026-08-15",
+    "inputs": [
+      {
+        "source_id": "fact:subject:operating_cash_flow:current",
+        "kind": "missing",
+        "quote": "operating_cash_flow current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:capex:current",
+        "kind": "missing",
+        "quote": "capex current: unavailable",
+        "value": null
+      }
+    ]
+  },
+  "ratio:subject:price_to_earnings": {
+    "source_id": "ratio:subject:price_to_earnings",
+    "kind": "ratio",
+    "value": null,
+    "quote": "price_to_earnings: unavailable: quarterly EPS is not annual or trailing-twelve-month EPS; no annualization",
+    "arithmetic": "unavailable: quarterly EPS is not annual or trailing-twelve-month EPS; no annualization",
+    "period_end": "2026-08-15",
+    "inputs": [
+      {
+        "source_id": "fact:subject:diluted_eps:current",
+        "kind": "missing",
+        "quote": "diluted_eps current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "input:price",
+        "kind": "price",
+        "value": 66.94,
+        "quote": "User price; quarterly EPS is not an annual or trailing P/E denominator.",
+        "filing": "user input, not an SEC filing",
+        "period_end": "2026-12-03T10:33:46.460344-05:00"
+      }
+    ]
+  },
+  "quarter:subject:revenue:current": {
+    "source_id": "quarter:subject:revenue:current",
+    "kind": "quarter_fact",
+    "value": "34874",
+    "document": "earnings_release_99_1",
+    "line": 181,
+    "quote": "SALES | | $ | 34,874 | | | 100.0 | % | | $ | 33,859 | | | 100.0 | % | | $ | 115,616 | | | 100.0 | % | | $ | 112,917 | | | 100.0 | %",
+    "filing": "0001104659-26-134087",
+    "period_start": null,
+    "period_end": "2026-11-07",
+    "duration": null,
+    "start_basis": "Quarter start and duration are not stated; no start is inferred.",
+    "unit": "USD millions",
+    "column": 0,
+    "period_evidence": [
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 176,
+        "quote": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 177,
+        "quote": "(in millions, except per share amounts)",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 179,
+        "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 180,
+        "quote": "| | 2026 | | | 2025 | | | 2026 | | | 2025 |",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 19,
+        "quote": "today reported results for its third quarter ended November 7, 2026. Kroger raised its full-year adjusted net earnings per diluted share",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 244,
+        "quote": "CONSOLIDATED BALANCE SHEETS",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 247,
+        "quote": "| | November 7, | | | November 8, |",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 248,
+        "quote": "| | 2026 | | | 2025 |",
+        "filing": "0001104659-26-134087"
+      }
+    ],
+    "basis": "GAAP as reported; not adjusted."
+  },
+  "quarter:subject:revenue:prior": {
+    "source_id": "quarter:subject:revenue:prior",
+    "kind": "quarter_fact",
+    "value": "33859",
+    "document": "earnings_release_99_1",
+    "line": 181,
+    "quote": "SALES | | $ | 34,874 | | | 100.0 | % | | $ | 33,859 | | | 100.0 | % | | $ | 115,616 | | | 100.0 | % | | $ | 112,917 | | | 100.0 | %",
+    "filing": "0001104659-26-134087",
+    "period_start": null,
+    "period_end": "2025-11-08",
+    "duration": null,
+    "start_basis": "Quarter start and duration are not stated; no start is inferred.",
+    "unit": "USD millions",
+    "column": 1,
+    "period_evidence": [
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 176,
+        "quote": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 177,
+        "quote": "(in millions, except per share amounts)",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 179,
+        "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 180,
+        "quote": "| | 2026 | | | 2025 | | | 2026 | | | 2025 |",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 19,
+        "quote": "today reported results for its third quarter ended November 7, 2026. Kroger raised its full-year adjusted net earnings per diluted share",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 244,
+        "quote": "CONSOLIDATED BALANCE SHEETS",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 247,
+        "quote": "| | November 7, | | | November 8, |",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 248,
+        "quote": "| | 2026 | | | 2025 |",
+        "filing": "0001104659-26-134087"
+      }
+    ],
+    "basis": "GAAP as reported; not adjusted."
+  },
+  "quarter:subject:diluted_eps:current": {
+    "source_id": "quarter:subject:diluted_eps:current",
+    "kind": "quarter_fact",
+    "value": "1.11",
+    "document": "earnings_release_99_1",
+    "line": 217,
+    "quote": "PER DILUTED COMMON SHARE | | $ | 1.11 | | | | | | $ | (2.02 | ) | | | | | $ | 3.62 | | | | | | $ | 0.23 | | | |",
+    "filing": "0001104659-26-134087",
+    "period_start": null,
+    "period_end": "2026-11-07",
+    "duration": null,
+    "start_basis": "Quarter start and duration are not stated; no start is inferred.",
+    "unit": "USD/share",
+    "column": 0,
+    "period_evidence": [
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 176,
+        "quote": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 177,
+        "quote": "(in millions, except per share amounts)",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 179,
+        "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 180,
+        "quote": "| | 2026 | | | 2025 | | | 2026 | | | 2025 |",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 19,
+        "quote": "today reported results for its third quarter ended November 7, 2026. Kroger raised its full-year adjusted net earnings per diluted share",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 244,
+        "quote": "CONSOLIDATED BALANCE SHEETS",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 247,
+        "quote": "| | November 7, | | | November 8, |",
+        "filing": "0001104659-26-134087"
+      },
+      {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 248,
+        "quote": "| | 2026 | | | 2025 |",
+        "filing": "0001104659-26-134087"
+      }
+    ],
+    "basis": "GAAP as reported; not adjusted."
+  },
+  "ratio:subject:quarter_revenue_growth_pct": {
+    "source_id": "ratio:subject:quarter_revenue_growth_pct",
+    "kind": "ratio",
+    "value": "2.997726",
+    "quote": "Comparable prior-year quarter revenue growth: (34874 / 33859 - 1) * 100 = 2.997726",
+    "arithmetic": "(34874 / 33859 - 1) * 100 = 2.997726",
+    "inputs": [
+      {
+        "source_id": "quarter:subject:revenue:current",
+        "kind": "quarter_fact",
+        "value": "34874",
+        "document": "earnings_release_99_1",
+        "line": 181,
+        "quote": "SALES | | $ | 34,874 | | | 100.0 | % | | $ | 33,859 | | | 100.0 | % | | $ | 115,616 | | | 100.0 | % | | $ | 112,917 | | | 100.0 | %",
+        "filing": "0001104659-26-134087",
+        "period_start": null,
+        "period_end": "2026-11-07",
+        "duration": null,
+        "start_basis": "Quarter start and duration are not stated; no start is inferred.",
+        "unit": "USD millions",
+        "column": 0,
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 176,
+            "quote": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 177,
+            "quote": "(in millions, except per share amounts)",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 179,
+            "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 180,
+            "quote": "| | 2026 | | | 2025 | | | 2026 | | | 2025 |",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 19,
+            "quote": "today reported results for its third quarter ended November 7, 2026. Kroger raised its full-year adjusted net earnings per diluted share",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 244,
+            "quote": "CONSOLIDATED BALANCE SHEETS",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 247,
+            "quote": "| | November 7, | | | November 8, |",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 248,
+            "quote": "| | 2026 | | | 2025 |",
+            "filing": "0001104659-26-134087"
+          }
+        ],
+        "basis": "GAAP as reported; not adjusted."
+      },
+      {
+        "source_id": "quarter:subject:revenue:prior",
+        "kind": "quarter_fact",
+        "value": "33859",
+        "document": "earnings_release_99_1",
+        "line": 181,
+        "quote": "SALES | | $ | 34,874 | | | 100.0 | % | | $ | 33,859 | | | 100.0 | % | | $ | 115,616 | | | 100.0 | % | | $ | 112,917 | | | 100.0 | %",
+        "filing": "0001104659-26-134087",
+        "period_start": null,
+        "period_end": "2025-11-08",
+        "duration": null,
+        "start_basis": "Quarter start and duration are not stated; no start is inferred.",
+        "unit": "USD millions",
+        "column": 1,
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 176,
+            "quote": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 177,
+            "quote": "(in millions, except per share amounts)",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 179,
+            "quote": "| | THIRD QUARTER | | | YEAR-TO-DATE |",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 180,
+            "quote": "| | 2026 | | | 2025 | | | 2026 | | | 2025 |",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 19,
+            "quote": "today reported results for its third quarter ended November 7, 2026. Kroger raised its full-year adjusted net earnings per diluted share",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 244,
+            "quote": "CONSOLIDATED BALANCE SHEETS",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 247,
+            "quote": "| | November 7, | | | November 8, |",
+            "filing": "0001104659-26-134087"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 248,
+            "quote": "| | 2026 | | | 2025 |",
+            "filing": "0001104659-26-134087"
+          }
+        ],
+        "basis": "GAAP as reported; not adjusted."
+      }
+    ],
+    "period_end": "2026-11-07"
+  },
+  "definition:subject:RevenueFromContractWithCustomerExcludingAssessedTax": {
+    "source_id": "definition:subject:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "kind": "definition",
+    "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "quote": "Amount, excluding tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value added and excise.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:OperatingIncomeLoss": {
+    "source_id": "definition:subject:OperatingIncomeLoss",
+    "kind": "definition",
+    "tag": "us-gaap:OperatingIncomeLoss",
+    "quote": "The net result for the period of deducting operating expenses from operating revenues.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:NetIncomeLoss": {
+    "source_id": "definition:subject:NetIncomeLoss",
+    "kind": "definition",
+    "tag": "us-gaap:NetIncomeLoss",
+    "quote": "The portion of profit or loss for the period, net of income taxes, which is attributable to the parent.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:ProfitLoss": {
+    "source_id": "definition:subject:ProfitLoss",
+    "kind": "definition",
+    "tag": "us-gaap:ProfitLoss",
+    "quote": "The consolidated profit or loss for the period, net of income taxes, including the portion attributable to the noncontrolling interest.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": false
+  },
+  "definition:subject:EarningsPerShareDiluted": {
+    "source_id": "definition:subject:EarningsPerShareDiluted",
+    "kind": "definition",
+    "tag": "us-gaap:EarningsPerShareDiluted",
+    "quote": "The amount of net income (loss) for the period available to each share of common stock or common unit outstanding during the reporting period and to each share or unit that would have been outstanding assuming the issuance of common shares or units for all dilutive potential common shares or units outstanding during the reporting period.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:StockholdersEquity": {
+    "source_id": "definition:subject:StockholdersEquity",
+    "kind": "definition",
+    "tag": "us-gaap:StockholdersEquity",
+    "quote": "Total of all stockholders' equity (deficit) items, net of receivables from officers, directors, owners, and affiliates of the entity which are attributable to the parent. The amount of the economic entity's stockholders' equity attributable to the parent excludes the amount of stockholders' equity which is allocable to that ownership interest in subsidiary equity which is not attributable to the parent (noncontrolling interest, minority interest). This excludes temporary equity and is sometimes called permanent equity.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {
+    "source_id": "definition:subject:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    "kind": "definition",
+    "tag": "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    "quote": "Amount of stockholders' equity (deficit), net of receivables from officers, directors, owners, and affiliates of the entity, attributable to both the parent and noncontrolling interests. Amount excludes temporary equity. Alternate caption for the concept is permanent equity.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": false
+  },
+  "definition:subject:LongTermDebtNoncurrent": {
+    "source_id": "definition:subject:LongTermDebtNoncurrent",
+    "kind": "definition",
+    "tag": "us-gaap:LongTermDebtNoncurrent",
+    "quote": "Amount after unamortized (discount) premium and debt issuance costs of long-term debt classified as noncurrent and excluding amounts to be repaid within one year or the normal operating cycle, if longer. Includes, but not limited to, notes payable, bonds payable, debentures, mortgage loans and commercial paper. Excludes capital lease obligations.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:LongTermDebt": {
+    "source_id": "definition:subject:LongTermDebt",
+    "kind": "definition",
+    "tag": "us-gaap:LongTermDebt",
+    "quote": "Amount, after unamortized (discount) premium and debt issuance costs, of long-term debt. Includes, but not limited to, notes payable, bonds payable, debentures, mortgage loans and commercial paper. Excludes capital lease obligations.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": false
+  },
+  "definition:subject:LongTermDebtCurrent": {
+    "source_id": "definition:subject:LongTermDebtCurrent",
+    "kind": "definition",
+    "tag": "us-gaap:LongTermDebtCurrent",
+    "quote": "Amount, after unamortized (discount) premium and debt issuance costs, of long-term debt, classified as current. Includes, but not limited to, notes payable, bonds payable, debentures, mortgage loans and commercial paper. Excludes capital lease obligations.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "definition:subject:LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths": {
+    "source_id": "definition:subject:LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",
+    "kind": "definition",
+    "tag": "us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",
+    "quote": "Amount of long-term debt payable, sinking fund requirement, and other securities issued that are redeemable by holder at fixed or determinable price and date, maturing in next fiscal year following current fiscal year. Excludes interim and annual periods when interim periods are reported from current statement of financial position date (rolling approach).",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": false
+  },
+  "definition:subject:NetCashProvidedByUsedInOperatingActivities": {
+    "source_id": "definition:subject:NetCashProvidedByUsedInOperatingActivities",
+    "kind": "definition",
+    "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+    "quote": "Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities.",
+    "filing": "SEC companyfacts taxonomy metadata",
+    "selected": true
+  },
+  "ratio:subject:net_margin_pct:current": {
+    "source_id": "ratio:subject:net_margin_pct:current",
+    "kind": "ratio",
+    "value": null,
+    "quote": "net_margin_pct:current: unavailable: missing operand or zero denominator",
+    "arithmetic": "unavailable: missing operand or zero denominator",
+    "period_end": "2026-08-15",
+    "inputs": [
+      {
+        "source_id": "fact:subject:net_income:current",
+        "kind": "missing",
+        "quote": "net_income current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:revenue:current",
+        "kind": "missing",
+        "quote": "revenue current: unavailable",
+        "value": null
+      }
+    ]
+  },
+  "ratio:subject:cash_conversion_pct:current": {
+    "source_id": "ratio:subject:cash_conversion_pct:current",
+    "kind": "ratio",
+    "value": null,
+    "quote": "cash_conversion_pct:current: unavailable: missing operand or zero denominator",
+    "arithmetic": "unavailable: missing operand or zero denominator",
+    "period_end": "2026-08-15",
+    "inputs": [
+      {
+        "source_id": "fact:subject:operating_cash_flow:current",
+        "kind": "missing",
+        "quote": "operating_cash_flow current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:net_income:current",
+        "kind": "missing",
+        "quote": "net_income current: unavailable",
+        "value": null
+      }
+    ]
+  },
+  "ratio:subject:capex_to_revenue_pct:current": {
+    "source_id": "ratio:subject:capex_to_revenue_pct:current",
+    "kind": "ratio",
+    "value": null,
+    "quote": "capex_to_revenue_pct:current: unavailable: missing operand or zero denominator",
+    "arithmetic": "unavailable: missing operand or zero denominator",
+    "period_end": "2026-08-15",
+    "inputs": [
+      {
+        "source_id": "fact:subject:capex:current",
+        "kind": "missing",
+        "quote": "capex current: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:revenue:current",
+        "kind": "missing",
+        "quote": "revenue current: unavailable",
+        "value": null
+      }
+    ]
+  },
+  "ratio:subject:net_margin_pct:prior": {
+    "source_id": "ratio:subject:net_margin_pct:prior",
+    "kind": "ratio",
+    "value": null,
+    "quote": "net_margin_pct:prior: unavailable: missing operand or zero denominator",
+    "arithmetic": "unavailable: missing operand or zero denominator",
+    "period_end": null,
+    "inputs": [
+      {
+        "source_id": "fact:subject:net_income:prior",
+        "kind": "missing",
+        "quote": "net_income prior: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:revenue:prior",
+        "kind": "missing",
+        "quote": "revenue prior: unavailable",
+        "value": null
+      }
+    ]
+  },
+  "ratio:subject:cash_conversion_pct:prior": {
+    "source_id": "ratio:subject:cash_conversion_pct:prior",
+    "kind": "ratio",
+    "value": null,
+    "quote": "cash_conversion_pct:prior: unavailable: missing operand or zero denominator",
+    "arithmetic": "unavailable: missing operand or zero denominator",
+    "period_end": null,
+    "inputs": [
+      {
+        "source_id": "fact:subject:operating_cash_flow:prior",
+        "kind": "missing",
+        "quote": "operating_cash_flow prior: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:net_income:prior",
+        "kind": "missing",
+        "quote": "net_income prior: unavailable",
+        "value": null
+      }
+    ]
+  },
+  "ratio:subject:capex_to_revenue_pct:prior": {
+    "source_id": "ratio:subject:capex_to_revenue_pct:prior",
+    "kind": "ratio",
+    "value": null,
+    "quote": "capex_to_revenue_pct:prior: unavailable: missing operand or zero denominator",
+    "arithmetic": "unavailable: missing operand or zero denominator",
+    "period_end": null,
+    "inputs": [
+      {
+        "source_id": "fact:subject:capex:prior",
+        "kind": "missing",
+        "quote": "capex prior: unavailable",
+        "value": null
+      },
+      {
+        "source_id": "fact:subject:revenue:prior",
+        "kind": "missing",
+        "quote": "revenue prior: unavailable",
+        "value": null
+      }
+    ]
+  },
+  "skill:spinoff:L1": {
+    "source_id": "skill:spinoff:L1",
+    "kind": "line",
+    "source_class": "skill-output",
+    "document": "seeker_output",
+    "line": 1,
+    "quote": "Seeker skill output. Values below are copied from saved Python output; never recompute them.",
+    "filing": "skill:spinoff"
+  },
+  "skill:spinoff:L2": {
+    "source_id": "skill:spinoff:L2",
+    "kind": "line",
+    "source_class": "skill-output",
+    "document": "seeker_output",
+    "line": 2,
+    "quote": "Spinoff parts: not applicable",
+    "filing": "skill:spinoff"
+  }
+}
