@@ -15,8 +15,9 @@ Status updated Dec. 11, 2026, against the `final-project` branch and the saved K
 
 - [x] Describe the differentiator as publicly reported insider holdings and transactions, not private insider information.
 - [ ] Do not claim that insider-purchase inputs are available for the KR example: the saved worksheet marks them unavailable.
-- [ ] Add and verify an in-app AI assistant/co-intelligence feature. Joseph reported a chatbot commit, but no chatbot interface or endpoint was present in the pushed `checkpoint4` or `final-project` branches checked on Dec. 11.
-- [ ] Ask Joseph to push or link the chatbot branch, then stress-test it and save a GitHub permalink before presenting it as a working feature.
+- [x] Add an in-app AI assistant/co-intelligence feature. The local `ask-the-desk` branch adds report-grounded Q&A to the Desk UI, with literal quote checks and a visible Google Gemini data-use notice.
+- [ ] Run an end-to-end Gemini question on a saved report, check supported and unsupported questions, and save the resulting evidence. Until then, the feature is implemented but not yet demonstrated working.
+- [ ] Push the assistant branch and save its GitHub permalink before presenting it as a working feature.
 - [ ] Confirm a successful full Desk run using the pushed Gemini configuration. The provider and setup changes are committed, but the commits do not contain successful end-to-end run evidence.
 
 ## Evidence and scope

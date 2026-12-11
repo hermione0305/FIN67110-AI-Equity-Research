@@ -36,6 +36,19 @@ flowchart LR
 
 The Advisor joins the Research and Financial Analysts' evidence. The worksheet joins the saved team evidence and the seeker results. Report assembly joins the checked research and worksheet, with the hook checking outputs along the pipeline.
 
+### Ask the Desk — report-grounded AI assistant
+
+When a saved report is open in the UI, **Ask the Desk** answers questions from
+that report. The user can ask follow-ups, and each answer displays exact excerpts
+that the server checks as literal substrings of the saved report. If the report
+does not provide a supporting excerpt, the answer is withheld as unsupported.
+The assistant does not browse, change the report, or issue a Buy/Hold/Sell call.
+Its prompt is in `roles/report_assistant.md`; the UI sends the question and
+report text to Google Gemini using the user's local `.env` key. Conversation
+context is held in the browser page only and is not saved in the run folder.
+This is an aid for navigating evidence, not an independent verification or
+client approval step.
+
 | Stage | What it does | Evidence to inspect |
 | --- | --- | --- |
 | SEC input | Selects filings from prepared local issuer data and reuses checksum-validated local documents. Missing SEC inputs stop the run. The optional market-price lookup can save a dated unadjusted closing-price receipt. | `sec_cache/index.json`, `team/selected_filings.json` |

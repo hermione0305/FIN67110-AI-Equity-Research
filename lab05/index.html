@@ -13,6 +13,7 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,320px);gap:20px;margin-top:20px;align-items:start}.left{display:grid;gap:18px;min-width:0}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.card-inner{padding:22px}.hero{background:linear-gradient(115deg,#123e37,#1a5143 80%,#205c48);color:white;border:0;padding:28px 26px 23px}.hero h1{font-size:clamp(32px,4vw,55px);letter-spacing:-.05em;line-height:1.04;margin:13px 0 8px}.hero p{color:#d3ece0;margin:0;max-width:61ch}.badge{display:inline-flex;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:680;background:#e6f5ed;color:#14583f}.hero .badge{background:#d0f2de;color:#15462f}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:24px -26px -23px;background:#4a7669}.stat{padding:15px 17px;background:#18483e}.stat span{display:block;color:#c8e4da;font-size:12px}.stat strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(15px,2vw,23px);margin-top:5px;overflow-wrap:anywhere}
 .panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.panel-title h2{margin:0;font-size:20px;letter-spacing:-.025em}.muted{color:var(--muted)}.small{font-size:13px}.progress{padding:12px 15px;border-radius:8px;background:var(--wash);margin:0;overflow-wrap:anywhere}.activity summary{cursor:pointer;font-weight:650}.activity pre{margin-bottom:0;max-height:225px;overflow:auto;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant-thread{display:grid;gap:10px;margin:14px 0}.assistant-turn{border:1px solid var(--line);border-radius:9px;padding:12px}.assistant-turn .question{font-weight:650;margin:0 0 6px}.assistant-turn p{margin:5px 0;white-space:pre-wrap}.assistant-turn blockquote{margin:8px 0 0;padding:7px 10px;border-left:3px solid #9dc8b3;background:#f4f8f6;font-size:13px}.assistant-form{display:grid;gap:9px}.assistant-form textarea{font:inherit;resize:vertical;min-height:68px;padding:10px;border:1px solid #cddbd7;border-radius:7px}.assistant-form button{justify-self:start}
 .threshold .field{margin-top:15px}.result{margin-top:18px;padding:16px;background:#e7f4ed;border-radius:9px}.result span{display:block;font-size:12px;color:#315749}.result strong{display:block;color:#134837;font-size:33px;letter-spacing:-.045em;line-height:1.16;font-variant-numeric:tabular-nums}.result p{margin:7px 0 0}.blockers{margin:9px 0 0;padding-left:19px;color:#495b61}.blockers li+li{margin-top:5px}.threshold hr{margin:18px 0;border:0;border-top:1px solid var(--line)}
 .runner{grid-template-columns:1fr 1fr 1fr 1.2fr auto}.valuation-tabs{display:grid;grid-template-columns:auto 1fr;gap:4px;padding:4px;background:var(--wash);border-radius:8px}.valuation-tabs button{padding:7px 8px;font-size:12px;color:var(--green);white-space:normal}.valuation-tabs [aria-selected="true"]{background:white;border-color:#c9ddd5}.valuation-tabs [aria-selected="false"]{background:transparent}.valuation-evidence{margin-top:10px}.valuation-evidence summary{cursor:pointer}.valuation-evidence ul{padding-left:18px}.valuation-evidence li+li{margin-top:6px}.restore-valuation{margin-top:10px}
 #report{font-size:16px;line-height:1.7;overflow-wrap:anywhere}
@@ -72,6 +73,18 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
         <p id="report-context" class="progress small" hidden></p>
         <article id="report"><p class="muted">A saved or completed report appears here.</p></article>
       </section>
+      <section class="card card-inner" id="assistant-card" hidden aria-labelledby="assistant-title">
+        <div class="panel-title"><h2 id="assistant-title">Ask the Desk</h2></div>
+        <p class="muted small">Ask about the open saved report. Answers are limited to that report and include exact supporting excerpts. The assistant does not create a new recommendation.</p>
+        <p class="progress small">Privacy: your question and the saved report text are sent to Google Gemini using the key in your local .env. This page keeps conversation context only until you close or reload it; the Desk does not save the chat.</p>
+        <div id="assistant-thread" class="assistant-thread" aria-live="polite"></div>
+        <form id="assistant-form" class="assistant-form">
+          <label for="assistant-question">Question</label>
+          <textarea id="assistant-question" maxlength="1000" required placeholder="What is the report's deciding number, and where is it supported?"></textarea>
+          <button class="primary" id="assistant-submit" type="submit">Ask about this report</button>
+          <p class="small muted" id="assistant-status" role="status"></p>
+        </form>
+      </section>
     </div>
     <aside class="card card-inner threshold" aria-labelledby="threshold-title">
       <div class="panel-title"><h2 id="threshold-title">Decision threshold</h2></div>
@@ -119,6 +132,8 @@ const valuationInput = new Intl.NumberFormat('en-US', {
 });
 let requestVersion = 0;
 let reportUrl;
+let currentReportSource = null;
+let assistantHistory = [];
 let liveJob;
 let liveState;
 let liveVersion;
@@ -472,8 +487,13 @@ function announce(message, lines = []) {
   el('log').textContent = lines.slice(-12).join('\n');
   el('log').hidden = !lines.length;
 }
-function showReport(text, name) {
+function showReport(text, name, sourceId) {
   el('report').innerHTML = markdown(text);
+  currentReportSource = sourceId || null;
+  assistantHistory = [];
+  el('assistant-thread').replaceChildren();
+  el('assistant-status').textContent = '';
+  el('assistant-card').hidden = !currentReportSource;
   if (reportUrl) URL.revokeObjectURL(reportUrl);
   reportUrl = URL.createObjectURL(new Blob([text], {type:'text/markdown'}));
   el('download').href = reportUrl;
@@ -567,9 +587,37 @@ async function openSaved(job, version) {
   const text = await response.text();
   if (version !== requestVersion) return;
   showSummary(state.summary, text);
-  showReport(text, (state.summary.ticker || 'desk') + '-report.md');
+  showReport(text, (state.summary.ticker || 'desk') + '-report.md', job.id);
   announce(state.summary.status === 'completed_with_limitations' ? 'Report ready with limitations. See decision evidence.' : 'Report ready.', state.lines);
 }
+el('assistant-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const question = el('assistant-question').value.trim();
+  if (!question || !currentReportSource) return;
+  const sourceId = currentReportSource;
+  el('assistant-submit').disabled = true;
+  el('assistant-status').textContent = 'Checking the saved report…';
+  try {
+    const result = await jsonRequest('/api/assistant', {method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({source_id:sourceId,question,history:assistantHistory.slice(-6)})});
+    if (sourceId !== currentReportSource) return;
+    const turn = document.createElement('div'); turn.className = 'assistant-turn';
+    const q = document.createElement('p'); q.className = 'question'; q.textContent = 'You asked: ' + question; turn.append(q);
+    const a = document.createElement('p'); a.textContent = result.answer; turn.append(a);
+    for (const item of result.evidence || []) {
+      const quote = document.createElement('blockquote');
+      quote.textContent = 'Report evidence: “' + item.quote + '”'; turn.append(quote);
+    }
+    el('assistant-thread').append(turn);
+    assistantHistory.push({role:'user',content:question},{role:'assistant',content:result.answer});
+    assistantHistory = assistantHistory.slice(-6);
+    el('assistant-question').value = '';
+    el('assistant-status').textContent = 'Answer checked against the open saved report.';
+  } catch (error) {
+    el('assistant-status').textContent = error.message === 'Failed to fetch'
+      ? 'Assistant unavailable. Reopen the Desk from its local server.' : error.message;
+  } finally { el('assistant-submit').disabled = false; }
+});
 el('prepared').addEventListener('click', async () => {
   const version = ++requestVersion;
   try {
@@ -581,7 +629,7 @@ el('prepared').addEventListener('click', async () => {
     el('case-title').textContent = 'Kroger (KR)';
     el('report-context').textContent = 'Run ' + data.run_id + '. All numeric checks passed. Source-quote findings remain open and client action was withheld.';
     el('report-context').hidden = false;
-    showReport(data.report, data.run_id + '-report.md');
+    showReport(data.report, data.run_id + '-report.md', 'prepared');
     announce('Opened the saved 2:50 p.m. KR report.');
     el('activity').open = false;
   } catch (error) {

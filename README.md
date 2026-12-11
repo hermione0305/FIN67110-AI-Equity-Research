@@ -61,6 +61,13 @@ Set `GOOGLE_API_KEY` or `GEMINI_API_KEY` to your Google AI Studio key and
 analyze. The desk fetches required filings and XBRL facts from EDGAR when a
 local packet is unavailable.
 
+When a saved report is open in the local UI, **Ask the Desk** can answer
+questions using that report. It sends the question and report text to Google
+Gemini using the locally configured key. Answers show only quotations that
+exactly match the saved report; the assistant cannot browse, create a new
+recommendation, or change the report. Chat history stays in the current browser
+page and is not written to the run folder.
+
 ```bash
 .venv/bin/python -u -B desk.py TICKER
 ```
