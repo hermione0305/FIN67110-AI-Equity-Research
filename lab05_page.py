@@ -7,6 +7,7 @@ from urllib.parse import urlparse
 from integrated_desk.pipeline import PROJECT,TICKER
 from integrated_desk.storage import digest
 from integrated_desk.valuation import annual_sales_growth
+from report_chat import ChatUnavailable, answer_question, validate_conversation
 
 class Jobs:
  def __init__(self,output,env_file=None):self.output=Path(output).resolve();self.env_file=env_file;self.jobs={};self.lock=threading.Lock()
@@ -156,14 +157,30 @@ def handler(jobs):
     return self.send(200,json.dumps(job))
    except (KeyError,ValueError,FileNotFoundError) as exc:self.send(404,json.dumps({'error':str(exc)}))
   def do_POST(self):
-   if self.path!='/api/run':return self.send(404,json.dumps({'error':'Not found'}))
+   if self.path not in ('/api/run','/api/chat'):return self.send(404,json.dumps({'error':'Not found'}))
    origin=self.headers.get('Origin')
    if origin and origin not in ('http://'+self.headers.get('Host',''),):return self.send(403,json.dumps({'error':'Use the local desk page'}))
    try:
     length=int(self.headers.get('Content-Length','0'))
-    if not 0<length<=4096:raise ValueError('Invalid request size')
-    data=json.loads(self.rfile.read(length));job=jobs.launch(str(data.get('target','')).strip(),data.get('mode','auto'),data.get('price'),data.get('peers',''))
+    limit=196608 if self.path=='/api/chat' else 4096
+    if not 0<length<=limit:raise ValueError('Invalid request size')
+    data=json.loads(self.rfile.read(length))
+    if not isinstance(data,dict):raise ValueError('Expected a JSON object')
+    if self.path=='/api/chat':
+     question,history=validate_conversation(data)
+     report_id=data.get('report_id')
+     if report_id=='prepared':
+      report=prepared_case()['report']
+     elif isinstance(report_id,str) and re.fullmatch(r'[0-9a-f]{32}',report_id):
+      report=jobs.report(report_id)
+     else:
+      raise ValueError('Open a report before asking a question.')
+     env_file=jobs.env_file.expanduser() if jobs.env_file else PROJECT/'.env'
+     return self.send(200,json.dumps(answer_question(report,question,history,env_file)))
+    job=jobs.launch(str(data.get('target','')).strip(),data.get('mode','auto'),data.get('price'),data.get('peers',''))
     self.send(202,json.dumps({'id':job}))
+   except (KeyError,FileNotFoundError):self.send(404,json.dumps({'error':'The open report is no longer available. Open it again.'}))
+   except ChatUnavailable as exc:self.send(503,json.dumps({'error':str(exc)}))
    except (ValueError,TypeError) as exc:self.send(400,json.dumps({'error':str(exc)}))
  return Handler
 

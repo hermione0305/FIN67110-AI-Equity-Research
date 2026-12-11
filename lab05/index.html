@@ -37,6 +37,17 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
 #report .verification-table td:nth-child(n+4){overflow-wrap:break-word}
 #report blockquote{border-left:3px solid #bbd8ca;background:#f4f8f6;padding:12px 16px}
 #report hr{border:0;border-top:1px solid #dce6e3;margin:2em 0}
+.desk-tabs{display:flex;gap:8px;border-bottom:1px solid #cddbd7;margin-bottom:18px}
+.desk-tabs button{border-radius:8px 8px 0 0;background:transparent;color:var(--muted);border-bottom:3px solid transparent}
+.desk-tabs [aria-selected="true"]{background:var(--paper);border-bottom-color:var(--green);color:var(--green)}
+.chat{max-width:860px;margin-inline:auto}.chat h1{margin:0;font-size:26px;letter-spacing:-.025em}
+.chat-intro{margin:5px 0 16px}.chat-log{display:grid;gap:12px;max-height:55vh;overflow:auto;overscroll-behavior:contain}
+.chat-message{padding:12px 15px;border-radius:9px;background:var(--wash);overflow-wrap:anywhere}
+.chat-message.reader{background:#dff2e9;margin-left:9%}.chat-message p{margin:4px 0 0;white-space:pre-wrap}
+.chat-message details{margin-top:8px}.chat-message summary{cursor:pointer;font-weight:650}
+.chat-message blockquote{border-left:2px solid #9cbaae;margin:8px 0 0;padding-left:10px}
+.chat-form{display:grid;gap:8px;margin-top:16px}.chat-form textarea{font:inherit;color:var(--ink);border:1px solid #cddbd7;border-radius:8px;padding:10px;resize:vertical;width:100%;background:#fbfdfc}
+.chat-form button{justify-self:end}.chat-error{color:#a12622;margin:0}.chat-status{margin:0}
 @media(max-width:840px){.layout{grid-template-columns:1fr}.threshold{grid-row:1}.runner{grid-template-columns:1fr 1fr}.runner button{justify-self:stretch}}
 @media(max-width:550px){.top-inner,.shell{padding:15px}.top-inner{align-items:flex-start;flex-direction:column}.shell{padding-bottom:26px}.hero{padding:20px 18px 17px}.stats{margin:18px -18px -17px}.stat{padding:11px 9px}.card-inner{padding:16px}}
 </style>
@@ -47,6 +58,11 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
   <div class="top-actions"><button class="secondary" id="return-live" type="button" hidden>Return to live run</button><button class="secondary" id="latest" type="button">Open latest report</button><button class="primary" id="prepared" type="button">Open prepared KR case</button></div>
 </div></header>
 <main class="shell">
+  <div class="desk-tabs" role="tablist" aria-label="Research workspace">
+    <button type="button" role="tab" id="research-tab" aria-controls="research-panel" aria-selected="true">Research report</button>
+    <button type="button" role="tab" id="chat-tab" aria-controls="chat-panel" aria-selected="false" tabindex="-1">AI report chat</button>
+  </div>
+  <div id="research-panel" role="tabpanel" aria-labelledby="research-tab" tabindex="0">
   <form id="form" class="runner">
     <label>Ticker or screen<input id="target" required maxlength="15" autocomplete="off" placeholder="e.g. TOL"></label>
     <label>Reporting period<select id="mode"><option value="auto">Automatic</option><option value="annual">Annual</option><option value="quarterly">Quarterly</option></select></label>
@@ -109,6 +125,19 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
       <ul class="blockers small" id="blockers"><li>Open a report to see its saved decision evidence.</li></ul>
     </aside>
   </div>
+  </div>
+  <section id="chat-panel" class="chat card card-inner" role="tabpanel" aria-labelledby="chat-tab" tabindex="0" hidden>
+    <h1>AI report chat</h1>
+    <p class="chat-intro muted" id="chat-context">Open a report to ask about its findings, valuation, or limitations.</p>
+    <div class="chat-log" id="chat-log" role="log" aria-label="Report conversation" tabindex="0" hidden></div>
+    <form class="chat-form" id="chat-form">
+      <label class="field" for="chat-question">Ask about the open report</label>
+      <textarea id="chat-question" rows="3" required maxlength="2000" placeholder="What drives the saved recommendation?" disabled></textarea>
+      <p class="chat-status muted small" id="chat-status" role="status"></p>
+      <p class="chat-error small" id="chat-error" role="alert" hidden></p>
+      <button type="submit" class="primary" id="chat-send" disabled>Send question</button>
+    </form>
+  </section>
 </main>
 <script>
 const el = id => document.getElementById(id);
@@ -472,8 +501,111 @@ function announce(message, lines = []) {
   el('log').textContent = lines.slice(-12).join('\n');
   el('log').hidden = !lines.length;
 }
-function showReport(text, name) {
+const deskTabs = ['research', 'chat'];
+for (const [index, name] of deskTabs.entries()) {
+  const tab = el(name + '-tab');
+  tab.addEventListener('click', () => {
+    for (const item of deskTabs) {
+      const selected = item === name;
+      el(item + '-tab').setAttribute('aria-selected', selected);
+      el(item + '-tab').tabIndex = selected ? 0 : -1;
+      el(item + '-panel').hidden = !selected;
+    }
+  });
+  tab.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - index;
+    const nextTab = el(deskTabs[next] + '-tab');
+    nextTab.click();
+    nextTab.focus();
+  });
+}
+
+let chatReport;
+let chatHistory = [];
+let chatRequest;
+function showChatError(message = '') {
+  el('chat-error').textContent = message;
+  el('chat-error').hidden = !message;
+}
+function bindChatReport(id, title) {
+  if (chatReport === id) return;
+  chatRequest?.abort();
+  chatRequest = undefined;
+  chatReport = id;
+  chatHistory = [];
+  el('chat-log').replaceChildren();
+  el('chat-log').hidden = true;
+  el('chat-context').textContent = 'Open report · ' + title;
+  el('chat-status').textContent = '';
+  el('chat-question').value = '';
+  el('chat-question').disabled = false;
+  el('chat-question').readOnly = false;
+  el('chat-send').disabled = false;
+  showChatError();
+}
+function appendChatMessage(label, text, evidence = []) {
+  const log = el('chat-log');
+  const message = document.createElement('article');
+  message.className = label === 'You' ? 'chat-message reader' : 'chat-message';
+  const author = document.createElement('strong');
+  author.textContent = label;
+  const body = document.createElement('p');
+  body.textContent = text;
+  message.append(author, body);
+  if (evidence.length) {
+    const details = document.createElement('details');
+    const heading = document.createElement('summary');
+    heading.textContent = 'Report excerpts';
+    details.append(heading);
+    for (const quote of evidence) {
+      const excerpt = document.createElement('blockquote');
+      excerpt.textContent = quote;
+      details.append(excerpt);
+    }
+    message.append(details);
+  }
+  log.hidden = false;
+  log.append(message);
+  log.scrollTop = log.scrollHeight;
+}
+el('chat-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const field = el('chat-question');
+  const question = field.value.trim();
+  if (!chatReport || chatRequest || !question) return;
+  const request = new AbortController();
+  chatRequest = request;
+  el('chat-send').disabled = true;
+  field.readOnly = true;
+  showChatError();
+  el('chat-status').textContent = 'Reading the report…';
+  try {
+    const result = await jsonRequest('/api/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'}, signal:request.signal,
+      body:JSON.stringify({report_id:chatReport, question, history:chatHistory.slice(-6)})
+    });
+    if (chatRequest !== request) return;
+    appendChatMessage('You', question);
+    appendChatMessage('Report assistant', result.answer, result.evidence);
+    chatHistory.push({question, answer:result.answer});
+    chatHistory = chatHistory.slice(-6);
+    field.value = '';
+  } catch (error) {
+    if (chatRequest === request) showChatError(error.message);
+  } finally {
+    if (chatRequest === request) {
+      chatRequest = undefined;
+      el('chat-status').textContent = '';
+      el('chat-send').disabled = false;
+      field.readOnly = false;
+    }
+  }
+});
+function showReport(text, name, id) {
   el('report').innerHTML = markdown(text);
+  bindChatReport(id, el('case-title').textContent);
   if (reportUrl) URL.revokeObjectURL(reportUrl);
   reportUrl = URL.createObjectURL(new Blob([text], {type:'text/markdown'}));
   el('download').href = reportUrl;
@@ -567,7 +699,7 @@ async function openSaved(job, version) {
   const text = await response.text();
   if (version !== requestVersion) return;
   showSummary(state.summary, text);
-  showReport(text, (state.summary.ticker || 'desk') + '-report.md');
+  showReport(text, (state.summary.ticker || 'desk') + '-report.md', job.id);
   announce(state.summary.status === 'completed_with_limitations' ? 'Report ready with limitations. See decision evidence.' : 'Report ready.', state.lines);
 }
 el('prepared').addEventListener('click', async () => {
@@ -581,7 +713,7 @@ el('prepared').addEventListener('click', async () => {
     el('case-title').textContent = 'Kroger (KR)';
     el('report-context').textContent = 'Run ' + data.run_id + '. All numeric checks passed. Source-quote findings remain open and client action was withheld.';
     el('report-context').hidden = false;
-    showReport(data.report, data.run_id + '-report.md');
+    showReport(data.report, data.run_id + '-report.md', 'prepared');
     announce('Opened the saved 2:50 p.m. KR report.');
     el('activity').open = false;
   } catch (error) {
