@@ -57,13 +57,15 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 Set `GOOGLE_API_KEY` or `GEMINI_API_KEY` to your Google AI Studio key and
-`SEC_USER_AGENT` to your name and Purdue email in `.env`. Replace `TICKER` with the U.S. issuer you want to
-analyze. The desk fetches required filings and XBRL facts from EDGAR when a
-local packet is unavailable.
+`SEC_USER_AGENT` to your name and Purdue email in `.env`. The Desk also supports
+Purdue GenAI with `--provider purdue` and `API_KEY` in a local Purdue `.env`.
+Replace `TICKER` with the U.S. issuer you want to analyze. The desk fetches
+required filings and XBRL facts from EDGAR when a local packet is unavailable.
 
 When a saved report is open in the local UI, **Ask the Desk** can answer
-questions using that report. It sends the question and report text to Google
-Gemini using the locally configured key. Answers show only quotations that
+questions using that report. Choose Gemini or Purdue GenAI; the question and
+report text are sent to the selected provider using its locally configured key.
+Answers show only quotations that
 exactly match the saved report; the assistant cannot browse, create a new
 recommendation, or change the report. Chat history stays in the current browser
 page and is not written to the run folder.
@@ -83,6 +85,34 @@ On macOS:
 ```bash
 .venv/bin/python desk.py TICKER --price-cutoff 2026-12-02T16:06:37-05:00 --price-calendar NYSE
 ```
+
+For an audited provider cross-check run, configure `FINANCIAL_DATASETS_API_KEY`
+or `FINANCIAL_DATASETS_PROFESSOR_API_KEY`, `LSEG_APP_KEY`, and `SEC_USER_AGENT`
+in a local source `.env`, then run:
+
+```bash
+.venv/bin/python desk.py NVDA --provider gemini --env-file .env \
+  --source-env-file .env --fetch-crosschecks --live-sec
+```
+
+This saves Financial Datasets quarterly statements and daily prices plus the
+LSEG Workspace close response under the run's `inputs/provider_sources/`.
+When LSEG returns a dated close, the Desk saves it as the run's reference-price
+receipt. Financial Datasets is retained as a structured-data cross-check;
+SEC EDGAR remains authoritative for filed text and claim verification. Failed
+provider requests are recorded as unavailable and are not silently replaced.
+Set up the isolated LSEG reader once with `uv sync --project lseg_reader`.
+
+To enable the same sources in the local interface, configure the source `.env`
+and start the UI with:
+
+```bash
+.venv/bin/python lab05_page.py --env-file .env --source-env-file .env --fetch-crosschecks
+```
+
+If Purdue GenAI uses a separate `.env`, add `--purdue-env-file .env.purdue`;
+the UI's provider selector then routes each Desk or Ask the Desk request to the
+selected model without fallback.
 
 On Windows PowerShell:
 

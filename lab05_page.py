@@ -9,9 +9,10 @@ from integrated_desk.storage import digest
 from integrated_desk.valuation import annual_sales_growth
 
 class Jobs:
- def __init__(self,output,env_file=None):self.output=Path(output).resolve();self.env_file=env_file;self.jobs={};self.lock=threading.Lock()
- def launch(self,target,mode='auto',price=None,peers=''):
+ def __init__(self,output,env_file=None,purdue_env_file=None,source_env_file=None,fetch_crosschecks=False):self.output=Path(output).resolve();self.env_file=env_file;self.purdue_env_file=purdue_env_file;self.source_env_file=source_env_file;self.fetch_crosschecks=fetch_crosschecks;self.jobs={};self.lock=threading.Lock()
+ def launch(self,target,mode='auto',price=None,peers='',provider='gemini'):
   if target.lower()!='screen' and not TICKER.fullmatch(target.upper()):raise ValueError('Enter a ticker or screen')
+  if provider not in ('gemini','purdue'):raise ValueError('Invalid model provider')
   if mode not in ('auto','annual','quarterly'):raise ValueError('Invalid reporting mode')
   if not isinstance(peers,str):raise ValueError('Enter peer symbols separated by spaces or commas')
   peers=list(dict.fromkeys(peers.upper().replace(',',' ').split()))
@@ -23,10 +24,15 @@ class Jobs:
    if not math.isfinite(price) or price<=0:raise ValueError('Price must be positive and finite')
   identifier=uuid4().hex;job={'id':identifier,'status':'running','lines':[],'folder':None,'error':None}
   with self.lock:self.jobs[identifier]=job
-  argv=[sys.executable,'-X','utf8','-u','-B',(PROJECT/'desk.py').as_posix(),target,'--mode',mode,'--output',str(self.output)]
+  argv=[sys.executable,'-X','utf8','-u','-B',(PROJECT/'desk.py').as_posix(),target,'--mode',mode,'--provider',provider,'--output',str(self.output)]
   if price is not None:argv+=['--price',str(price)]
   if peers:argv+=['--peers',*peers]
   if self.env_file is not None:argv+=['--env-file',str(self.env_file)]
+  if provider=='purdue' and self.purdue_env_file is not None:argv+=['--purdue-env-file',str(self.purdue_env_file)]
+  if self.fetch_crosschecks:
+   argv+=['--fetch-crosschecks']
+   source_env=self.source_env_file or self.env_file
+   if source_env is not None:argv+=['--source-env-file',str(source_env)]
   def work():
    try:
     env={**os.environ,'PYTHONUTF8':'1','PYTHONIOENCODING':'utf-8'}
@@ -119,7 +125,9 @@ ASSISTANT_SCHEMA = {
 def ask_about_report(jobs, payload):
  question=payload.get('question')
  source=payload.get('source_id')
+ provider=payload.get('provider','gemini')
  history=payload.get('history',[])
+ if provider not in ('gemini','purdue'):raise ValueError('Select Gemini or Purdue GenAI.')
  if not isinstance(question,str) or not question.strip() or len(question)>1000:
   raise ValueError('Enter a question of 1,000 characters or fewer.')
  if source=='prepared':
@@ -138,20 +146,25 @@ def ask_about_report(jobs, payload):
  if len(report)>100000:
   raise ValueError('This report is too large for the assistant. Ask about a shorter saved report.')
  from dotenv import dotenv_values
- from purdue_api import google_key,client_for,GEMINI_SETTINGS,request_parameters,request_budget
- env_path=Path(jobs.env_file).expanduser() if jobs.env_file else PROJECT/'.env'
+ from purdue_api import google_key,client_for,GEMINI_SETTINGS,request_parameters,request_budget,settings
+ env_choice=(jobs.purdue_env_file or jobs.env_file) if provider=='purdue' else jobs.env_file
+ env_path=Path(env_choice).expanduser() if env_choice else PROJECT/'.env'
  config=dotenv_values(env_path) if env_path.is_file() else {}
- key=google_key(config)
- if not key: raise ValueError('Configure GOOGLE_API_KEY or GEMINI_API_KEY in the local .env first.')
+ gemini=provider=='gemini'
+ key=google_key(config) if gemini else (config.get('API_KEY') or os.environ.get('API_KEY') or '').strip()
+ if not key or key=='paste-here':
+  raise ValueError('Configure GOOGLE_API_KEY/GEMINI_API_KEY for Gemini or API_KEY for Purdue in the local .env.')
  packet={'question':question.strip(),'recent_conversation':clean_history,
          'saved_report_text':report}
  instructions=(PROJECT/'roles/report_assistant.md').read_text(encoding='utf-8')
- body=request_parameters(GEMINI_SETTINGS.model,instructions,packet,
-                         ASSISTANT_SCHEMA,config=GEMINI_SETTINGS)
- budget=request_budget(body,config=GEMINI_SETTINGS)
+ settings_row=GEMINI_SETTINGS if gemini else settings()
+ body=request_parameters(settings_row.model,instructions,packet,
+                         ASSISTANT_SCHEMA,config=settings_row)
+ body['max_tokens']=1000
+ budget=request_budget(body,config=settings_row)
  if not budget['fits']:
   raise ValueError('The saved report exceeds the assistant context budget; ask about a shorter report.')
- client=client_for(key,gemini=True)
+ client=client_for(key,gemini=gemini)
  response=client.chat.completions.create(**body)
  text=response.choices[0].message.content if response.choices else None
  try: result=json.loads(text)
@@ -165,7 +178,7 @@ def ask_about_report(jobs, payload):
    evidence.append({'quote':quote})
  if not evidence:
   result['answer']='The saved report does not contain a verified passage that supports an answer to this question.'
- return {'answer':result['answer'][:3000],'evidence':evidence}
+ return {'answer':result['answer'][:3000],'evidence':evidence,'provider':provider,'model':settings_row.model}
 
 def prepared_case():
  folder=PROJECT/'checkpoint_evidence/checkpoint4'/PREPARED_KR_RUN
@@ -227,7 +240,7 @@ def handler(jobs):
     data=json.loads(self.rfile.read(length))
     if route=='/api/assistant':
      return self.send(200,json.dumps(ask_about_report(jobs,data),ensure_ascii=False))
-    job=jobs.launch(str(data.get('target','')).strip(),data.get('mode','auto'),data.get('price'),data.get('peers',''))
+    job=jobs.launch(str(data.get('target','')).strip(),data.get('mode','auto'),data.get('price'),data.get('peers',''),data.get('provider','gemini'))
     self.send(202,json.dumps({'id':job}))
    except (ValueError,TypeError) as exc:self.send(400,json.dumps({'error':str(exc)}))
    except Exception:
@@ -236,8 +249,8 @@ def handler(jobs):
  return Handler
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',type=int,default=8080);p.add_argument('--output',type=Path,default=PROJECT/'runs/live');p.add_argument('--env-file',type=Path);a=p.parse_args()
- server=ThreadingHTTPServer(('127.0.0.1',a.port),handler(Jobs(a.output,a.env_file)));print(f'Equity Research Desk: http://127.0.0.1:{server.server_port}',flush=True)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',type=int,default=8080);p.add_argument('--output',type=Path,default=PROJECT/'runs/live');p.add_argument('--env-file',type=Path);p.add_argument('--purdue-env-file',type=Path,help='Optional separate .env containing the Purdue API_KEY');p.add_argument('--source-env-file',type=Path,help='Local .env containing Financial Datasets, LSEG and SEC credentials');p.add_argument('--fetch-crosschecks',action='store_true',help='Fetch Financial Datasets data and the LSEG close for each Desk run');a=p.parse_args()
+ server=ThreadingHTTPServer(('127.0.0.1',a.port),handler(Jobs(a.output,a.env_file,a.purdue_env_file,a.source_env_file,a.fetch_crosschecks)));print(f'Equity Research Desk: http://127.0.0.1:{server.server_port}',flush=True)
  try:server.serve_forever()
  except KeyboardInterrupt:pass
  finally:server.server_close()

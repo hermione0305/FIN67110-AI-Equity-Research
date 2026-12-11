@@ -118,7 +118,7 @@ def import_team(root,source,shared,ticker):
  if result['status']!='passed':raise ValueError('Saved team verification cannot be reproduced offline: '+str(result.get('semantic_error')))
  record_team_filings(shared,folder)
 
-def team(root,shared,ticker,mode,price,key):
+def team(root,shared,ticker,mode,price,key,*,provider='gemini'):
  from equity_desk import DATA,Desk,resolve,filing_history,select_filings
  folder=Path(root)/'team';folder.mkdir(exist_ok=True);client=TeamSEC(shared)
  identity=resolve(client.json('https://www.sec.gov/files/company_tickers.json'),ticker)
@@ -141,8 +141,9 @@ def team(root,shared,ticker,mode,price,key):
    if selected_mode=='annual':raise ValueError('The selected 8-K index is missing Exhibit 99.1.')
   else:client.get(exhibit)
  client.json(f'{DATA}/api/xbrl/companyfacts/CIK{cik}.json')
- from purdue_api import GEMINI_KEY_ERROR
- if not key or key=='paste-here':raise ValueError(GEMINI_KEY_ERROR)
+ if not key or key=='paste-here':
+  from purdue_api import GEMINI_KEY_ERROR
+  raise ValueError(GEMINI_KEY_ERROR if provider=='gemini' else 'Set API_KEY in the local .env for Purdue GenAI Studio.')
  from desk_flow import Runtime,EquityTeamFlow
  from team_runtime import SingleCalls
  def factory(args):
@@ -153,7 +154,7 @@ def team(root,shared,ticker,mode,price,key):
   put(folder/'company.json',identity);put(folder/'run.json',{'ticker':ticker,'mode':selected_mode,'run_time':desk.stamp,'price_USD':price,'peers':peers})
   return desk
  flow=EquityTeamFlow(Runtime(key,client,desk_factory=factory,
-                             calls_factory=lambda path: SingleCalls(key,path,gemini=True)))
+                             calls_factory=lambda path: SingleCalls(key,path,gemini=provider=='gemini')))
  flow.kickoff(inputs={'ticker':ticker,'mode':selected_mode,'price':price,'peers':peers})
  status=flow.state.outputs['Run Status'];record_team_filings(shared,folder)
  complete_team_report(root,status)

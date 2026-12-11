@@ -15,7 +15,7 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
 .panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.panel-title h2{margin:0;font-size:20px;letter-spacing:-.025em}.muted{color:var(--muted)}.small{font-size:13px}.progress{padding:12px 15px;border-radius:8px;background:var(--wash);margin:0;overflow-wrap:anywhere}.activity summary{cursor:pointer;font-weight:650}.activity pre{margin-bottom:0;max-height:225px;overflow:auto;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .assistant-thread{display:grid;gap:10px;margin:14px 0}.assistant-turn{border:1px solid var(--line);border-radius:9px;padding:12px}.assistant-turn .question{font-weight:650;margin:0 0 6px}.assistant-turn p{margin:5px 0;white-space:pre-wrap}.assistant-turn blockquote{margin:8px 0 0;padding:7px 10px;border-left:3px solid #9dc8b3;background:#f4f8f6;font-size:13px}.assistant-form{display:grid;gap:9px}.assistant-form textarea{font:inherit;resize:vertical;min-height:68px;padding:10px;border:1px solid #cddbd7;border-radius:7px}.assistant-form button{justify-self:start}
 .threshold .field{margin-top:15px}.result{margin-top:18px;padding:16px;background:#e7f4ed;border-radius:9px}.result span{display:block;font-size:12px;color:#315749}.result strong{display:block;color:#134837;font-size:33px;letter-spacing:-.045em;line-height:1.16;font-variant-numeric:tabular-nums}.result p{margin:7px 0 0}.blockers{margin:9px 0 0;padding-left:19px;color:#495b61}.blockers li+li{margin-top:5px}.threshold hr{margin:18px 0;border:0;border-top:1px solid var(--line)}
-.runner{grid-template-columns:1fr 1fr 1fr 1.2fr auto}.valuation-tabs{display:grid;grid-template-columns:auto 1fr;gap:4px;padding:4px;background:var(--wash);border-radius:8px}.valuation-tabs button{padding:7px 8px;font-size:12px;color:var(--green);white-space:normal}.valuation-tabs [aria-selected="true"]{background:white;border-color:#c9ddd5}.valuation-tabs [aria-selected="false"]{background:transparent}.valuation-evidence{margin-top:10px}.valuation-evidence summary{cursor:pointer}.valuation-evidence ul{padding-left:18px}.valuation-evidence li+li{margin-top:6px}.restore-valuation{margin-top:10px}
+.runner{grid-template-columns:1fr 1fr .9fr .9fr 1.2fr auto}.valuation-tabs{display:grid;grid-template-columns:auto 1fr;gap:4px;padding:4px;background:var(--wash);border-radius:8px}.valuation-tabs button{padding:7px 8px;font-size:12px;color:var(--green);white-space:normal}.valuation-tabs [aria-selected="true"]{background:white;border-color:#c9ddd5}.valuation-tabs [aria-selected="false"]{background:transparent}.valuation-evidence{margin-top:10px}.valuation-evidence summary{cursor:pointer}.valuation-evidence ul{padding-left:18px}.valuation-evidence li+li{margin-top:6px}.restore-valuation{margin-top:10px}
 #report{font-size:16px;line-height:1.7;overflow-wrap:anywhere}
 .decision-alignment{margin:8px 0 0;padding:11px 12px;border-left:3px solid #a66a00;background:#fff8e8;border-radius:4px;color:#513c13}
 #report h1,#report h2,#report h3,#report h4,#report h5,#report h6{line-height:1.25;margin:1.5em 0 .6em}
@@ -51,6 +51,7 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
   <form id="form" class="runner">
     <label>Ticker or screen<input id="target" required maxlength="15" autocomplete="off" placeholder="e.g. TOL"></label>
     <label>Reporting period<select id="mode"><option value="auto">Automatic</option><option value="annual">Annual</option><option value="quarterly">Quarterly</option></select></label>
+    <label>Model provider<select id="provider"><option value="gemini">Google Gemini</option><option value="purdue">Purdue GenAI</option></select></label>
     <label>Reference price (optional, USD)<input id="price" type="number" min="0.000001" step="any" placeholder="Not supplied"></label>
     <label>Comparable tickers (optional)<input id="peers" maxlength="180" autocomplete="off" placeholder="Separate with commas"></label>
     <button class="primary" id="run">Run research</button>
@@ -76,7 +77,9 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
       <section class="card card-inner" id="assistant-card" hidden aria-labelledby="assistant-title">
         <div class="panel-title"><h2 id="assistant-title">Ask the Desk</h2></div>
         <p class="muted small">Ask about the open saved report. Answers are limited to that report and include exact supporting excerpts. The assistant does not create a new recommendation.</p>
-        <p class="progress small">Privacy: your question and the saved report text are sent to Google Gemini using the key in your local .env. This page keeps conversation context only until you close or reload it; the Desk does not save the chat.</p>
+        <label for="assistant-provider">Model provider</label>
+        <select id="assistant-provider"><option value="gemini">Google Gemini</option><option value="purdue">Purdue GenAI</option></select>
+        <p class="progress small">Privacy: your question and the saved report text are sent to the selected provider using its key in your local .env. This page keeps conversation context only until you close or reload it; the Desk does not save the chat.</p>
         <div id="assistant-thread" class="assistant-thread" aria-live="polite"></div>
         <form id="assistant-form" class="assistant-form">
           <label for="assistant-question">Question</label>
@@ -599,7 +602,7 @@ el('assistant-form').addEventListener('submit', async event => {
   el('assistant-status').textContent = 'Checking the saved report…';
   try {
     const result = await jsonRequest('/api/assistant', {method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({source_id:sourceId,question,history:assistantHistory.slice(-6)})});
+      body:JSON.stringify({source_id:sourceId,question,history:assistantHistory.slice(-6),provider:el('assistant-provider').value})});
     if (sourceId !== currentReportSource) return;
     const turn = document.createElement('div'); turn.className = 'assistant-turn';
     const q = document.createElement('p'); q.className = 'question'; q.textContent = 'You asked: ' + question; turn.append(q);
@@ -612,7 +615,7 @@ el('assistant-form').addEventListener('submit', async event => {
     assistantHistory.push({role:'user',content:question},{role:'assistant',content:result.answer});
     assistantHistory = assistantHistory.slice(-6);
     el('assistant-question').value = '';
-    el('assistant-status').textContent = 'Answer checked against the open saved report.';
+    el('assistant-status').textContent = 'Answer checked against the open saved report · ' + result.provider + ' / ' + result.model + '.';
   } catch (error) {
     el('assistant-status').textContent = error.message === 'Failed to fetch'
       ? 'Assistant unavailable. Reopen the Desk from its local server.' : error.message;
@@ -675,7 +678,7 @@ el('form').addEventListener('submit', async event => {
   thresholdRunStatus('Starting research. This panel shows the open report until the run finishes.');
   announce('Starting research…');
   try {
-    const body = {target:el('target').value.trim(), mode:el('mode').value};
+    const body = {target:el('target').value.trim(), mode:el('mode').value, provider:el('provider').value};
     if (el('price').value) body.price = el('price').valueAsNumber;
     if (el('peers').value.trim()) body.peers = el('peers').value.trim();
     liveJob = await jsonRequest('/api/run', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
