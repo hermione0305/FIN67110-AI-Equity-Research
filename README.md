@@ -71,6 +71,29 @@ For a dated market-price lookup, add the ticker's EDGAR acceptance timestamp
 (including the time-zone offset) and exchange calendar. For an independently
 obtained LSEG close, use `--price PRICE` and keep the dated receipt with the run.
 
+### Optional data-source cross-checks
+
+The Desk can save optional Financial Datasets statement/price data and an LSEG
+Workspace daily close alongside its SEC inputs. SEC filings remain the
+authoritative evidence for report claims. Add `FINANCIAL_DATASETS_API_KEY`
+(or `FINANCIAL_DATASETS_PROFESSOR_API_KEY`) and `LSEG_APP_KEY` to a local
+`.env`; keep those credentials out of source control. Set up the isolated LSEG
+reader with `uv sync --project lseg_reader`, with Workspace signed in and its
+data session available. Then run:
+
+```bash
+.venv/bin/python desk.py NVDA --provider gemini --env-file .env \
+  --source-env-file .env --fetch-crosschecks --live-sec
+```
+
+The run saves returned source snapshots under `inputs/provider_sources/`.
+When LSEG supplies a dated close, it is saved as the reference-price receipt;
+Financial Datasets is kept as a separate cross-check. Failed provider requests
+are marked unavailable rather than silently substituted. The model provider
+can be selected explicitly with `--provider gemini` or `--provider purdue`;
+Purdue reads `API_KEY` from the selected `.env` (or `--purdue-env-file`). No
+model-provider fallback is performed.
+
 On macOS:
 
 ```bash

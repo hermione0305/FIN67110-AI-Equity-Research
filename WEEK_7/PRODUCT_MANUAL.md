@@ -13,6 +13,42 @@ Joseph's records confirm Purdue API access and a successful short model request.
 
 ## Desk workflow
 
+The [quick start](../START-HERE.md) starts the browser Desk. **Run research** invokes the same pipeline as `desk.py TICKER`.
+
+```mermaid
+flowchart LR
+  UI["Desk UI or one command"] --> SEC["SEC filings and release tools"]
+  SEC --> SP["Spin-off seeker"]
+  SEC --> R["Research Analyst"]
+  SEC --> F["Financial Analyst and calculator"]
+  R --> A["Investment Advisor"]
+  F --> A
+  A --> M["Strategy Manager"]
+  R --> M
+  F --> M
+  M --> V["Verifier"]
+  V --> W["Valuation worksheet"]
+  SP --> W
+  W --> C["Client view and final report"]
+  V --> C
+  C --> H["Source and output hook"]
+```
+
+The Advisor joins the Research and Financial Analysts' evidence. The worksheet joins the saved team evidence and the seeker results. Report assembly joins the checked research and worksheet, with the hook checking outputs along the pipeline.
+
+### Ask the Desk — report-grounded AI assistant
+
+When a saved report is open in the UI, **Ask the Desk** answers questions from
+that report. The user can ask follow-ups, and each answer displays exact excerpts
+that the server checks as literal substrings of the saved report. If the report
+does not provide a supporting excerpt, the answer is withheld as unsupported.
+The assistant does not browse, change the report, or issue a Buy/Hold/Sell call.
+Its prompt is in `roles/report_assistant.md`; the UI sends the question and
+report text to Google Gemini using the user's local `.env` key. Conversation
+context is held in the browser page only and is not saved in the run folder.
+This is an aid for navigating evidence, not an independent verification or
+client approval step.
+
 | Stage | What it does | Evidence to inspect |
 | --- | --- | --- |
 | SEC input | Selects filings from prepared local issuer data and reuses checksum-validated local documents. Missing SEC inputs stop the run. The optional market-price lookup can save a dated unadjusted closing-price receipt. | `sec_cache/index.json`, `team/selected_filings.json` |
@@ -51,6 +87,20 @@ evidence retrieved December 2. Vylor and MSG Rangers kept 20 equity-award points
 each in both runs. Both remained unranked due to missing inputs. The later
 retrieval date limits point-in-time interpretation. [Source review](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/2168930fe46ccb219dc1aa1fab7bbf0f9a5bdea3/WEEK_7/spinoff_review/UPDATED_SOURCE_REVIEW.md)
 and [comparison](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/2168930fe46ccb219dc1aa1fab7bbf0f9a5bdea3/WEEK_7/spinoff_review/updated_comparison.json).
+
+## Live publication and human audits
+
+See the [live record](../LIVE_RECORD.md) for the release, EDGAR acceptance, original commit and timing of each documented publication. The [audit register](../AUDITS.md) contains both signed reviews. We selected KR to check quarter and year-to-date coverage and ADI to check how the report and worksheet handled the earnings release and valuation evidence.
+
+| Measure | Result | Evidence |
+| --- | --- | --- |
+| Scorable pre-release calls | No eligible set established by the saved records | ADI is marked practice after the release. KR lacks a dated close and its saved view is not a released client rating. ADBE has a withheld client recommendation. |
+| Hit rate | Unavailable | No established set of scorable calls. |
+| Price-based base rate | Unavailable | No matched comparison set or return horizon established in the saved records. |
+
+The recorded numbers and audits support conclusions about the cited cases. The available observation window does not establish investment performance or generalize to other issuers.
+
+Read the [Client Decision Log](CLIENT_DECISION_LOG.md) for the team's decisions and reassessment conditions, [team judgment](TEAM_JUDGMENT.md) for what the team learned, and [team contributions](TEAM_CONTRIBUTIONS.md) for individual roles.
 
 ## Runs and limits
 

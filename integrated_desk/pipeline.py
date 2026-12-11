@@ -87,8 +87,9 @@ def public_seed(source,destination):
   origin=Path(info['source_run'])
 
 class Desk:
- def __init__(self,output=None,*,backend=parts,forbidden=(),key='',ua='',clock=time.perf_counter):
-  self.output=Path(output or PROJECT/'runs/live').resolve();self.backend=backend;self.key=key;self.ua=ua;self.clock=clock;self.forbidden=forbidden
+ def __init__(self,output=None,*,backend=parts,forbidden=(),key='',ua='',provider='gemini',clock=time.perf_counter):
+  if provider not in ('gemini','purdue'):raise ValueError('Unknown model provider')
+  self.output=Path(output or PROJECT/'runs/live').resolve();self.backend=backend;self.key=key;self.ua=ua;self.provider=provider;self.clock=clock;self.forbidden=forbidden
   self.root=None;self.timings={};self.order=[]
  def redact(self,message):
   text=str(message)
@@ -153,7 +154,7 @@ class Desk:
   put(self.root/'manifest.json',{'format':1,'ticker':self.ticker,'artifacts':files,'final_sha256':digest(self.root/'final_report.md'),'status':status})
   self.hook.scan();print('Run status: '+status,flush=True);print('Run folder: '+str(self.root.resolve()),flush=True);print('Final report: '+str((self.root/'final_report.md').resolve()),flush=True)
   return self.root
- def execute(self,target,*,mode='auto',price=None,registry=None,team_run=None,reuse=None,start=None,discovery_start=date(1994,1,1),worksheet_source=None,reviewed_worksheet=None,archive_cache_from=(),price_cutoff=None,price_calendar="NYSE",live_sec=False,peers=()):
+ def execute(self,target,*,mode='auto',price=None,registry=None,team_run=None,reuse=None,start=None,discovery_start=date(1994,1,1),worksheet_source=None,reviewed_worksheet=None,archive_cache_from=(),price_cutoff=None,price_calendar="NYSE",live_sec=False,peers=(),fetch_crosschecks=False,financial_datasets_api_key='',lseg_app_key=''):
   started=datetime.now().astimezone();stamp=started.strftime('%Y-%m-%d_%H-%M-%S_%f%z')+'_'+uuid4().hex[:10]
   screen=target.lower()=='screen';self.ticker=None if screen else target.upper()
   if not screen and not TICKER.fullmatch(self.ticker):raise ValueError('Invalid ticker')
@@ -169,9 +170,17 @@ class Desk:
      receipt=read_close(self.ticker,price_cutoff,calendar_name=price_calendar)
      put(self.root/'inputs/closing_price.json',receipt)
      price=float(receipt['close'])
-    desk_input={'target':target,'ticker':self.ticker,'started_at':started.isoformat(),'mode':mode,'price':price,'peers':list(peers),
+    desk_input={'target':target,'ticker':self.ticker,'started_at':started.isoformat(),'mode':mode,'price':price,'peers':list(peers),'model_provider':self.provider,
                 'include_checked_release':True,'include_revenue_period_comparison':True,'show_provisional_report':True,
                 'omit_unresolved_placeholders':True,'include_dated_release_highlights':True}
+    if fetch_crosschecks:
+     from .provider_sources import fetch_provider_inputs
+     manifest,selected_close=fetch_provider_inputs(self.root,self.ticker,fds_key=financial_datasets_api_key,lseg_app_key=lseg_app_key,save_close_receipt=price is None)
+     desk_input['provider_sources_manifest']='inputs/provider_sources/manifest.json'
+     lseg_price_used=False
+     if price is None and selected_close:
+      price=float(selected_close['close']);desk_input['price']=price;lseg_price_used=True
+     desk_input['price_source']='LSEG Workspace' if lseg_price_used else ('Stock Analysis' if price_cutoff is not None else ('user supplied' if price is not None else None))
     put(self.root/'inputs/desk_input.json',desk_input)
     shutil.copyfile(PROJECT/'worksheet_rules.json',self.root/'inputs/worksheet_rules.json')
     shutil.copyfile(PROJECT/'spinoff_seeker/factors.json',self.root/'inputs/factors.json')
@@ -240,7 +249,11 @@ class Desk:
    if screen and self.ticker is None:
     self.phase('Final',lambda:(self.root/'final_report.md').write_text(compose(self.root)));return self.finish('empty_screen')
    if team_run:joined=self.phase('Team',lambda:self.team_join(lambda:self.backend.import_team(self.root,self.root/'inputs/team_seed',self.shared,self.ticker)))
-   else:joined=self.phase('Team',lambda:self.team_join(lambda:self.backend.team(self.root,self.shared,self.ticker,mode,price,self.key)))
+   else:
+    def run_team():
+     args=(self.root,self.shared,self.ticker,mode,price,self.key)
+     return self.team_join(lambda:self.backend.team(*args) if self.provider=='gemini' else self.backend.team(*args,provider=self.provider))
+    joined=self.phase('Team',run_team)
    self.phase('Worksheet',lambda:worksheet.run(joined))
    self.phase('Final',lambda:(self.root/'final_report.md').write_text(compose(self.root)))
    return self.finish('completed_with_limitations' if (self.root/'team/evidence_report.md').exists() else 'completed')
