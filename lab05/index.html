@@ -576,7 +576,7 @@ el('prepared').addEventListener('click', async () => {
     const data = await jsonRequest('/api/prepared');
     if (version !== requestVersion) return;
     showSummary(data, data.report);
-    el('case-description').textContent = 'Hold. Defer opening a new Kroger position until there is a dated closing price and a supported per-share valuation.';
+    el('case-description').textContent = 'Provisional Hold. Client recommendation withheld. Defer opening a new Kroger position until there is a dated closing price and a supported per-share valuation.';
     el('run-label').textContent = 'Prepared KR case · Dec. 9, 2:50 p.m. ET · Completed with limitations';
     el('case-title').textContent = 'Kroger (KR)';
     el('report-context').textContent = 'Run ' + data.run_id + '. All numeric checks passed. Source-quote findings remain open and client action was withheld.';
