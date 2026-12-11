@@ -13,7 +13,6 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,320px);gap:20px;margin-top:20px;align-items:start}.left{display:grid;gap:18px;min-width:0}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.card-inner{padding:22px}.hero{background:linear-gradient(115deg,#123e37,#1a5143 80%,#205c48);color:white;border:0;padding:28px 26px 23px}.hero h1{font-size:clamp(32px,4vw,55px);letter-spacing:-.05em;line-height:1.04;margin:13px 0 8px}.hero p{color:#d3ece0;margin:0;max-width:61ch}.badge{display:inline-flex;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:680;background:#e6f5ed;color:#14583f}.hero .badge{background:#d0f2de;color:#15462f}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:24px -26px -23px;background:#4a7669}.stat{padding:15px 17px;background:#18483e}.stat span{display:block;color:#c8e4da;font-size:12px}.stat strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(15px,2vw,23px);margin-top:5px;overflow-wrap:anywhere}
 .panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.panel-title h2{margin:0;font-size:20px;letter-spacing:-.025em}.muted{color:var(--muted)}.small{font-size:13px}.progress{padding:12px 15px;border-radius:8px;background:var(--wash);margin:0;overflow-wrap:anywhere}.activity summary{cursor:pointer;font-weight:650}.activity pre{margin-bottom:0;max-height:225px;overflow:auto;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
-.assistant-thread{display:grid;gap:10px;margin:14px 0}.assistant-turn{border:1px solid var(--line);border-radius:9px;padding:12px}.assistant-turn .question{font-weight:650;margin:0 0 6px}.assistant-turn p{margin:5px 0;white-space:pre-wrap}.assistant-turn blockquote{margin:8px 0 0;padding:7px 10px;border-left:3px solid #9dc8b3;background:#f4f8f6;font-size:13px}.assistant-form{display:grid;gap:9px}.assistant-form textarea{font:inherit;resize:vertical;min-height:68px;padding:10px;border:1px solid #cddbd7;border-radius:7px}.assistant-form button{justify-self:start}
 .threshold .field{margin-top:15px}.result{margin-top:18px;padding:16px;background:#e7f4ed;border-radius:9px}.result span{display:block;font-size:12px;color:#315749}.result strong{display:block;color:#134837;font-size:33px;letter-spacing:-.045em;line-height:1.16;font-variant-numeric:tabular-nums}.result p{margin:7px 0 0}.blockers{margin:9px 0 0;padding-left:19px;color:#495b61}.blockers li+li{margin-top:5px}.threshold hr{margin:18px 0;border:0;border-top:1px solid var(--line)}
 .runner{grid-template-columns:1fr 1fr .9fr .9fr 1.2fr auto}.valuation-tabs{display:grid;grid-template-columns:auto 1fr;gap:4px;padding:4px;background:var(--wash);border-radius:8px}.valuation-tabs button{padding:7px 8px;font-size:12px;color:var(--green);white-space:normal}.valuation-tabs [aria-selected="true"]{background:white;border-color:#c9ddd5}.valuation-tabs [aria-selected="false"]{background:transparent}.valuation-evidence{margin-top:10px}.valuation-evidence summary{cursor:pointer}.valuation-evidence ul{padding-left:18px}.valuation-evidence li+li{margin-top:6px}.restore-valuation{margin-top:10px}
 #report{font-size:16px;line-height:1.7;overflow-wrap:anywhere}
@@ -38,6 +37,17 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
 #report .verification-table td:nth-child(n+4){overflow-wrap:break-word}
 #report blockquote{border-left:3px solid #bbd8ca;background:#f4f8f6;padding:12px 16px}
 #report hr{border:0;border-top:1px solid #dce6e3;margin:2em 0}
+.desk-tabs{display:flex;gap:8px;border-bottom:1px solid #cddbd7;margin-bottom:18px}
+.desk-tabs button{border-radius:8px 8px 0 0;background:transparent;color:var(--muted);border-bottom:3px solid transparent}
+.desk-tabs [aria-selected="true"]{background:var(--paper);border-bottom-color:var(--green);color:var(--green)}
+.chat{max-width:860px;margin-inline:auto}.chat h1{margin:0;font-size:26px;letter-spacing:-.025em}
+.chat-intro{margin:5px 0 16px}.chat-log{display:grid;gap:12px;max-height:55vh;overflow:auto;overscroll-behavior:contain}
+.chat-message{padding:12px 15px;border-radius:9px;background:var(--wash);overflow-wrap:anywhere}
+.chat-message.reader{background:#dff2e9;margin-left:9%}.chat-message p{margin:4px 0 0;white-space:pre-wrap}
+.chat-message details{margin-top:8px}.chat-message summary{cursor:pointer;font-weight:650}
+.chat-message blockquote{border-left:2px solid #9cbaae;margin:8px 0 0;padding-left:10px}
+.chat-form{display:grid;gap:8px;margin-top:16px}.chat-form textarea{font:inherit;color:var(--ink);border:1px solid #cddbd7;border-radius:8px;padding:10px;resize:vertical;width:100%;background:#fbfdfc}
+.chat-form button{justify-self:end}.chat-error{color:#a12622;margin:0}.chat-status{margin:0}
 @media(max-width:840px){.layout{grid-template-columns:1fr}.threshold{grid-row:1}.runner{grid-template-columns:1fr 1fr}.runner button{justify-self:stretch}}
 @media(max-width:550px){.top-inner,.shell{padding:15px}.top-inner{align-items:flex-start;flex-direction:column}.shell{padding-bottom:26px}.hero{padding:20px 18px 17px}.stats{margin:18px -18px -17px}.stat{padding:11px 9px}.card-inner{padding:16px}}
 </style>
@@ -48,6 +58,11 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
   <div class="top-actions"><button class="secondary" id="return-live" type="button" hidden>Return to live run</button><button class="secondary" id="latest" type="button">Open latest report</button><button class="primary" id="prepared" type="button">Open prepared KR case</button></div>
 </div></header>
 <main class="shell">
+  <div class="desk-tabs" role="tablist" aria-label="Research workspace">
+    <button type="button" role="tab" id="research-tab" aria-controls="research-panel" aria-selected="true">Research report</button>
+    <button type="button" role="tab" id="chat-tab" aria-controls="chat-panel" aria-selected="false" tabindex="-1">AI report chat</button>
+  </div>
+  <div id="research-panel" role="tabpanel" aria-labelledby="research-tab" tabindex="0">
   <form id="form" class="runner">
     <label>Ticker or screen<input id="target" required maxlength="15" autocomplete="off" placeholder="e.g. TOL"></label>
     <label>Reporting period<select id="mode"><option value="auto">Automatic</option><option value="annual">Annual</option><option value="quarterly">Quarterly</option></select></label>
@@ -73,20 +88,6 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
         <div class="panel-title"><h2>Research report</h2><div class="top-actions"><a class="small" id="download" hidden download>Download Markdown</a><button class="secondary small" id="pdf-export" type="button" hidden>Print / Save as PDF</button></div></div>
         <p id="report-context" class="progress small" hidden></p>
         <article id="report"><p class="muted">A saved or completed report appears here.</p></article>
-      </section>
-      <section class="card card-inner" id="assistant-card" hidden aria-labelledby="assistant-title">
-        <div class="panel-title"><h2 id="assistant-title">Ask the Desk</h2></div>
-        <p class="muted small">Ask about the open saved report. Answers are limited to that report and include exact supporting excerpts. The assistant does not create a new recommendation.</p>
-        <label for="assistant-provider">Model provider</label>
-        <select id="assistant-provider"><option value="gemini">Google Gemini</option><option value="purdue">Purdue GenAI</option></select>
-        <p class="progress small">Privacy: your question and the saved report text are sent to the selected provider using its key in your local .env. This page keeps conversation context only until you close or reload it; the Desk does not save the chat.</p>
-        <div id="assistant-thread" class="assistant-thread" aria-live="polite"></div>
-        <form id="assistant-form" class="assistant-form">
-          <label for="assistant-question">Question</label>
-          <textarea id="assistant-question" maxlength="1000" required placeholder="What is the report's deciding number, and where is it supported?"></textarea>
-          <button class="primary" id="assistant-submit" type="submit">Ask about this report</button>
-          <p class="small muted" id="assistant-status" role="status"></p>
-        </form>
       </section>
     </div>
     <aside class="card card-inner threshold" aria-labelledby="threshold-title">
@@ -125,6 +126,22 @@ button,.button{display:inline-flex;align-items:center;justify-content:center;pad
       <ul class="blockers small" id="blockers"><li>Open a report to see its saved decision evidence.</li></ul>
     </aside>
   </div>
+  </div>
+  <section id="chat-panel" class="chat card card-inner" role="tabpanel" aria-labelledby="chat-tab" tabindex="0" hidden>
+    <h1>AI report chat</h1>
+    <p class="chat-intro muted" id="chat-context">Open a report to ask about its findings, valuation, or limitations.</p>
+    <p class="progress small">Questions and the open report are sent to the selected model provider. Chat history stays on this page.</p>
+    <div class="chat-log" id="chat-log" role="log" aria-label="Report conversation" tabindex="0" hidden></div>
+    <form class="chat-form" id="chat-form">
+      <label for="chat-provider">Model provider</label>
+      <select id="chat-provider"><option value="gemini">Google Gemini</option><option value="purdue">Purdue GenAI</option></select>
+      <label class="field" for="chat-question">Ask about the open report</label>
+      <textarea id="chat-question" rows="3" required maxlength="2000" placeholder="What drives the saved recommendation?" disabled></textarea>
+      <p class="chat-status muted small" id="chat-status" role="status"></p>
+      <p class="chat-error small" id="chat-error" role="alert" hidden></p>
+      <button type="submit" class="primary" id="chat-send" disabled>Send question</button>
+    </form>
+  </section>
 </main>
 <script>
 const el = id => document.getElementById(id);
@@ -135,8 +152,6 @@ const valuationInput = new Intl.NumberFormat('en-US', {
 });
 let requestVersion = 0;
 let reportUrl;
-let currentReportSource = null;
-let assistantHistory = [];
 let liveJob;
 let liveState;
 let liveVersion;
@@ -490,13 +505,111 @@ function announce(message, lines = []) {
   el('log').textContent = lines.slice(-12).join('\n');
   el('log').hidden = !lines.length;
 }
-function showReport(text, name, sourceId) {
+const deskTabs = ['research', 'chat'];
+for (const [index, name] of deskTabs.entries()) {
+  const tab = el(name + '-tab');
+  tab.addEventListener('click', () => {
+    for (const item of deskTabs) {
+      const selected = item === name;
+      el(item + '-tab').setAttribute('aria-selected', selected);
+      el(item + '-tab').tabIndex = selected ? 0 : -1;
+      el(item + '-panel').hidden = !selected;
+    }
+  });
+  tab.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - index;
+    const nextTab = el(deskTabs[next] + '-tab');
+    nextTab.click();
+    nextTab.focus();
+  });
+}
+
+let chatReport;
+let chatHistory = [];
+let chatRequest;
+function showChatError(message = '') {
+  el('chat-error').textContent = message;
+  el('chat-error').hidden = !message;
+}
+function bindChatReport(id, title) {
+  if (chatReport === id) return;
+  chatRequest?.abort();
+  chatRequest = undefined;
+  chatReport = id;
+  chatHistory = [];
+  el('chat-log').replaceChildren();
+  el('chat-log').hidden = true;
+  el('chat-context').textContent = 'Open report · ' + title;
+  el('chat-status').textContent = '';
+  el('chat-question').value = '';
+  el('chat-question').disabled = false;
+  el('chat-question').readOnly = false;
+  el('chat-send').disabled = false;
+  showChatError();
+}
+function appendChatMessage(label, text, evidence = []) {
+  const log = el('chat-log');
+  const message = document.createElement('article');
+  message.className = label === 'You' ? 'chat-message reader' : 'chat-message';
+  const author = document.createElement('strong');
+  author.textContent = label;
+  const body = document.createElement('p');
+  body.textContent = text;
+  message.append(author, body);
+  if (evidence.length) {
+    const details = document.createElement('details');
+    const heading = document.createElement('summary');
+    heading.textContent = 'Report excerpts';
+    details.append(heading);
+    for (const quote of evidence) {
+      const excerpt = document.createElement('blockquote');
+      excerpt.textContent = quote;
+      details.append(excerpt);
+    }
+    message.append(details);
+  }
+  log.hidden = false;
+  log.append(message);
+  log.scrollTop = log.scrollHeight;
+}
+el('chat-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const field = el('chat-question');
+  const question = field.value.trim();
+  if (!chatReport || chatRequest || !question) return;
+  const request = new AbortController();
+  chatRequest = request;
+  el('chat-send').disabled = true;
+  field.readOnly = true;
+  showChatError();
+  el('chat-status').textContent = 'Reading the report…';
+  try {
+    const result = await jsonRequest('/api/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'}, signal:request.signal,
+      body:JSON.stringify({report_id:chatReport, question, history:chatHistory.slice(-6), provider:el('chat-provider').value})
+    });
+    if (chatRequest !== request) return;
+    appendChatMessage('You', question);
+    appendChatMessage('Report assistant', result.answer, result.evidence);
+    chatHistory.push({question, answer:result.answer});
+    chatHistory = chatHistory.slice(-6);
+    field.value = '';
+  } catch (error) {
+    if (chatRequest === request) showChatError(error.message);
+  } finally {
+    if (chatRequest === request) {
+      chatRequest = undefined;
+      el('chat-status').textContent = '';
+      el('chat-send').disabled = false;
+      field.readOnly = false;
+    }
+  }
+});
+function showReport(text, name, id) {
   el('report').innerHTML = markdown(text);
-  currentReportSource = sourceId || null;
-  assistantHistory = [];
-  el('assistant-thread').replaceChildren();
-  el('assistant-status').textContent = '';
-  el('assistant-card').hidden = !currentReportSource;
+  bindChatReport(id, el('case-title').textContent);
   if (reportUrl) URL.revokeObjectURL(reportUrl);
   reportUrl = URL.createObjectURL(new Blob([text], {type:'text/markdown'}));
   el('download').href = reportUrl;
@@ -593,34 +706,6 @@ async function openSaved(job, version) {
   showReport(text, (state.summary.ticker || 'desk') + '-report.md', job.id);
   announce(state.summary.status === 'completed_with_limitations' ? 'Report ready with limitations. See decision evidence.' : 'Report ready.', state.lines);
 }
-el('assistant-form').addEventListener('submit', async event => {
-  event.preventDefault();
-  const question = el('assistant-question').value.trim();
-  if (!question || !currentReportSource) return;
-  const sourceId = currentReportSource;
-  el('assistant-submit').disabled = true;
-  el('assistant-status').textContent = 'Checking the saved report…';
-  try {
-    const result = await jsonRequest('/api/assistant', {method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({source_id:sourceId,question,history:assistantHistory.slice(-6),provider:el('assistant-provider').value})});
-    if (sourceId !== currentReportSource) return;
-    const turn = document.createElement('div'); turn.className = 'assistant-turn';
-    const q = document.createElement('p'); q.className = 'question'; q.textContent = 'You asked: ' + question; turn.append(q);
-    const a = document.createElement('p'); a.textContent = result.answer; turn.append(a);
-    for (const item of result.evidence || []) {
-      const quote = document.createElement('blockquote');
-      quote.textContent = 'Report evidence: “' + item.quote + '”'; turn.append(quote);
-    }
-    el('assistant-thread').append(turn);
-    assistantHistory.push({role:'user',content:question},{role:'assistant',content:result.answer});
-    assistantHistory = assistantHistory.slice(-6);
-    el('assistant-question').value = '';
-    el('assistant-status').textContent = 'Answer checked against the open saved report · ' + result.provider + ' / ' + result.model + '.';
-  } catch (error) {
-    el('assistant-status').textContent = error.message === 'Failed to fetch'
-      ? 'Assistant unavailable. Reopen the Desk from its local server.' : error.message;
-  } finally { el('assistant-submit').disabled = false; }
-});
 el('prepared').addEventListener('click', async () => {
   const version = ++requestVersion;
   try {

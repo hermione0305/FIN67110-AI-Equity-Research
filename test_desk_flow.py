@@ -286,9 +286,10 @@ class FlowTests(unittest.TestCase):
             with patch('dotenv.dotenv_values',return_value={'API_KEY':'fixture-key'}), \
                  patch('requests.get',side_effect=AssertionError('SEC must not run')), \
                  patch('desk_flow.Runtime',side_effect=AssertionError('Analysts must not run')), \
-                 patch('team_runtime.SingleCalls',side_effect=lambda key,folder:SingleCalls(key,folder,client=provider)), \
+                 patch('team_runtime.SingleCalls',side_effect=lambda key,folder,**_:SingleCalls(key,folder,client=provider)), \
                  contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(desk_main(['--verify-only',str(saved_run),'--output',str(output)]),0)
+                self.assertEqual(desk_main(['--verify-only',str(saved_run),'--output',str(output),
+                                            '--provider','purdue']),0)
             reviewed,=output.iterdir()
             self.assertTrue(provider.requests)
             self.assertTrue((reviewed/'verified_report.md').is_file())

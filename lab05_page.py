@@ -7,6 +7,7 @@ from urllib.parse import urlparse
 from integrated_desk.pipeline import PROJECT,TICKER
 from integrated_desk.storage import digest
 from integrated_desk.valuation import annual_sales_growth
+from report_chat import ChatUnavailable, answer_question, validate_conversation
 
 class Jobs:
  def __init__(self,output,env_file=None,purdue_env_file=None,source_env_file=None,fetch_crosschecks=False):self.output=Path(output).resolve();self.env_file=env_file;self.purdue_env_file=purdue_env_file;self.source_env_file=source_env_file;self.fetch_crosschecks=fetch_crosschecks;self.jobs={};self.lock=threading.Lock()
@@ -113,73 +114,6 @@ class Jobs:
 
 PREPARED_KR_RUN = 'KR_2026-12-09_14-50-16_144544-0500_b526e5088c'
 
-ASSISTANT_SCHEMA = {
- 'type':'object','additionalProperties':False,
- 'properties':{
-  'answer':{'type':'string'},
-  'evidence':{'type':'array','items':{'type':'object','additionalProperties':False,
-   'properties':{'quote':{'type':'string'}},
-   'required':['quote']},'maxItems':3}},
- 'required':['answer','evidence']}
-
-def ask_about_report(jobs, payload):
- question=payload.get('question')
- source=payload.get('source_id')
- provider=payload.get('provider','gemini')
- history=payload.get('history',[])
- if provider not in ('gemini','purdue'):raise ValueError('Select Gemini or Purdue GenAI.')
- if not isinstance(question,str) or not question.strip() or len(question)>1000:
-  raise ValueError('Enter a question of 1,000 characters or fewer.')
- if source=='prepared':
-  report=prepared_case()['report']
- elif isinstance(source,str) and re.fullmatch(r'[0-9a-f]{32}',source):
-  report=jobs.report(source)
- else: raise ValueError('Open a saved report before asking a question.')
- if not isinstance(history,list) or len(history)>6:
-  raise ValueError('Conversation context is too long; start a new question.')
- clean_history=[]
- for row in history:
-  if (not isinstance(row,dict) or row.get('role') not in ('user','assistant')
-      or not isinstance(row.get('content'),str) or len(row['content'])>1200):
-   raise ValueError('Invalid conversation context.')
-  clean_history.append({'role':row['role'],'content':row['content']})
- if len(report)>100000:
-  raise ValueError('This report is too large for the assistant. Ask about a shorter saved report.')
- from dotenv import dotenv_values
- from purdue_api import google_key,client_for,GEMINI_SETTINGS,request_parameters,request_budget,settings
- env_choice=(jobs.purdue_env_file or jobs.env_file) if provider=='purdue' else jobs.env_file
- env_path=Path(env_choice).expanduser() if env_choice else PROJECT/'.env'
- config=dotenv_values(env_path) if env_path.is_file() else {}
- gemini=provider=='gemini'
- key=google_key(config) if gemini else (config.get('API_KEY') or os.environ.get('API_KEY') or '').strip()
- if not key or key=='paste-here':
-  raise ValueError('Configure GOOGLE_API_KEY/GEMINI_API_KEY for Gemini or API_KEY for Purdue in the local .env.')
- packet={'question':question.strip(),'recent_conversation':clean_history,
-         'saved_report_text':report}
- instructions=(PROJECT/'roles/report_assistant.md').read_text(encoding='utf-8')
- settings_row=GEMINI_SETTINGS if gemini else settings()
- body=request_parameters(settings_row.model,instructions,packet,
-                         ASSISTANT_SCHEMA,config=settings_row)
- body['max_tokens']=1000
- budget=request_budget(body,config=settings_row)
- if not budget['fits']:
-  raise ValueError('The saved report exceeds the assistant context budget; ask about a shorter report.')
- client=client_for(key,gemini=gemini)
- response=client.chat.completions.create(**body)
- text=response.choices[0].message.content if response.choices else None
- try: result=json.loads(text)
- except (TypeError,json.JSONDecodeError): raise RuntimeError('The assistant returned an unreadable answer.')
- if not isinstance(result,dict) or not isinstance(result.get('answer'),str) or not isinstance(result.get('evidence'),list):
-  raise RuntimeError('The assistant returned an invalid answer.')
- evidence=[]
- for item in result['evidence'][:3]:
-  quote=item.get('quote') if isinstance(item,dict) else None
-  if isinstance(quote,str) and quote and quote in report:
-   evidence.append({'quote':quote})
- if not evidence:
-  result['answer']='The saved report does not contain a verified passage that supports an answer to this question.'
- return {'answer':result['answer'][:3000],'evidence':evidence,'provider':provider,'model':settings_row.model}
-
 def prepared_case():
  folder=PROJECT/'checkpoint_evidence/checkpoint4'/PREPARED_KR_RUN
  summary=Jobs(folder.parent).summary(folder)
@@ -230,18 +164,32 @@ def handler(jobs):
    except (KeyError,ValueError,FileNotFoundError) as exc:self.send(404,json.dumps({'error':str(exc)}))
   def do_POST(self):
    route=urlparse(self.path).path
-   if route not in ('/api/run','/api/assistant'):return self.send(404,json.dumps({'error':'Not found'}))
+   if route not in ('/api/run','/api/chat'):return self.send(404,json.dumps({'error':'Not found'}))
    origin=self.headers.get('Origin')
    if origin and origin not in ('http://'+self.headers.get('Host',''),):return self.send(403,json.dumps({'error':'Use the local desk page'}))
    try:
     length=int(self.headers.get('Content-Length','0'))
-    limit=12000 if route=='/api/assistant' else 4096
+    limit=196608 if route=='/api/chat' else 4096
     if not 0<length<=limit:raise ValueError('Invalid request size')
     data=json.loads(self.rfile.read(length))
-    if route=='/api/assistant':
-     return self.send(200,json.dumps(ask_about_report(jobs,data),ensure_ascii=False))
+    if not isinstance(data,dict):raise ValueError('Expected a JSON object')
+    if route=='/api/chat':
+     question,history=validate_conversation(data)
+     provider=data.get('provider','gemini')
+     if provider not in ('gemini','purdue'):raise ValueError('Select Gemini or Purdue GenAI.')
+     report_id=data.get('report_id')
+     if report_id=='prepared':
+      report=prepared_case()['report']
+     elif isinstance(report_id,str) and re.fullmatch(r'[0-9a-f]{32}',report_id):
+      report=jobs.report(report_id)
+     else:
+      raise ValueError('Open a report before asking a question.')
+     configured_env=(jobs.purdue_env_file or jobs.env_file) if provider=='purdue' else jobs.env_file
+     env_file=Path(configured_env).expanduser() if configured_env else PROJECT/'.env'
+     return self.send(200,json.dumps(answer_question(report,question,history,env_file,provider=provider),ensure_ascii=False))
     job=jobs.launch(str(data.get('target','')).strip(),data.get('mode','auto'),data.get('price'),data.get('peers',''),data.get('provider','gemini'))
     self.send(202,json.dumps({'id':job}))
+   except ChatUnavailable as exc:self.send(503,json.dumps({'error':str(exc)}))
    except (ValueError,TypeError) as exc:self.send(400,json.dumps({'error':str(exc)}))
    except Exception:
     # Keep provider diagnostics and request details off the client-facing page.

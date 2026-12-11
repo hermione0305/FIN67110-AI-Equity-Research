@@ -36,15 +36,15 @@ flowchart LR
 
 The Advisor joins the Research and Financial Analysts' evidence. The worksheet joins the saved team evidence and the seeker results. Report assembly joins the checked research and worksheet, with the hook checking outputs along the pipeline.
 
-### Ask the Desk — report-grounded AI assistant
+### AI report chat
 
-When a saved report is open in the UI, **Ask the Desk** answers questions from
+When a saved report is open in the UI, **AI report chat** answers questions from
 that report. The user can ask follow-ups, and each answer displays exact excerpts
-that the server checks as literal substrings of the saved report. If the report
+selected by line number from the saved report. If the report
 does not provide a supporting excerpt, the answer is withheld as unsupported.
 The assistant does not browse, change the report, or issue a Buy/Hold/Sell call.
-Its prompt is in `roles/report_assistant.md`; the UI sends the question and
-report text to Google Gemini using the user's local `.env` key. Conversation
+Its prompt is in `report_chat.py`. The UI sends the question and report text
+to Gemini or Purdue GenAI, using the selected provider's local `.env` key. Conversation
 context is held in the browser page only and is not saved in the run folder.
 This is an aid for navigating evidence, not an independent verification or
 client approval step.

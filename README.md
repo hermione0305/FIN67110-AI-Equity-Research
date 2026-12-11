@@ -62,7 +62,7 @@ Purdue GenAI with `--provider purdue` and `API_KEY` in a local Purdue `.env`.
 Replace `TICKER` with the U.S. issuer you want to analyze. The desk fetches
 required filings and XBRL facts from EDGAR when a local packet is unavailable.
 
-When a saved report is open in the local UI, **Ask the Desk** can answer
+When a saved report is open in the local UI, **AI report chat** can answer
 questions using that report. Choose Gemini or Purdue GenAI; the question and
 report text are sent to the selected provider using its locally configured key.
 Answers show only quotations that
@@ -111,7 +111,7 @@ and start the UI with:
 ```
 
 If Purdue GenAI uses a separate `.env`, add `--purdue-env-file .env.purdue`;
-the UI's provider selector then routes each Desk or Ask the Desk request to the
+the UI's provider selector then routes each Desk or AI report chat request to the
 selected model without fallback.
 
 On Windows PowerShell:
