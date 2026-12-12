@@ -6,10 +6,11 @@ The desk helps an absolute-return investor review an earnings release or screen 
 
 | Date and time (ET) | Runner | Command evidenced | Fresh clone | Help needed | Outcome and run evidence |
 | --- | --- | --- | --- | --- | --- |
+| Run date pending. Confirmed Dec. 12, 2026. | Joseph Huntine | Exact command pending | Yes | None. Followed the README. | Joseph reported that the Desk ran successfully. The report link for this run is pending. |
 | Dec. 6, 2026, 8:38:51 p.m. | Joseph Huntine | `check_purdue.py --list-only` | Unconfirmed | Unconfirmed | Passed. Purdue listed `gpt-oss:120b` as available. The check sent no generation request. [Model-list JSON](https://github.com/hermione0305/FIN67110-AI-Equity-Research/blob/a1c32e6d90642e1b3c1e1fe5201518d2675448c7/provider_checks/purdue_20261207T013853_6e65ab7c.json) |
 | Dec. 6, 2026, 8:38:53 p.m. | Joseph Huntine | `check_purdue.py` | Unconfirmed | Unconfirmed | Passed. A short request to `gpt-oss:120b` returned `{"ok": true}`. [Short-request JSON](https://github.com/hermione0305/FIN67110-AI-Equity-Research/blob/a1c32e6d90642e1b3c1e1fe5201518d2675448c7/provider_checks/purdue_20261207T013855_1e2a36cd.json) |
 
-Joseph's records confirm Purdue API access and a successful short model request. They do not record the exact shell commands or Python launcher, the checkout tested, dependency installation, who supplied the key, or a completed desk run. The full README walkthrough remains unconfirmed.
+The two December 6 JSON records cover the Purdue API checks. The fresh-clone run is documented separately in the first row.
 
 ## Desk workflow
 
